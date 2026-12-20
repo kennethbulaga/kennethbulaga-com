@@ -1,15 +1,28 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { CaseStudyPanel } from '@/components/CaseStudyPanel'
-import { CommandPalette } from '@/components/CommandPalette'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { MobileHeader } from '@/components/MobileHeader'
 import { SidebarIndex } from '@/components/SidebarIndex'
 import { PROFILE, type ProjectItem } from '@/data/portfolio'
 import { useDavaoClock } from '@/hooks/useDavaoClock'
 import { useRoute } from '@/hooks/useRoute'
 import { useTheme } from '@/hooks/useTheme'
-import { BlogPage } from '@/pages/BlogPage'
 import { OverviewPage } from '@/pages/OverviewPage'
-import { SetupPage } from '@/pages/SetupPage'
+
+const SetupPage = lazy(() =>
+  import('@/pages/SetupPage').then((m) => ({ default: m.SetupPage }))
+)
+const BlogPage = lazy(() =>
+  import('@/pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+)
+const CaseStudyPanel = lazy(() =>
+  import('@/components/CaseStudyPanel').then((m) => ({
+    default: m.CaseStudyPanel,
+  }))
+)
+const CommandPalette = lazy(() =>
+  import('@/components/CommandPalette').then((m) => ({
+    default: m.CommandPalette,
+  }))
+)
 
 export function App() {
   const { preference, resolvedTheme, setTheme } = useTheme()
@@ -17,11 +30,40 @@ export function App() {
   const davaoTime = useDavaoClock()
 
   const [commandOpen, setCommandOpen] = useState(false)
+  const [commandEverOpened, setCommandEverOpened] = useState(false)
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   )
+  const [projectEverOpened, setProjectEverOpened] = useState(false)
   const [emailCopied, setEmailCopied] = useState(false)
   const copyTimerRef = useRef<number | null>(null)
+
+  const openCommand = useCallback(() => {
+    setCommandEverOpened(true)
+    setCommandOpen(true)
+  }, [])
+
+  const handleCommandOpenChange = useCallback((next: boolean) => {
+    if (next) setCommandEverOpened(true)
+    setCommandOpen(next)
+  }, [])
+
+  const openProject = useCallback((project: ProjectItem) => {
+    setProjectEverOpened(true)
+    setSelectedProject(project)
+  }, [])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setCommandEverOpened(true)
+        setCommandOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   const handleCopyEmail = useCallback(() => {
     const onCopied = () => {
@@ -56,7 +98,7 @@ export function App() {
       <MobileHeader
         route={route}
         navigate={navigate}
-        onOpenCommand={() => setCommandOpen(true)}
+        onOpenCommand={openCommand}
         davaoTime={davaoTime}
         themePreference={preference}
         resolvedTheme={resolvedTheme}
@@ -69,7 +111,7 @@ export function App() {
         <SidebarIndex
           route={route}
           navigate={navigate}
-          onOpenCommand={() => setCommandOpen(true)}
+          onOpenCommand={openCommand}
           davaoTime={davaoTime}
           themePreference={preference}
           resolvedTheme={resolvedTheme}
@@ -79,36 +121,46 @@ export function App() {
         />
 
         <main className="w-full min-w-0 max-w-[740px] flex-1 pt-8 pb-[env(safe-area-inset-bottom,0px)] lg:pt-12">
-          {route === '/setup' ? (
-            <SetupPage navigate={navigate} />
-          ) : route === '/blog' ? (
-            <BlogPage navigate={navigate} />
-          ) : (
-            <OverviewPage
-              resolvedTheme={resolvedTheme}
-              navigate={navigate}
-              onOpenProject={setSelectedProject}
-              emailCopied={emailCopied}
-              onCopyEmail={handleCopyEmail}
-            />
-          )}
+          <Suspense fallback={<div className="min-h-[60dvh]" />}>
+            {route === '/setup' ? (
+              <SetupPage navigate={navigate} />
+            ) : route === '/blog' ? (
+              <BlogPage navigate={navigate} />
+            ) : (
+              <OverviewPage
+                resolvedTheme={resolvedTheme}
+                navigate={navigate}
+                onOpenProject={openProject}
+                emailCopied={emailCopied}
+                onCopyEmail={handleCopyEmail}
+              />
+            )}
+          </Suspense>
         </main>
       </div>
 
-      <CaseStudyPanel
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        resolvedTheme={resolvedTheme}
-      />
+      {projectEverOpened && (
+        <Suspense fallback={null}>
+          <CaseStudyPanel
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            resolvedTheme={resolvedTheme}
+          />
+        </Suspense>
+      )}
 
-      <CommandPalette
-        open={commandOpen}
-        onOpenChange={setCommandOpen}
-        navigate={navigate}
-        onSelectProject={setSelectedProject}
-        onCopyEmail={handleCopyEmail}
-        onThemeChange={(next) => setTheme(next)}
-      />
+      {commandEverOpened && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={commandOpen}
+            onOpenChange={handleCommandOpenChange}
+            navigate={navigate}
+            onSelectProject={openProject}
+            onCopyEmail={handleCopyEmail}
+            onThemeChange={(next) => setTheme(next)}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

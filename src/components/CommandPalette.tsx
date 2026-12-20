@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import {
   ArrowUpRight,
   BookOpen,
@@ -41,17 +40,6 @@ export function CommandPalette({
   onCopyEmail,
   onThemeChange,
 }: CommandPaletteProps) {
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        onOpenChange(!open)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [open, onOpenChange])
-
   const run = (fn: () => void) => {
     onOpenChange(false)
     fn()
