@@ -23,7 +23,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="inline-flex w-fit cursor-pointer items-center gap-1.5 font-mono text-[12px] text-ink-muted editorial-hover hover-accent"
+          className="-my-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable"
         >
           <ArrowLeft className="size-3.5" />
           <span>Overview</span>
@@ -88,7 +88,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute right-1 bottom-1 flex size-4 items-center justify-center rounded-sm bg-black/60 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                        className="absolute right-1 bottom-1 flex size-4 items-center justify-center rounded-sm bg-black/60 text-white opacity-85 transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
                       >
                         <Maximize2 className="size-2.5" />
                       </span>
@@ -107,9 +107,9 @@ export function SetupPage({ navigate }: SetupPageProps) {
           if (!open) setActiveItem(null)
         }}
       >
-        <DialogContent className="border-hairline bg-surface p-5 overscroll-contain sm:max-w-lg shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] dark:shadow-none">
+        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain border-hairline bg-surface p-4 pt-12 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] sm:max-w-lg sm:p-5 sm:pt-12 dark:shadow-none">
           {activeItem?.image && (
-            <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md border border-hairline bg-white p-6">
+            <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md border border-hairline bg-white p-3 sm:p-6">
               <img
                 src={activeItem.image}
                 alt={activeItem.value}

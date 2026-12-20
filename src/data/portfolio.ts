@@ -109,7 +109,7 @@ export const PROJECTS: ProjectItem[] = [
     demoLabel: '18s demo (WIP)',
     mockScreenKind: 'jp-connect',
     caseStudy: {
-      role: 'Solo Full-Stack Developer',
+      role: 'Full-Stack Developer',
       summary:
         'I built a 4-portal campus web app for students, instructors, registrars, and SSC officers to manage exam schedules, proctoring duties, sanctions, and e-clearance in one place.',
       problem:
@@ -488,73 +488,3 @@ export const SETUP_GROUPS: SetupGroup[] = [
     ],
   },
 ]
-
-const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-]
-
-function buildMockContributions(): {
-  weeks: ContributionWeek[]
-  total: number
-} {
-  const weeks: ContributionWeek[] = []
-  let seed = 4219
-  const nextRand = () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296
-    return seed / 4294967296
-  }
-
-  let total = 0
-  for (let w = 0; w < 52; w++) {
-    const days: ContributionLevel[] = []
-    const wave =
-      w >= 6 && w <= 12
-        ? 0.3
-        : w >= 17 && w <= 24
-          ? 0.36
-          : w >= 33 && w <= 37
-            ? 0.25
-            : w >= 43 && w <= 50
-              ? 0.42
-              : 0
-
-    for (let d = 0; d < 7; d++) {
-      const r = nextRand() + wave
-      let level: ContributionLevel = 0
-      if (r > 0.96) {
-        level = 4
-        total += 9
-      } else if (r > 0.84) {
-        level = 3
-        total += 6
-      } else if (r > 0.68) {
-        level = 2
-        total += 3
-      } else if (r > 0.52) {
-        level = 1
-        total += 1
-      }
-      days.push(level)
-    }
-
-    const monthIndex = Math.floor((w * 12) / 52)
-    const prevMonthIndex = w > 0 ? Math.floor(((w - 1) * 12) / 52) : -1
-    const label = monthIndex !== prevMonthIndex ? MONTHS[monthIndex] : undefined
-    weeks.push({ label, days })
-  }
-
-  return { weeks, total }
-}
-
-export const GITHUB_CONTRIBUTIONS = buildMockContributions()

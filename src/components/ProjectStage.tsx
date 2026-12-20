@@ -97,12 +97,12 @@ export function ProjectStage({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-stone/35 px-4 py-2.5 font-mono text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-stone/35 px-4 py-1 font-mono text-[12px]">
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={() => onOpenProject(activeProject)}
-              className="group inline-flex cursor-pointer items-center gap-1.5 text-accent-ink pressable hover:underline"
+              className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-accent-ink pressable hover:underline"
             >
               <span>Read case study</span>
               <ArrowRight className="size-3.5 arrow-nudge-e" />
@@ -112,7 +112,7 @@ export function ProjectStage({
               <button
                 type="button"
                 onClick={() => setShowDemo((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-ink-muted pressable hover-accent"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-ink-muted pressable hover-accent"
               >
                 {showDemo ? (
                   <>
@@ -134,7 +134,7 @@ export function ProjectStage({
               href={activeProject.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-1 text-ink-muted editorial-hover hover-accent"
+              className="group inline-flex min-h-11 items-center gap-1 text-ink-muted editorial-hover hover-accent"
             >
               <span>Live</span>
               <ArrowUpRight className="size-3.5 arrow-nudge-ne" />

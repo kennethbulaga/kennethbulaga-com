@@ -63,6 +63,7 @@ export function CommandPalette({
       onOpenChange={onOpenChange}
       title="Command Palette"
       description="Jump to pages, sections, projects, or theme actions."
+      showCloseButton
     >
       <Command className="bg-surface">
         <CommandInput placeholder="Jump to a page, project, or action..." />
@@ -126,7 +127,7 @@ export function CommandPalette({
           <CommandGroup heading="Actions & Theme">
             <CommandItem onSelect={() => run(onCopyEmail)}>
               <Copy />
-              <span>Copy email ({PROFILE.email})</span>
+              <span className="truncate">Copy email ({PROFILE.email})</span>
             </CommandItem>
             <CommandItem
               onSelect={() =>

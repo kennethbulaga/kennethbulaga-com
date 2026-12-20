@@ -57,12 +57,12 @@ export function MobileHeader({
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/95 lg:hidden">
-      <div className="mx-auto flex h-14 max-w-[740px] items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/95 pt-[env(safe-area-inset-top,0px)] lg:hidden">
+      <div className="mx-auto flex h-14 max-w-[740px] items-center justify-between pr-[max(1rem,env(safe-area-inset-right,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))] sm:px-6">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="flex min-h-11 items-center font-serif text-[19px] font-medium tracking-[-0.02em] text-ink"
+          className="flex min-h-11 items-center font-serif text-[19px] font-medium tracking-[-0.02em] text-ink pressable"
         >
           {PROFILE.name}
         </button>
@@ -77,7 +77,7 @@ export function MobileHeader({
             <Search className="size-4" />
           </button>
 
-          <Drawer open={open} onOpenChange={setOpen}>
+          <Drawer open={open} onOpenChange={setOpen} repositionInputs={false}>
             <DrawerTrigger asChild>
               <button
                 type="button"
@@ -87,8 +87,8 @@ export function MobileHeader({
                 <Menu className="size-5" />
               </button>
             </DrawerTrigger>
-            <DrawerContent className="border-hairline bg-surface">
-              <DrawerHeader className="border-b border-hairline pb-3 text-left">
+            <DrawerContent className="max-h-[85dvh] overflow-hidden border-hairline bg-surface">
+              <DrawerHeader className="border-b border-hairline px-4 pt-1 pb-3 text-left!">
                 <DrawerTitle className="font-serif text-[20px] font-medium text-ink">
                   {PROFILE.name}
                 </DrawerTitle>
@@ -103,12 +103,12 @@ export function MobileHeader({
                 </DrawerDescription>
               </DrawerHeader>
 
-              <nav className="flex flex-col gap-1 px-4 py-3 font-mono text-[13px]">
+              <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-4 py-2 font-mono text-[13px]">
                 <button
                   type="button"
                   onClick={() => go('/')}
                   className={cn(
-                    'flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted',
+                    'flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
                     route === '/' && 'bg-stone text-accent-ink font-medium'
                   )}
                 >
@@ -118,7 +118,7 @@ export function MobileHeader({
                   type="button"
                   onClick={() => go('/blog')}
                   className={cn(
-                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted',
+                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
                     route === '/blog' && 'bg-stone text-accent-ink font-medium'
                   )}
                 >
@@ -129,7 +129,7 @@ export function MobileHeader({
                   type="button"
                   onClick={() => go('/setup')}
                   className={cn(
-                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted',
+                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
                     route === '/setup' && 'bg-stone text-accent-ink font-medium'
                   )}
                 >
@@ -137,26 +137,26 @@ export function MobileHeader({
                   <span>Setup</span>
                 </button>
 
-                <div className="my-2 h-px w-full bg-hairline" />
+                <div className="my-1.5 h-px w-full bg-hairline" />
 
                 <button
                   type="button"
                   onClick={() => go('/', 'projects')}
-                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted"
+                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
                 >
                   Projects
                 </button>
                 <button
                   type="button"
                   onClick={() => go('/', 'experience')}
-                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted"
+                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
                 >
                   Experience
                 </button>
                 <button
                   type="button"
                   onClick={() => go('/', 'about')}
-                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted"
+                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
                 >
                   About
                 </button>
@@ -165,14 +165,14 @@ export function MobileHeader({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center justify-between rounded-md px-2 text-ink-muted"
+                  className="flex min-h-11 items-center justify-between rounded-md px-2 text-ink-muted active:bg-stone/70"
                 >
                   <span>Resume</span>
                   <ArrowUpRight className="size-4" />
                 </a>
               </nav>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-4 pt-3 pb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-4 pt-2.5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
                 <div
                   role="group"
                   aria-label="Color theme"
@@ -203,7 +203,7 @@ export function MobileHeader({
                         })
                       }}
                       className={cn(
-                        'flex size-9 items-center justify-center rounded-sm text-ink-faint',
+                        'flex size-11 items-center justify-center rounded-sm text-ink-faint sm:size-9',
                         themePreference === id &&
                           'bg-surface text-accent-ink shadow-xs'
                       )}
@@ -216,7 +216,7 @@ export function MobileHeader({
                 <button
                   type="button"
                   onClick={onCopyEmail}
-                  className="flex min-h-11 items-center gap-1.5 font-mono text-[12px] text-ink-muted"
+                  className="flex min-h-11 items-center gap-1.5 font-mono text-[12px] text-ink-muted pressable"
                 >
                   {emailCopied ? (
                     <>

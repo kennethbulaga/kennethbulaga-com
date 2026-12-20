@@ -78,7 +78,7 @@ export function App() {
           onCopyEmail={handleCopyEmail}
         />
 
-        <main className="w-full min-w-0 max-w-[740px] flex-1 pt-8 lg:pt-12">
+        <main className="w-full min-w-0 max-w-[740px] flex-1 pt-8 pb-[env(safe-area-inset-bottom,0px)] lg:pt-12">
           {route === '/setup' ? (
             <SetupPage navigate={navigate} />
           ) : route === '/blog' ? (

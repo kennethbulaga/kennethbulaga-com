@@ -74,7 +74,7 @@ function WorkbenchTabs<T extends string>({
       ref={listRef}
       role="tablist"
       aria-label={ariaLabel}
-      className="relative inline-flex flex-wrap items-center rounded-md border border-hairline bg-stone/70 p-0.5 font-mono text-[10px]"
+      className="relative inline-flex max-w-full flex-nowrap items-center overflow-x-auto rounded-md border border-hairline bg-stone/70 p-0.5 font-mono text-[10px]"
     >
       <span
         ref={indicatorRef}
@@ -92,7 +92,7 @@ function WorkbenchTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(item.id)}
             className={cn(
-              'relative z-10 min-h-7 cursor-pointer rounded-sm px-2 py-0.5 pressable',
+              'relative z-10 min-h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-sm px-2 py-0.5 pressable sm:min-h-7',
               active
                 ? 'font-medium text-accent-ink'
                 : 'text-ink-muted hover-ink'
@@ -309,7 +309,7 @@ function JpConnectPreview({ compact = false }: { compact?: boolean }) {
       >
         {tab === 'student' && (
           <>
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+            <div className="flex flex-col items-start gap-2 font-mono text-[10px] sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-1">
                 {STUDENT_DAYS.map((day) => {
                   const active = studentDay === day
@@ -335,7 +335,7 @@ function JpConnectPreview({ compact = false }: { compact?: boolean }) {
                 type="button"
                 onClick={handleSyncCalendar}
                 title="Simulate Google Calendar sync"
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-sm border border-hairline bg-stone px-1.5 py-0.5 text-accent-ink pressable hover:border-accent-ink/40"
+                className="inline-flex min-w-[168px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-sm border border-hairline bg-stone px-1.5 py-0.5 text-accent-ink pressable hover:border-accent-ink/40"
               >
                 <GoogleCalendarIcon className="size-3.5" />
                 {calendarState === 'syncing' ? (
@@ -541,7 +541,7 @@ function JpConnectPreview({ compact = false }: { compact?: boolean }) {
               </button>
             </div>
 
-            <div className="grid grid-cols-4 gap-1.5 font-mono text-[10px] tabular-nums">
+            <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px] tabular-nums sm:grid-cols-4">
               {['Room', 'Time', 'Proctor', 'Self'].map((label) => {
                 const isConflict = label === 'Room' && hasClash
                 return (
@@ -1208,13 +1208,15 @@ function JpIntramsPreview({ compact = false }: { compact?: boolean }) {
                     className="size-5 shrink-0 rounded-full border border-hairline bg-surface p-0.5 object-contain"
                   />
                   <span className="truncate font-medium text-ink">
-                    Purple Foxes · 54%
+                    Purple Foxes
+                  </span>
+                  <span className="shrink-0 font-medium text-accent-ink">
+                    54%
                   </span>
                 </span>
                 <span className="inline-flex min-w-0 items-center gap-1.5">
-                  <span className="truncate text-ink-muted">
-                    Orange Tigers · 46%
-                  </span>
+                  <span className="shrink-0 text-ink-muted">46%</span>
+                  <span className="truncate text-ink-muted">Orange Tigers</span>
                   <img
                     src="/projects/depts/coe-logo.webp"
                     alt="COE"
@@ -1943,12 +1945,12 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
             {consView === 'summary' ? (
               <div className="flex flex-col overflow-hidden rounded-sm border border-hairline">
                 <div className="grid grid-cols-12 gap-1 border-b border-hairline bg-stone/60 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.04em] text-ink-faint">
-                  <span className="col-span-5">MFO II · Short Term</span>
+                  <span className="col-span-6 sm:col-span-5">MFO II · Short Term</span>
                   <span className="col-span-2 text-right">Target</span>
-                  <span className="col-span-1 text-right">LB</span>
-                  <span className="col-span-1 text-right">SB</span>
+                  <span className="hidden text-right sm:col-span-1 sm:block">LB</span>
+                  <span className="hidden text-right sm:col-span-1 sm:block">SB</span>
                   <span className="col-span-2 text-right">Actual</span>
-                  <span className="col-span-1 text-right">%</span>
+                  <span className="col-span-2 text-right sm:col-span-1">%</span>
                 </div>
                 <div className="flex flex-col divide-y divide-hairline">
                   {consolidationRows.map((row) => (
@@ -1956,7 +1958,7 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
                       key={row.label}
                       className="grid grid-cols-12 items-center gap-1 px-2 py-1.5 text-[10.5px]"
                     >
-                      <div className="col-span-5 min-w-0 leading-tight">
+                      <div className="col-span-6 min-w-0 leading-tight sm:col-span-5">
                         <p className="truncate font-medium text-ink">
                           {row.label}
                         </p>
@@ -1967,16 +1969,16 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
                       <span className="col-span-2 text-right font-mono text-[9.5px] text-ink-muted tabular-nums">
                         {row.target}
                       </span>
-                      <span className="col-span-1 text-right font-mono text-[9.5px] text-ink-muted tabular-nums">
+                      <span className="hidden text-right font-mono text-[9.5px] text-ink-muted tabular-nums sm:col-span-1 sm:block">
                         {row.lb}
                       </span>
-                      <span className="col-span-1 text-right font-mono text-[9.5px] text-ink-muted tabular-nums">
+                      <span className="hidden text-right font-mono text-[9.5px] text-ink-muted tabular-nums sm:col-span-1 sm:block">
                         {row.sb}
                       </span>
                       <span className="col-span-2 text-right font-mono text-[10px] font-medium text-accent-ink tabular-nums">
                         {row.total}
                       </span>
-                      <span className="col-span-1 text-right font-mono text-[9px] text-ink tabular-nums">
+                      <span className="col-span-2 text-right font-mono text-[9px] text-ink tabular-nums sm:col-span-1">
                         {row.pct}
                       </span>
                     </div>
@@ -2142,11 +2144,11 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
 
             <div className="flex flex-col overflow-hidden rounded-sm border border-hairline">
               <div className="grid grid-cols-12 gap-1 border-b border-hairline bg-stone/60 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.04em] text-ink-faint">
-                <span className="col-span-5">Indicator</span>
-                <span className="col-span-2 text-right">M/F · LB</span>
-                <span className="col-span-2 text-right">M/F · SB</span>
-                <span className="col-span-2 text-right">Total</span>
-                <span className="col-span-1 text-right">%</span>
+                <span className="col-span-7 sm:col-span-5">Indicator</span>
+                <span className="hidden text-right sm:col-span-2 sm:block">M/F · LB</span>
+                <span className="hidden text-right sm:col-span-2 sm:block">M/F · SB</span>
+                <span className="col-span-3 text-right sm:col-span-2">Total</span>
+                <span className="col-span-2 text-right sm:col-span-1">%</span>
               </div>
               <div className="flex flex-col divide-y divide-hairline">
                 {officeIndicators[office].map((row) => (
@@ -2154,19 +2156,19 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
                     key={row.indicator}
                     className="grid grid-cols-12 items-center gap-1 px-2 py-1.5 text-[10px]"
                   >
-                    <span className="col-span-5 truncate font-medium text-ink">
+                    <span className="col-span-7 truncate font-medium text-ink sm:col-span-5">
                       {row.indicator}
                     </span>
-                    <span className="col-span-2 text-right font-mono text-[9px] text-ink-muted tabular-nums">
+                    <span className="hidden text-right font-mono text-[9px] text-ink-muted tabular-nums sm:col-span-2 sm:block">
                       {row.mfLb}
                     </span>
-                    <span className="col-span-2 text-right font-mono text-[9px] text-ink-muted tabular-nums">
+                    <span className="hidden text-right font-mono text-[9px] text-ink-muted tabular-nums sm:col-span-2 sm:block">
                       {row.mfSb}
                     </span>
-                    <span className="col-span-2 text-right font-mono text-[9.5px] font-medium text-accent-ink tabular-nums">
+                    <span className="col-span-3 text-right font-mono text-[9.5px] font-medium text-accent-ink tabular-nums sm:col-span-2">
                       {row.total}
                     </span>
-                    <span className="col-span-1 text-right font-mono text-[9px] text-ink tabular-nums">
+                    <span className="col-span-2 text-right font-mono text-[9px] text-ink tabular-nums sm:col-span-1">
                       {row.pct}
                     </span>
                   </div>
@@ -2189,9 +2191,9 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
               <div className="inline-flex items-center rounded-sm border border-hairline bg-stone/60 p-0.5 font-mono text-[9.5px]">
                 {(
                   [
-                    { id: 'monthly', label: 'Monthly (Apr)' },
-                    { id: 'quarterly', label: 'Quarterly (Q2)' },
-                    { id: 'annual', label: 'Annual (FY26)' },
+                    { id: 'monthly', short: 'Monthly', period: ' (Apr)' },
+                    { id: 'quarterly', short: 'Quarterly', period: ' (Q2)' },
+                    { id: 'annual', short: 'Annual', period: ' (FY26)' },
                   ] as const
                 ).map((item) => (
                   <button
@@ -2199,13 +2201,14 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
                     type="button"
                     onClick={() => setWindowId(item.id)}
                     className={cn(
-                      'cursor-pointer rounded-[2px] px-2 py-0.5 editorial-hover',
+                      'cursor-pointer whitespace-nowrap rounded-[2px] px-2 py-0.5 editorial-hover',
                       windowId === item.id
                         ? 'bg-surface font-medium text-accent-ink'
                         : 'text-ink-muted hover-ink'
                     )}
                   >
-                    {item.label}
+                    {item.short}
+                    <span className="hidden sm:inline">{item.period}</span>
                   </button>
                 ))}
               </div>

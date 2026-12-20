@@ -36,7 +36,7 @@ export function OverviewPage({
       <section
         id="about"
         aria-labelledby="page-heading"
-        className="relative flex scroll-mt-20 flex-col gap-7"
+        className="relative flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-7"
       >
         <HeroWarpWash resolvedTheme={resolvedTheme} />
 
@@ -93,7 +93,7 @@ export function OverviewPage({
         </div>
 
         <div
-          className="hero-enter relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12.5px] text-ink-muted"
+          className="hero-enter relative z-10 flex flex-nowrap items-center gap-x-2 whitespace-nowrap font-mono text-[11.5px] text-ink-muted sm:gap-x-4 sm:text-[12.5px]"
           style={
             {
               '--hero-delay': '120ms',
@@ -106,7 +106,7 @@ export function OverviewPage({
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-9 items-center gap-1 editorial-hover hover-accent"
+            className="group inline-flex min-h-11 items-center gap-1 editorial-hover hover-accent sm:min-h-9"
           >
             <span>github</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -118,7 +118,7 @@ export function OverviewPage({
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-9 items-center gap-1 editorial-hover hover-accent"
+            className="group inline-flex min-h-11 items-center gap-1 editorial-hover hover-accent sm:min-h-9"
           >
             <span>linkedin</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -130,7 +130,7 @@ export function OverviewPage({
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-9 items-center gap-1 editorial-hover hover-accent"
+            className="group inline-flex min-h-11 items-center gap-1 editorial-hover hover-accent sm:min-h-9"
           >
             <span>resume</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -141,7 +141,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={onCopyEmail}
-            className="group inline-flex min-h-9 cursor-pointer items-center gap-1 pressable hover-accent"
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-1 pressable hover-accent sm:min-h-9"
           >
             <span>{emailCopied ? 'copied' : 'email'}</span>
             {emailCopied ? (
@@ -157,7 +157,7 @@ export function OverviewPage({
       <section
         id="projects"
         aria-labelledby="projects-heading"
-        className="flex scroll-mt-20 flex-col gap-5 border-t border-hairline pt-8"
+        className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-5 border-t border-hairline pt-8"
       >
         <div className="flex items-baseline justify-between gap-4">
           <h2
@@ -224,7 +224,7 @@ export function OverviewPage({
                       href={item.directoryUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex min-h-9 items-center gap-0.5 text-ink-muted editorial-hover hover-accent"
+                      className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted editorial-hover hover-accent sm:min-h-9"
                     >
                       <span>{item.directoryLabel ?? 'Directory'}</span>
                       <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -235,7 +235,7 @@ export function OverviewPage({
                       href={item.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex min-h-9 items-center gap-0.5 text-ink-muted editorial-hover hover-accent"
+                      className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted editorial-hover hover-accent sm:min-h-9"
                     >
                       <span>GitHub</span>
                       <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -255,7 +255,7 @@ export function OverviewPage({
       <section
         id="experience"
         aria-labelledby="experience-heading"
-        className="flex scroll-mt-20 flex-col gap-5 border-t border-hairline pt-8"
+        className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-5 border-t border-hairline pt-8"
       >
         <h2
           id="experience-heading"
@@ -318,7 +318,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={() => navigate('/setup')}
-            className="group inline-flex cursor-pointer items-center gap-1 font-mono text-[12px] text-accent-ink pressable hover:underline"
+            className="group -my-2 inline-flex min-h-11 cursor-pointer items-center gap-1 px-1 font-mono text-[12px] text-accent-ink pressable hover:underline"
           >
             <span>full setup</span>
             <ArrowRight className="size-3.5 arrow-nudge-e" />
@@ -355,7 +355,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={() => navigate('/blog')}
-            className="group inline-flex cursor-pointer items-center gap-1 font-mono text-[12px] text-accent-ink pressable hover:underline"
+            className="group -my-2 inline-flex min-h-11 cursor-pointer items-center gap-1 px-1 font-mono text-[12px] text-accent-ink pressable hover:underline"
           >
             <span>all notes</span>
             <ArrowRight className="size-3.5 arrow-nudge-e" />
@@ -389,12 +389,12 @@ export function OverviewPage({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <a
             href={PROFILE.gmailComposeUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-ink bg-ink px-4 font-mono text-[12.5px] text-canvas pressable hover:opacity-90"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-ink bg-ink px-4 font-mono text-[12.5px] text-canvas pressable hover:opacity-90 sm:w-auto"
           >
             <Mail className="size-3.5" />
             <span>Open in Gmail</span>
@@ -403,7 +403,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={onCopyEmail}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-hairline bg-surface px-4 font-mono text-[12.5px] text-ink pressable hover-stone"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-hairline bg-surface px-4 font-mono text-[12.5px] text-ink pressable hover-stone sm:w-auto"
           >
             {emailCopied ? (
               <>
@@ -412,8 +412,8 @@ export function OverviewPage({
               </>
             ) : (
               <>
-                <Copy className="size-3.5 text-ink-faint" />
-                <span>Copy {PROFILE.email}</span>
+                <Copy className="size-3.5 shrink-0 text-ink-faint" />
+                <span className="truncate">Copy {PROFILE.email}</span>
               </>
             )}
           </button>
@@ -428,7 +428,7 @@ export function OverviewPage({
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-0.5 editorial-hover hover-accent"
+              className="group inline-flex min-h-11 items-center gap-0.5 editorial-hover hover-accent"
             >
               <span>GitHub</span>
               <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -437,7 +437,7 @@ export function OverviewPage({
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-0.5 editorial-hover hover-accent"
+              className="group inline-flex min-h-11 items-center gap-0.5 editorial-hover hover-accent"
             >
               <span>LinkedIn</span>
               <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -446,7 +446,7 @@ export function OverviewPage({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-0.5 editorial-hover hover-accent"
+              className="group inline-flex min-h-11 items-center gap-0.5 editorial-hover hover-accent"
             >
               <span>Resume</span>
               <ArrowUpRight className="size-3 arrow-nudge-ne" />

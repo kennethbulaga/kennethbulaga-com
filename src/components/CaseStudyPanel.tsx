@@ -31,7 +31,10 @@ interface CaseStudyPanelProps {
 
 function JpConnectMobileSamples() {
   return (
-    <div className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5">
+    <div
+      data-vaul-no-drag
+      className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5"
+    >
       {/* Phone 1: Student Exams & GCal */}
       <div className="flex w-[188px] shrink-0 flex-col gap-2 rounded-xl border border-hairline bg-canvas p-2.5">
         <div className="flex items-center justify-between font-mono text-[9px] text-ink-faint">
@@ -126,7 +129,10 @@ function JpConnectMobileSamples() {
 
 function JpIntramsMobileSamples() {
   return (
-    <div className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5">
+    <div
+      data-vaul-no-drag
+      className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5"
+    >
       {/* Phone 1: Standings Cards */}
       <div className="flex w-[188px] shrink-0 flex-col gap-2 rounded-xl border border-hairline bg-canvas p-2.5">
         <div className="flex items-center justify-between font-mono text-[9px] text-ink-faint">
@@ -213,7 +219,10 @@ function JpIntramsMobileSamples() {
 
 function OwwaCsmrMobileSamples() {
   return (
-    <div className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5">
+    <div
+      data-vaul-no-drag
+      className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5"
+    >
       {/* Phone 1: Encoder Live Matrix */}
       <div className="flex w-[188px] shrink-0 flex-col gap-2 rounded-xl border border-hairline bg-canvas p-2.5">
         <div className="flex items-center justify-between font-mono text-[9px] text-ink-faint">
@@ -288,7 +297,10 @@ function OwwaCsmrMobileSamples() {
 
 function OwwaSprsMobileSamples() {
   return (
-    <div className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5">
+    <div
+      data-vaul-no-drag
+      className="editorial-scroll flex gap-3 overflow-x-auto pb-1.5"
+    >
       {/* Phone 1: Consolidation Rollup */}
       <div className="flex w-[188px] shrink-0 flex-col gap-2 rounded-xl border border-hairline bg-canvas p-2.5">
         <div className="flex items-center justify-between font-mono text-[9px] text-ink-faint">
@@ -395,7 +407,7 @@ function CaseStudyBody({
         </div>
       </NeuroNoiseStrip>
 
-      <div className="editorial-scroll flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-5 sm:p-6">
+      <div className="editorial-scroll flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:p-6">
         <div className="overflow-hidden rounded-md border border-hairline bg-surface">
           <div className="h-[400px] w-full overflow-hidden sm:h-[420px]">
             <ProjectMockScreen kind={project.mockScreenKind} compact />
