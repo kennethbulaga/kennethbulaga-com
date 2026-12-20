@@ -370,8 +370,11 @@ function CaseStudyBody({
   resolvedTheme: ResolvedTheme
 }) {
   return (
-    <div className="editorial-scroll flex flex-1 flex-col overflow-y-auto overscroll-contain">
-      <NeuroNoiseStrip resolvedTheme={resolvedTheme} className="h-14 shrink-0">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+      <NeuroNoiseStrip
+        resolvedTheme={resolvedTheme}
+        className="h-14 shrink-0 border-t border-hairline md:border-t-0"
+      >
         <div className="flex min-w-0 flex-col font-mono">
           <span
             className={cn(
@@ -392,7 +395,7 @@ function CaseStudyBody({
         </div>
       </NeuroNoiseStrip>
 
-      <div className="flex flex-col gap-6 p-5 sm:p-6">
+      <div className="editorial-scroll flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain p-5 sm:p-6">
         <div className="overflow-hidden rounded-md border border-hairline bg-surface">
           <div className="h-[400px] w-full overflow-hidden sm:h-[420px]">
             <ProjectMockScreen kind={project.mockScreenKind} compact />
