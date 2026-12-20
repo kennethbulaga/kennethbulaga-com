@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('kb-theme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          var isDark =
+            stored === 'dark' ||
+            (stored !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              stored === 'light' || stored === 'dark' ? stored : 'light dark'
+            );
+          }
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="theme-color"
+      content="#F7F5F0"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#10100F"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>Kenneth Bulaga | Full-Stack Developer in Davao City</title>
+    <meta
+      name="description"
+      content="Full-stack developer in Davao City building websites and web apps for businesses and organizations, from design to deployment and maintenance. Open to freelance projects and junior full-stack roles."
+    />
+    <link rel="canonical" href="https://kennethbulaga.com/" />
+    <meta name="author" content="Kenneth Bulaga" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kenneth Bulaga" />
+    <meta property="og:title" content="Kenneth Bulaga | Full-Stack Developer in Davao City" />
+    <meta
+      property="og:description"
+      content="Websites and web apps for businesses and organizations, built end to end and kept running."
+    />
+    <meta property="og:url" content="https://kennethbulaga.com/" />
+    <meta property="og:image" content="https://kennethbulaga.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of Kenneth Bulaga with the title Full-Stack Developer, Davao City, PH" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kenneth Bulaga | Full-Stack Developer in Davao City" />
+    <meta
+      name="twitter:description"
+      content="Websites and web apps for businesses and organizations, built end to end and kept running."
+    />
+    <meta name="twitter:image" content="https://kennethbulaga.com/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kenneth Bulaga",
+        "alternateName": "Kenzo",
+        "url": "https://kennethbulaga.com/",
+        "image": "https://kennethbulaga.com/profile/kenneth-bulaga.webp",
+        "jobTitle": "Full-Stack Developer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Davao City", "addressCountry": "PH" },
+        "sameAs": [
+          "https://github.com/kennethbulaga",
+          "https://www.linkedin.com/in/kenneth-bulaga/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Kenneth Bulaga, Full-Stack Developer in Davao City</h1>
+      <p>I build websites and web apps for businesses and organizations, end to end, and keep them running. Open to freelance projects and junior full-stack roles.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

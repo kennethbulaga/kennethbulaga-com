@@ -1,0 +1,406 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-heading: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-hairline: var(--hairline);
+  --color-accent-ink: var(--accent-ink);
+  --color-status: var(--status);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --canvas: #f7f5f0;
+  --surface: #ffffff;
+  --stone: #efece5;
+  --ink: #171614;
+  --ink-muted: #5e5b55;
+  --ink-faint: #8b867e;
+  --hairline: rgba(23, 22, 20, 0.1);
+  --accent-ink: #1d4ed8;
+  --status: #1f8a5b;
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--canvas);
+  --secondary: var(--stone);
+  --secondary-foreground: var(--ink);
+  --muted: var(--stone);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--stone);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--hairline);
+  --input: var(--hairline);
+  --ring: var(--accent-ink);
+  --radius: 0.5rem;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark {
+  --canvas: #10100f;
+  --surface: #181816;
+  --stone: #22211f;
+  --ink: #f4f4f1;
+  --ink-muted: #a6a59e;
+  --ink-faint: #7b7a74;
+  --hairline: rgba(244, 244, 241, 0.12);
+  --accent-ink: #60a5fa;
+  --status: #34c78a;
+
+  --destructive: oklch(0.704 0.191 22.216);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --canvas: #10100f;
+    --surface: #181816;
+    --stone: #22211f;
+    --ink: #f4f4f1;
+    --ink-muted: #a6a59e;
+    --ink-faint: #7b7a74;
+    --hairline: rgba(244, 244, 241, 0.12);
+    --accent-ink: #60a5fa;
+    --status: #34c78a;
+
+    --destructive: oklch(0.704 0.191 22.216);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background-color: var(--accent-ink);
+    color: #ffffff;
+  }
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.status-pulse {
+  animation: status-pulse 1.8s ease-in-out infinite;
+}
+
+.editorial-scroll {
+  --scrollbar-thumb: var(--ink-faint);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* html { scrollbar-gutter: stable } already reserves the scrollbar track;
+   prevent Radix react-remove-scroll from double-compensating and shifting content left. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+.editorial-hover {
+  transition: color 180ms var(--ease-editorial),
+    background-color 180ms var(--ease-editorial),
+    border-color 180ms var(--ease-editorial);
+}
+
+.pressable {
+  transition: transform 150ms var(--ease-out),
+    color 180ms var(--ease-editorial),
+    background-color 180ms var(--ease-editorial),
+    border-color 180ms var(--ease-editorial),
+    opacity 180ms var(--ease-editorial);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stage-enter {
+  animation: stage-enter 200ms var(--ease-out) both;
+}
+
+@keyframes tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-enter {
+  animation: tab-enter 150ms var(--ease-out) both;
+}
+
+.tab-indicator {
+  transition: transform 180ms var(--ease-out), width 180ms var(--ease-out),
+    height 180ms var(--ease-out);
+}
+
+@keyframes icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.icon-pop {
+  animation: icon-pop 180ms var(--ease-out) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-y, 8px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter var(--hero-duration, 420ms) var(--ease-out)
+    var(--hero-delay, 0ms) both;
+}
+
+.arrow-nudge-ne,
+.arrow-nudge-e {
+  transition: transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-accent:hover {
+    color: var(--accent-ink);
+  }
+  .hover-stone:hover {
+    background-color: var(--stone);
+  }
+  .hover-ink:hover {
+    color: var(--ink);
+  }
+  .group:hover .arrow-nudge-ne {
+    transform: translate(1.5px, -1.5px);
+  }
+  .group:hover .arrow-nudge-e {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes vt-sheet-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes vt-sheet-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes vt-sheet-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.92;
+    transform: scale(0.994);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  animation: vt-sheet-out 420ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+:root[data-theme-transition='to-dark']::view-transition-new(root) {
+  animation: vt-sheet-up 420ms var(--ease-out) both;
+}
+
+:root[data-theme-transition='to-light']::view-transition-new(root) {
+  animation: vt-sheet-down 420ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .status-pulse {
+    animation: none;
+  }
+
+  .stage-enter,
+  .icon-pop {
+    animation: fade-only 120ms ease-out both;
+  }
+
+  .tab-enter {
+    animation: fade-only 100ms ease-out both;
+  }
+
+  .tab-indicator {
+    transition: none;
+  }
+
+  .hero-enter {
+    animation: fade-only 160ms ease-out 0ms both;
+  }
+
+  .pressable:active {
+    transform: none;
+  }
+
+  .arrow-nudge-ne,
+  .arrow-nudge-e {
+    transition: none;
+    transform: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
