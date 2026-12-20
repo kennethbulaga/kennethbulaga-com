@@ -363,8 +363,8 @@ export function OverviewPage({
         </div>
 
         <p className="max-w-[58ch] text-[14.5px] text-ink-muted">
-          Short write-ups on internal tools, PostgreSQL validation, and UI
-          design. First drafts are in progress.
+          Personal essays and notes on software, psychology, and how I think
+          about work and building things. Nothing published yet.
         </p>
       </section>
 

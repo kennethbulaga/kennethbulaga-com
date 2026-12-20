@@ -16,7 +16,7 @@ const PAGE_META: Record<RoutePath, { title: string; description: string }> = {
   '/blog': {
     title: 'Blog | Kenneth Bulaga',
     description:
-      'Writing from Kenneth Bulaga on the systems he builds. Nothing published yet.',
+      'Essays and notes from Kenneth Bulaga on software, psychology, and how he thinks about work and building things. Nothing published yet.',
   },
 }
 

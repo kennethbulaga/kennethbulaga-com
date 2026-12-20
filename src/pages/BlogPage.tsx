@@ -26,8 +26,9 @@ export function BlogPage({ navigate }: BlogPageProps) {
           Blog
         </h1>
         <p className="max-w-[58ch] text-[15px] text-ink-muted">
-          Nothing published yet. I'll write here about the systems I build and
-          what I learn from them.
+          Essays and notes on software, psychology, and personal philosophy,
+          mostly about how I think, work, and build things. Nothing published
+          yet.
         </p>
       </div>
     </div>
