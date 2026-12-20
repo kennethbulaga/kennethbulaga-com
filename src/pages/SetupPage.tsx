@@ -47,7 +47,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
         <section
           key={group.id}
           aria-labelledby={`setup-${group.id}`}
-          className="flex flex-col gap-4 border-t border-hairline pt-8"
+          className="flex flex-col gap-2 border-t border-hairline pt-8"
         >
           <h2
             id={`setup-${group.id}`}
@@ -56,7 +56,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
             {group.title}
           </h2>
 
-          <dl className="flex flex-col divide-y divide-hairline border-y border-hairline">
+          <dl className="flex flex-col divide-y divide-hairline">
             {group.rows.map((row) => (
               <div
                 key={row.label}

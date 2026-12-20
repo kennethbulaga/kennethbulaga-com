@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Monitor, Play } from 'lucide-react'
 import { NeuroNoiseStrip } from '@/components/PaperShaders'
 import { ProjectMockScreen } from '@/components/ProjectMockScreen'
@@ -19,8 +19,33 @@ export function ProjectStage({
 }: ProjectStageProps) {
   const [activeId, setActiveId] = useState(projects[0]?.id ?? '')
   const [showDemo, setShowDemo] = useState(false)
+  const listRef = useRef<HTMLUListElement | null>(null)
+  const rowRefs = useRef<Record<string, HTMLLIElement | null>>({})
+  const [indicator, setIndicator] = useState<{
+    top: number
+    height: number
+  } | null>(null)
   const activeProject =
     projects.find((p) => p.id === activeId) ?? projects[0]
+
+  useLayoutEffect(() => {
+    const activeRowId = activeProject?.id
+    if (!activeRowId) return
+
+    const measure = () => {
+      const el = rowRefs.current[activeRowId]
+      if (!el) return
+      setIndicator({ top: el.offsetTop, height: el.offsetHeight })
+    }
+
+    measure()
+
+    const listEl = listRef.current
+    if (!listEl || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    observer.observe(listEl)
+    return () => observer.disconnect()
+  }, [activeProject?.id])
 
   const selectProject = (id: string) => {
     if (id !== activeId) {
@@ -146,13 +171,31 @@ export function ProjectStage({
       </div>
 
       <ul
+        ref={listRef}
         aria-label="Shipped projects"
-        className="flex flex-col divide-y divide-hairline border-y border-hairline"
+        className="relative flex flex-col divide-y divide-hairline border-t border-hairline"
       >
+        {indicator && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 bg-stone/70 transition-[transform,height] duration-[220ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+            style={{
+              transform: `translate3d(0, ${indicator.top}px, 0)`,
+              height: `${indicator.height}px`,
+            }}
+          >
+            <span className="absolute inset-y-1.5 left-0 w-[2px] rounded-full bg-accent-ink" />
+          </div>
+        )}
         {projects.map((project) => {
           const isActive = project.id === activeProject.id
           return (
-            <li key={project.id}>
+            <li
+              key={project.id}
+              ref={(el) => {
+                rowRefs.current[project.id] = el
+              }}
+            >
               <button
                 type="button"
                 onMouseEnter={() => selectProject(project.id)}
@@ -161,12 +204,14 @@ export function ProjectStage({
                   selectProject(project.id)
                   onOpenProject(project)
                 }}
-                className={cn(
-                  'group flex min-h-12 w-full cursor-pointer flex-col gap-1 px-2 py-3 text-left editorial-hover sm:flex-row sm:items-center sm:justify-between sm:gap-4',
-                  isActive ? 'bg-stone/65' : 'hover-stone'
-                )}
+                className="relative z-10 group flex min-h-12 w-full cursor-pointer flex-col gap-1 py-3 pr-2 pl-3 text-left transition-transform duration-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99] motion-reduce:transition-none sm:flex-row sm:items-center sm:justify-between sm:gap-4"
               >
-                <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                <div
+                  className={cn(
+                    'flex min-w-0 flex-col gap-0.5 transition-transform duration-[200ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none sm:flex-row sm:items-center sm:gap-3',
+                    isActive && 'translate-x-1'
+                  )}
+                >
                   <span
                     className={cn(
                       'inline-flex shrink-0 items-center gap-2 font-sans text-[14.5px] font-medium text-ink',

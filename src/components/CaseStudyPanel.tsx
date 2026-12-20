@@ -455,11 +455,11 @@ function CaseStudyBody({
         </div>
 
         {project.caseStudy.highlights && project.caseStudy.highlights.length > 0 && (
-          <div className="flex flex-col gap-3 border-t border-hairline pt-4">
+          <div className="flex flex-col gap-1.5 border-t border-hairline pt-4">
             <h3 className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-ink-faint">
               Engineering Highlights
             </h3>
-            <ul className="flex flex-col divide-y divide-hairline border-y border-hairline">
+            <ul className="flex flex-col divide-y divide-hairline">
               {project.caseStudy.highlights.map((h) => (
                 <li key={h.title} className="flex flex-col gap-0.5 py-2.5">
                   <span className="text-[13.5px] font-medium text-ink">

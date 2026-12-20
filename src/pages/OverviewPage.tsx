@@ -177,7 +177,7 @@ export function OverviewPage({
           onOpenProject={onOpenProject}
         />
 
-        <div className="flex flex-col gap-2.5 pt-2">
+        <div className="flex flex-col gap-1.5 pt-2">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-faint">
               Tools &amp; Open Source
@@ -187,7 +187,7 @@ export function OverviewPage({
             </span>
           </div>
 
-          <ul className="flex flex-col divide-y divide-hairline border-t border-hairline">
+          <ul className="flex flex-col divide-y divide-hairline">
             {SIDE_PROJECTS.map((item) => (
               <li
                 key={item.id}
@@ -255,7 +255,7 @@ export function OverviewPage({
       <section
         id="experience"
         aria-labelledby="experience-heading"
-        className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-5 border-t border-hairline pt-8"
+        className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-3 border-t border-hairline pt-8"
       >
         <h2
           id="experience-heading"
@@ -264,7 +264,7 @@ export function OverviewPage({
           Experience
         </h2>
 
-        <ul className="flex flex-col divide-y divide-hairline border-t border-hairline">
+        <ul className="flex flex-col divide-y divide-hairline">
           {EXPERIENCE.map((item) => (
             <li
               key={item.id}
@@ -306,7 +306,7 @@ export function OverviewPage({
       {/* Setup Teaser */}
       <section
         aria-labelledby="setup-heading"
-        className="flex flex-col gap-5 border-t border-hairline pt-8"
+        className="flex flex-col gap-3 border-t border-hairline pt-8"
       >
         <div className="flex items-baseline justify-between gap-4">
           <h2
@@ -325,7 +325,7 @@ export function OverviewPage({
           </button>
         </div>
 
-        <dl className="flex flex-col divide-y divide-hairline border-t border-hairline">
+        <dl className="flex flex-col divide-y divide-hairline">
           {SETUP_TEASER.map((row) => (
             <div
               key={row.label}

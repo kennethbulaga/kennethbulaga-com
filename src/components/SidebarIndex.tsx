@@ -85,7 +85,7 @@ export function SidebarIndex({
               type="button"
               onClick={() => navigate('/blog')}
               className={cn(
-                'flex cursor-pointer items-center gap-2 text-left text-ink-muted editorial-hover hover-ink',
+                'flex cursor-pointer items-center gap-2 text-left text-ink-muted pressable hover-ink',
                 route === '/blog' && 'text-accent-ink font-medium'
               )}
             >
@@ -96,7 +96,7 @@ export function SidebarIndex({
               type="button"
               onClick={() => navigate('/setup')}
               className={cn(
-                'flex cursor-pointer items-center gap-2 text-left text-ink-muted editorial-hover hover-ink',
+                'flex cursor-pointer items-center gap-2 text-left text-ink-muted pressable hover-ink',
                 route === '/setup' && 'text-accent-ink font-medium'
               )}
             >
@@ -111,21 +111,21 @@ export function SidebarIndex({
             <button
               type="button"
               onClick={() => navigate('/', 'projects')}
-              className="w-fit cursor-pointer text-left text-ink-muted editorial-hover hover-ink"
+              className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
             >
               Projects
             </button>
             <button
               type="button"
               onClick={() => navigate('/', 'experience')}
-              className="w-fit cursor-pointer text-left text-ink-muted editorial-hover hover-ink"
+              className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
             >
               Experience
             </button>
             <button
               type="button"
               onClick={() => navigate('/', 'about')}
-              className="w-fit cursor-pointer text-left text-ink-muted editorial-hover hover-ink"
+              className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
             >
               About
             </button>
@@ -133,7 +133,7 @@ export function SidebarIndex({
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex w-fit items-center gap-1 text-ink-muted editorial-hover hover-accent"
+              className="group inline-flex w-fit items-center gap-1 text-ink-muted pressable hover-accent"
             >
               <span>Resume</span>
               <ArrowUpRight className="size-3 arrow-nudge-ne" />

@@ -228,7 +228,7 @@ export const PROJECTS: ProjectItem[] = [
     logo: '/projects/owwa-logo.webp',
     mockScreenKind: 'owwa-csmr',
     caseStudy: {
-      role: 'Developer Intern (Sole Builder)',
+      role: 'Software Developer Intern',
       summary:
         'I built an internal reporting portal for OWWA Region XI staff to encode monthly citizen satisfaction surveys and generate ARTA/CSC Excel workbooks and executive charts.',
       problem:
@@ -287,9 +287,9 @@ export const PROJECTS: ProjectItem[] = [
     logo: '/projects/owwa-logo.webp',
     mockScreenKind: 'owwa-sprs',
     caseStudy: {
-      role: 'Developer Intern (Sole Developer)',
+      role: 'Software Developer Intern',
       summary:
-        'I built this reporting platform as sole developer during my OWWA Region XI internship so program units can submit monthly targets and export OWWA Central workbooks.',
+        'I built this reporting platform during my OWWA Region XI internship so program units can submit monthly targets and export OWWA Central workbooks.',
       problem:
         'Regional units tracked monthly accomplishments in separate spreadsheets with mismatched indicator trees and manual Land-Based (LB) and Sea-Based (SB) sex totals. Pulling those files together before leadership reviews was slow and error-prone.',
       approach:
@@ -377,7 +377,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Jan 2026 – May 2026',
     logo: '/projects/owwa-logo.webp',
     summary:
-      'I built two reporting systems alone: CSMR, a feedback portal with 4,632+ responses across 10 regional units, and SPRS, a monthly KPI platform. Consolidation that took 4 days in spreadsheets is now a one-click Excel export. The work earned two Certificates of Recognition.',
+      'I built two reporting systems: CSMR, a feedback portal with 4,632+ responses across 10 regional units, and SPRS, a monthly KPI platform. Consolidation that took 4 days in spreadsheets is now a one-click Excel export. The work earned two Certificates of Recognition.',
   },
   {
     id: 'bsit-sjp2cd',

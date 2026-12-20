@@ -58,23 +58,23 @@ export function MobileHeader({
 
   return (
     <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/95 pt-[env(safe-area-inset-top,0px)] lg:hidden">
-      <div className="mx-auto flex h-14 max-w-[740px] items-center justify-between pr-[max(1rem,env(safe-area-inset-right,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))] sm:px-6">
+      <div className="mx-auto flex h-12 max-w-[740px] items-center justify-between pr-[max(1rem,env(safe-area-inset-right,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))] sm:px-6">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="flex min-h-11 items-center font-serif text-[19px] font-medium tracking-[-0.02em] text-ink pressable"
+          className="flex min-h-11 items-center rounded-sm font-serif text-[18px] leading-none font-medium tracking-[-0.02em] text-ink pressable focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
         >
-          {PROFILE.name}
+          <span className="translate-y-[2.5px]">{PROFILE.name}</span>
         </button>
 
-        <div className="flex items-center gap-1">
+        <div className="-mr-2 flex items-center">
           <button
             type="button"
             onClick={onOpenCommand}
             aria-label="Open command palette"
-            className="flex size-11 items-center justify-center rounded-md text-ink-muted editorial-hover hover-stone active:scale-[0.98]"
+            className="flex size-11 items-center justify-center rounded-md text-ink-muted editorial-hover hover-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:scale-[0.97]"
           >
-            <Search className="size-4" />
+            <Search className="size-[17px]" strokeWidth={1.75} />
           </button>
 
           <Drawer open={open} onOpenChange={setOpen} repositionInputs={false}>
@@ -82,9 +82,9 @@ export function MobileHeader({
               <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="flex size-11 items-center justify-center rounded-md text-ink editorial-hover hover-stone active:scale-[0.98]"
+                className="flex size-11 items-center justify-center rounded-md text-ink editorial-hover hover-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:scale-[0.97]"
               >
-                <Menu className="size-5" />
+                <Menu className="size-[18px]" strokeWidth={1.75} />
               </button>
             </DrawerTrigger>
             <DrawerContent className="max-h-[85dvh] overflow-hidden border-hairline bg-surface">
@@ -108,7 +108,7 @@ export function MobileHeader({
                   type="button"
                   onClick={() => go('/')}
                   className={cn(
-                    'flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
+                    'pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
                     route === '/' && 'bg-stone text-accent-ink font-medium'
                   )}
                 >
@@ -118,7 +118,7 @@ export function MobileHeader({
                   type="button"
                   onClick={() => go('/blog')}
                   className={cn(
-                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
+                    'pressable flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
                     route === '/blog' && 'bg-stone text-accent-ink font-medium'
                   )}
                 >
@@ -129,7 +129,7 @@ export function MobileHeader({
                   type="button"
                   onClick={() => go('/setup')}
                   className={cn(
-                    'flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
+                    'pressable flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
                     route === '/setup' && 'bg-stone text-accent-ink font-medium'
                   )}
                 >
@@ -142,21 +142,21 @@ export function MobileHeader({
                 <button
                   type="button"
                   onClick={() => go('/', 'projects')}
-                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
+                  className="pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
                 >
                   Projects
                 </button>
                 <button
                   type="button"
                   onClick={() => go('/', 'experience')}
-                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
+                  className="pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
                 >
                   Experience
                 </button>
                 <button
                   type="button"
                   onClick={() => go('/', 'about')}
-                  className="flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
+                  className="pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
                 >
                   About
                 </button>
@@ -165,7 +165,7 @@ export function MobileHeader({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center justify-between rounded-md px-2 text-ink-muted active:bg-stone/70"
+                  className="pressable flex min-h-11 items-center justify-between rounded-md px-2 text-ink-muted active:bg-stone/70"
                 >
                   <span>Resume</span>
                   <ArrowUpRight className="size-4" />

@@ -285,10 +285,19 @@ function JpConnectPreview({ compact = false }: { compact?: boolean }) {
             />
           </div>
           <div className="min-w-0 leading-tight">
-            <p className="truncate font-sans text-[12px] font-semibold text-ink">
-              JP Connect
-            </p>
-            <p className="truncate font-mono text-[9.5px] text-ink-faint tabular-nums">
+            {compact && (
+              <p className="truncate font-sans text-[12px] font-semibold text-ink">
+                JP Connect
+              </p>
+            )}
+            <p
+              className={cn(
+                'truncate font-mono tabular-nums',
+                compact
+                  ? 'text-[9.5px] text-ink-faint'
+                  : 'text-[11px] text-ink-muted'
+              )}
+            >
               SJP2CD · 7 RBAC Roles
             </p>
           </div>
@@ -747,10 +756,12 @@ function JpConnectPreview({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Footer */}
-      <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint tabular-nums">
-        <span>7,207 campus profiles · 9 departments</span>
-        <span className="text-accent-ink">0 room/proctor conflicts</span>
-      </div>
+      {compact && (
+        <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint tabular-nums">
+          <span>7,207 campus profiles · 9 departments</span>
+          <span className="text-accent-ink">0 room/proctor conflicts</span>
+        </div>
+      )}
     </div>
   )
 }
@@ -858,10 +869,19 @@ function JpIntramsPreview({ compact = false }: { compact?: boolean }) {
             />
           </div>
           <div className="min-w-0 leading-tight">
-            <p className="truncate font-sans text-[12px] font-semibold text-ink">
-              JP Intrams
-            </p>
-            <p className="truncate font-mono text-[9.5px] text-ink-faint tabular-nums">
+            {compact && (
+              <p className="truncate font-sans text-[12px] font-semibold text-ink">
+                JP Intrams
+              </p>
+            )}
+            <p
+              className={cn(
+                'truncate font-mono tabular-nums',
+                compact
+                  ? 'text-[9.5px] text-ink-faint'
+                  : 'text-[11px] text-ink-muted'
+              )}
+            >
               9 Departments · 23 Events
             </p>
           </div>
@@ -1319,10 +1339,12 @@ function JpIntramsPreview({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Footer */}
-      <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint tabular-nums">
-        <span>0 public middleware hits</span>
-        <span className="text-accent-ink">Upstash Redis Lua · 200ms</span>
-      </div>
+      {compact && (
+        <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint tabular-nums">
+          <span>0 public middleware hits</span>
+          <span className="text-accent-ink">Upstash Redis Lua · 200ms</span>
+        </div>
+      )}
     </div>
   )
 }
@@ -1379,10 +1401,19 @@ function OwwaCsmrPreview({ compact = false }: { compact?: boolean }) {
             className="size-6 shrink-0 rounded-full border border-hairline bg-surface p-0.5 object-contain"
           />
           <div className="min-w-0 leading-tight">
-            <p className="truncate font-sans text-[12px] font-semibold text-ink">
-              OWWA CSMR
-            </p>
-            <p className="truncate font-mono text-[9.5px] text-ink-faint tabular-nums">
+            {compact && (
+              <p className="truncate font-sans text-[12px] font-semibold text-ink">
+                OWWA CSMR
+              </p>
+            )}
+            <p
+              className={cn(
+                'truncate font-mono tabular-nums',
+                compact
+                  ? 'text-[9.5px] text-ink-faint'
+                  : 'text-[11px] text-ink-muted'
+              )}
+            >
               Region XI · 10 Units · 52 Services
             </p>
           </div>
@@ -1634,10 +1665,12 @@ function OwwaCsmrPreview({ compact = false }: { compact?: boolean }) {
       </div>
 
       {/* Footer */}
-      <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint tabular-nums">
-        <span>3–4 days manual → 1-click export</span>
-        <span className="text-accent-ink">4,632 records · ARTA/CSC</span>
-      </div>
+      {compact && (
+        <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint tabular-nums">
+          <span>3–4 days manual → 1-click export</span>
+          <span className="text-accent-ink">4,632 records · ARTA/CSC</span>
+        </div>
+      )}
     </div>
   )
 }
@@ -1852,10 +1885,19 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
             className="size-6 shrink-0 rounded-full border border-hairline bg-surface p-0.5 object-contain"
           />
           <div className="min-w-0 leading-tight">
-            <p className="truncate font-sans text-[12px] font-semibold text-ink">
-              OWWA SPRS
-            </p>
-            <p className="truncate font-mono text-[9.5px] text-ink-faint tabular-nums">
+            {compact && (
+              <p className="truncate font-sans text-[12px] font-semibold text-ink">
+                OWWA SPRS
+              </p>
+            )}
+            <p
+              className={cn(
+                'truncate font-mono tabular-nums',
+                compact
+                  ? 'text-[9.5px] text-ink-faint'
+                  : 'text-[11px] text-ink-muted'
+              )}
+            >
               Region XI · MFO II · 6 Groups · 22 Indicators
             </p>
           </div>
@@ -2273,10 +2315,12 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
       </div>
 
       {/* Footer */}
-      <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint">
-        <span>OWWA Region XI · Sole Developer</span>
-        <span className="text-accent-ink">PostgreSQL + Zod · ExcelJS</span>
-      </div>
+      {compact && (
+        <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint">
+          <span>OWWA Region XI · MFO II KPIs</span>
+          <span className="text-accent-ink">PostgreSQL + Zod · ExcelJS</span>
+        </div>
+      )}
     </div>
   )
 }
