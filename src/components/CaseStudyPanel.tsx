@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { NeuroNoiseStrip } from '@/components/PaperShaders'
@@ -536,6 +537,12 @@ export function CaseStudyPanel({
   resolvedTheme,
 }: CaseStudyPanelProps) {
   const isDesktop = useIsDesktop()
+  const [renderedProject, setRenderedProject] = useState<ProjectItem | null>(
+    project
+  )
+  if (project && project !== renderedProject) {
+    setRenderedProject(project)
+  }
   const open = Boolean(project)
 
   if (isDesktop) {
@@ -546,13 +553,18 @@ export function CaseStudyPanel({
           className="flex w-full flex-col gap-0 overflow-hidden border-l border-hairline bg-surface p-0 sm:max-w-xl"
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>{project?.name ?? 'Project case study'}</SheetTitle>
+            <SheetTitle>
+              {renderedProject?.name ?? 'Project case study'}
+            </SheetTitle>
             <SheetDescription>
-              {project?.tagline ?? 'Detailed overview of this project.'}
+              {renderedProject?.tagline ?? 'Detailed overview of this project.'}
             </SheetDescription>
           </SheetHeader>
-          {project && (
-            <CaseStudyBody project={project} resolvedTheme={resolvedTheme} />
+          {renderedProject && (
+            <CaseStudyBody
+              project={renderedProject}
+              resolvedTheme={resolvedTheme}
+            />
           )}
         </SheetContent>
       </Sheet>
@@ -563,13 +575,18 @@ export function CaseStudyPanel({
     <Drawer open={open} onOpenChange={(next) => !next && onClose()}>
       <DrawerContent className="flex max-h-[88dvh] flex-col overflow-hidden border-t border-hairline bg-surface">
         <DrawerHeader className="sr-only">
-          <DrawerTitle>{project?.name ?? 'Project case study'}</DrawerTitle>
+          <DrawerTitle>
+            {renderedProject?.name ?? 'Project case study'}
+          </DrawerTitle>
           <DrawerDescription>
-            {project?.tagline ?? 'Detailed overview of this project.'}
+            {renderedProject?.tagline ?? 'Detailed overview of this project.'}
           </DrawerDescription>
         </DrawerHeader>
-        {project && (
-          <CaseStudyBody project={project} resolvedTheme={resolvedTheme} />
+        {renderedProject && (
+          <CaseStudyBody
+            project={renderedProject}
+            resolvedTheme={resolvedTheme}
+          />
         )}
       </DrawerContent>
     </Drawer>

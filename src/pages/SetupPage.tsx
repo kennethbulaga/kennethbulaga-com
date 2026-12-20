@@ -16,6 +16,7 @@ interface SetupPageProps {
 
 export function SetupPage({ navigate }: SetupPageProps) {
   const [activeItem, setActiveItem] = useState<SetupRow | null>(null)
+  const [dialogOpen, setDialogOpen] = useState(false)
 
   return (
     <div className="flex flex-col gap-12 pb-20">
@@ -23,7 +24,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="-my-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable"
+          className="-mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable lg:-mt-3"
         >
           <ArrowLeft className="size-3.5" />
           <span>Overview</span>
@@ -76,7 +77,10 @@ export function SetupPage({ navigate }: SetupPageProps) {
                   {row.image && (
                     <button
                       type="button"
-                      onClick={() => setActiveItem(row)}
+                      onClick={() => {
+                        setActiveItem(row)
+                        setDialogOpen(true)
+                      }}
                       aria-label={`Inspect ${row.value}`}
                       className="group relative flex h-14 w-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-hairline bg-white p-1.5 pressable hover:border-accent-ink/50"
                     >
@@ -101,12 +105,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
         </section>
       ))}
 
-      <Dialog
-        open={Boolean(activeItem)}
-        onOpenChange={(open) => {
-          if (!open) setActiveItem(null)
-        }}
-      >
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain border-hairline bg-surface p-4 pt-12 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] sm:max-w-lg sm:p-5 sm:pt-12 dark:shadow-none">
           {activeItem?.image && (
             <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-md border border-hairline bg-white p-3 sm:p-6">

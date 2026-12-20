@@ -12,7 +12,7 @@ export function BlogPage({ navigate }: BlogPageProps) {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="-my-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable"
+          className="-mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable lg:-mt-3"
         >
           <ArrowLeft className="size-3.5" />
           <span>Overview</span>
