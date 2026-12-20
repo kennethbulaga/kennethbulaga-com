@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kennethbulaga.com/sitemap.xml
+Sitemap: https://kennethbulaga.co/sitemap.xml

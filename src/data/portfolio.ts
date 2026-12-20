@@ -90,7 +90,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/kenneth-bulaga/',
   resumeUrl: '/Kenneth_Bulaga_Resume.pdf',
   gmailComposeUrl:
-    'https://mail.google.com/mail/?view=cm&fs=1&to=kennethbulaga.dev@gmail.com&su=Project%20inquiry%20%E2%80%94%20kennethbulaga.com',
+    'https://mail.google.com/mail/?view=cm&fs=1&to=kennethbulaga.dev@gmail.com&su=Project%20inquiry%20%E2%80%94%20kennethbulaga.co',
 } as const
 
 export const PROJECTS: ProjectItem[] = [

@@ -50,7 +50,7 @@ export function useRoute() {
       .querySelector('link[rel="canonical"]')
       ?.setAttribute(
         'href',
-        `https://kennethbulaga.com${route === '/' ? '/' : route}`
+        `https://kennethbulaga.co${route === '/' ? '/' : route}`
       )
   }, [route])
 
