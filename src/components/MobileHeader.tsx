@@ -57,7 +57,7 @@ export function MobileHeader({
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-hairline bg-canvas/95 pt-[env(safe-area-inset-top,0px)] lg:hidden">
+    <header className="safe-top-standalone sticky top-0 z-30 border-b border-hairline bg-canvas/95 lg:hidden">
       <div className="mx-auto flex h-12 max-w-[740px] items-center justify-between pr-[max(1rem,env(safe-area-inset-right,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))] sm:px-6">
         <button
           type="button"
