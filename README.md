@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# kennethbulaga.co
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio for Kenneth Bulaga — Full-Stack Developer based in Davao City, Philippines.
 
-Currently, two official plugins are available:
+Live site: [https://kennethbulaga.co](https://kennethbulaga.co)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **Framework:** React 19 + Vite 8 + TypeScript (strict)
+- **Styling & UI:** Tailwind CSS v4, `shadcn/ui` (Radix + Vaul)
+- **Shaders:** `@paper-design/shaders-react` (`Warp` and `NeuroNoise`)
+- **Tooling:** Oxlint, `pnpm`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Commands
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install   # install dependencies
+pnpm dev       # start local dev server
+pnpm build     # type-check (tsc -b) and build for production
+pnpm lint      # run Oxlint
+pnpm preview   # preview production build locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Structure
+
+- `src/pages/` — route views (Overview, Setup, Blog)
+- `src/components/` — layout shell, interactive project stage, case study panel, command palette, GitHub contributions, and `ui/` primitives
+- `src/data/portfolio.ts` — project case studies, experience, side projects, and setup entries
+- `DESIGN.md` — color tokens, typography roles, shader guardrails, and layout specification

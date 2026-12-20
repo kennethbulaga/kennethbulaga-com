@@ -1,4 +1,4 @@
-# AGENTS.md — `kennethbulaga.com`
+# AGENTS.md — `kennethbulaga.co`
 
 ## Stack & Commands
 - **Stack:** Vite 8 + React 19 + TypeScript (strict, `verbatimModuleSyntax`, `erasableSyntaxOnly`) + Tailwind CSS v4 + `shadcn/ui` (Radix base) + `pnpm`.
@@ -8,7 +8,7 @@
 - Use `pnpm` for package operations. Prefix verbose commands (`pnpm build`, `tsc`, `git diff`) with `rtk` when available.
 
 ## Source of Truth
-- **`BRIEF.md`:** Audience (business clients + hiring managers), first-person individual voice ("I build..."), and content rules.
+- **Voice & Audience:** First-person individual developer ("I build..."), targeting business clients and hiring managers.
 - **`DESIGN.md`:** Locked warm cotton paper (`#F7F5F0` light / `#10100F` dark) + Deep Cobalt Ink (`#1D4ED8` light / `#60A5FA` dark) tokens, 3 font roles (`Newsreader`, `Inter`, `JetBrains Mono`), `3%` paper grain, and layout shell.
 
 ## UI & `shadcn/ui` Conventions

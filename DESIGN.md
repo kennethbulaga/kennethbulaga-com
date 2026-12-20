@@ -1,4 +1,4 @@
-# Design System — Kenneth Bulaga (`kennethbulaga.com`)
+# Design System — Kenneth Bulaga (`kennethbulaga.co`)
 
 A warm cotton-paper, editorial-first portfolio built around **three strict font roles**, **one signature cobalt ink accent**, **3% warm paper grain**, and **cardless hairline structure**. Inspired by `bryl-minimal-design`'s discipline without cloning Bryl's palette, dot-grid wallpaper, or 12-item sidebar.
 

@@ -25,3 +25,14 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build / Cache / OS
+*.tsbuildinfo
+coverage/
+.cache/
+Thumbs.db
