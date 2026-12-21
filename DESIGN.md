@@ -1,6 +1,6 @@
 # Design System — Kenneth Bulaga (`kennethbulaga.co`)
 
-A warm cotton-paper, editorial-first portfolio built around **three strict font roles**, **one signature cobalt ink accent**, **3% warm paper grain**, and **cardless hairline structure**. Inspired by `bryl-minimal-design`'s discipline without cloning Bryl's palette, dot-grid wallpaper, or 12-item sidebar.
+A warm cotton-paper, editorial-first portfolio built around **three strict font roles**, **one signature cobalt ink accent**, **3% warm paper grain**, and **cardless hairline structure**.
 
 ## Philosophy (3 Rules)
 1. **One signature ink.** 95% warm paper neutrals, punctuated by **Deep Cobalt Ink** (`#1D4ED8` light / `#60A5FA` dark) used strictly like a physical stationery stamp for active index markers, inline `↗` links, active project selection, and `⌘K` focus rings. The tiny `6px` green dot is reserved strictly for availability.
