@@ -97,11 +97,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'jp-connect',
     name: 'JP Connect',
-    category: 'School Portal',
+    category: 'Campus App',
     year: '2025–2026',
     status: 'shipped',
     tagline:
-      '4-portal campus app for exams, proctoring, sanctions, and SSC e-clearance across 7,207 profiles.',
+      'Campus operations web app for exams, proctoring, sanctions, and SSC e-clearance across 7,207 profiles.',
     logo: '/projects/jp-connect-logo.webp',
     liveUrl: 'https://jp-connect.vercel.app/',
     demoVideoUrl: '/projects/jp-connect-demo.mp4',
@@ -111,11 +111,11 @@ export const PROJECTS: ProjectItem[] = [
     caseStudy: {
       role: 'Full-Stack Developer',
       summary:
-        'I built a 4-portal campus web app for students, instructors, registrars, and SSC officers to manage exam schedules, proctoring duties, sanctions, and e-clearance in one place.',
+        'I built a campus operations and student services web app for students, instructors, exam schedulers, and SSC officers to manage exam schedules, proctoring duties, sanctions, and e-clearance in one place.',
       problem:
         'Exam schedules, faculty proctoring lists, and paper SSC clearances all lived in separate spreadsheets. That led to double-booked rooms, instructors assigned to proctor their own classes, missed schedule changes, and slow end-of-term clearance checks.',
       approach:
-        'I put all four portals on one Postgres database with @sjp2cd.edu.ph Google SSO, blocked room and proctor overlaps before schedules publish, synced exam updates straight to Google Calendar, and matched uploaded attendance directly against the registrar masterlist.',
+        'I put every role workspace on one Postgres database with @sjp2cd.edu.ph Google SSO, blocked room and proctor overlaps before schedules publish, synced exam updates straight to Google Calendar, and matched uploaded attendance directly against imported registrar masterlists.',
       outcomes: [
         '7,207 authenticated campus profiles across 9 departments and 7 RBAC roles.',
         '14,778 masterlist records and 781 validated exam rows with 0 room, proctor, or self-proctor overlaps.',

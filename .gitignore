@@ -26,6 +26,9 @@ dist-ssr
 # Vercel
 .vercel
 
+# Local resume source
+resume/
+
 # Environment
 .env
 .env.*

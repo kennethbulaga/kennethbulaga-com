@@ -77,7 +77,7 @@ export function MobileHeader({
             <Search className="size-[17px]" strokeWidth={1.75} />
           </button>
 
-          <Drawer open={open} onOpenChange={setOpen} repositionInputs={false}>
+          <Drawer open={open} onOpenChange={setOpen}>
             <DrawerTrigger asChild>
               <button
                 type="button"
@@ -87,8 +87,8 @@ export function MobileHeader({
                 <Menu className="size-[18px]" strokeWidth={1.75} />
               </button>
             </DrawerTrigger>
-            <DrawerContent className="max-h-[85dvh] overflow-hidden border-hairline bg-surface">
-              <DrawerHeader className="border-b border-hairline px-4 pt-1 pb-3 text-left!">
+            <DrawerContent className="border-hairline bg-surface">
+              <DrawerHeader className="border-b border-hairline px-4 pt-1 pb-3">
                 <DrawerTitle className="font-serif text-[20px] font-medium text-ink">
                   {PROFILE.name}
                 </DrawerTitle>
