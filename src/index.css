@@ -6,24 +6,25 @@
 
 @font-face {
   font-family: "Allo";
-  src: url("allo-font/fonts/webfonts/AlloVariable.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("/fonts/AlloVariable-latin.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
 }
 
 @font-face {
-  font-family: "Allo";
-  src: url("allo-font/fonts/webfonts/Allo-Oblique.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
+  font-family: "Allo Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 109.1%;
+  ascent-override: 88.8%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
 }
 
 @theme inline {
   --font-serif: "Newsreader", Georgia, serif;
-  --font-heading: "Allo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Allo", "Allo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Allo", "Allo Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--canvas);
@@ -142,6 +143,7 @@
 
   html {
     font-family: var(--font-sans);
+    font-size-adjust: from-font;
     font-optical-sizing: auto;
     font-variation-settings: "ROND" 65;
     background-color: var(--canvas);
