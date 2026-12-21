@@ -109,7 +109,7 @@ export function GithubContributions() {
       <div className="flex items-baseline justify-between gap-4">
         <h2
           id="contributions-heading"
-          className="font-serif text-[22px] font-normal tracking-[-0.02em] text-ink"
+          className="allo-display text-[21px] font-semibold tracking-[-0.025em] text-ink"
         >
           Contributions
         </h2>

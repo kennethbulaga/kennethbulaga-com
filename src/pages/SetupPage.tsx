@@ -33,7 +33,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
         <h1
           id="page-heading"
           tabIndex={-1}
-          className="font-serif text-[34px] leading-[1.12] font-normal tracking-[-0.02em] text-ink outline-none sm:text-[38px]"
+          className="allo-display text-[32px] leading-[1.1] font-semibold tracking-[-0.03em] text-ink outline-none sm:text-[36px]"
         >
           Setup
         </h1>
@@ -51,7 +51,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
         >
           <h2
             id={`setup-${group.id}`}
-            className="font-serif text-[21px] font-normal tracking-[-0.02em] text-ink"
+            className="allo-display text-[20px] font-semibold tracking-[-0.025em] text-ink"
           >
             {group.title}
           </h2>
@@ -120,7 +120,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
             <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-faint">
               {activeItem?.label}
             </span>
-            <DialogTitle className="font-serif text-[22px] leading-snug font-normal tracking-[-0.02em] text-ink">
+            <DialogTitle className="allo-display text-[21px] leading-snug font-semibold tracking-[-0.025em] text-ink">
               {activeItem?.value}
             </DialogTitle>
             {activeItem?.note && (

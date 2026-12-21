@@ -4,7 +4,7 @@ A warm cotton-paper, editorial-first portfolio built around **three strict font 
 
 ## Philosophy (3 Rules)
 1. **One signature ink.** 95% warm paper neutrals, punctuated by **Deep Cobalt Ink** (`#1D4ED8` light / `#60A5FA` dark) used strictly like a physical stationery stamp for active index markers, inline `↗` links, active project selection, and `⌘K` focus rings. The tiny `6px` green dot is reserved strictly for availability.
-2. **Three fonts, three jobs.** `Newsreader` carries voice and warmth (name, section headings, one italic phrase in the intro). `Inter` / `Geist` carries calm body prose. `JetBrains Mono` carries structure (navigation, `⌘K`, years, live Davao clock, inline links, Setup keys).
+2. **Three fonts, three jobs.** `Allo` (self-hosted full variable `AlloVariable`) carries both display headings (`ROND 85`, `opsz 32`, `600`) and calm body prose (`ROND 65`, optical sizing). `Newsreader` italic is reserved strictly for one emphasized phrase in the intro (*spreadsheet*). `JetBrains Mono` carries structure (navigation, `⌘K`, years, live Davao clock, inline links, Setup keys).
 3. **Whitespace & hairlines are structure.** Content sits directly on the warm paper canvas with `1px` hairline dividers — zero stacked SaaS card boxes, zero decorative dot-grid wallpaper.
 
 ## Color Tokens
@@ -24,8 +24,9 @@ A warm cotton-paper, editorial-first portfolio built around **three strict font 
 Sync `<meta name="theme-color">` to `--canvas` for both schemes. Text selection uses `--accent` background with `#FFFFFF` ink.
 
 ## Typography
-- **Display & Headings:** `Newsreader` (`400`–`500`, tight `-0.02em` tracking; italic `400` for **one** emphasized phrase in the intro).
-- **Body Prose:** `Inter` / `Geist` (`15px`, `1.65` line height, `58–68ch` measure).
+- **Display & Headings:** `Allo` (`.allo-display`: `ROND 85`, `opsz 32`, `600`, tight `-0.025em` to `-0.03em` tracking).
+- **Body Prose:** `Allo` (self-hosted full `AlloVariable`, `ROND 65`, variable `wght` `100–900` + `opsz` `9–32`; `15px`, `1.65` line height, `58–68ch` measure).
+- **Editorial Accent:** `Newsreader` italic `400` strictly for **one** emphasized phrase in the intro (*spreadsheet*).
 - **Utility & Structure:** `JetBrains Mono` (`12px`–`13px`, `tabular-nums` on years, clocks, and counts).
 
 ## Texture, Shaders & Portrait (Motif 4 — Locked)

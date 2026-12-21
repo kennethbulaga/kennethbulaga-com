@@ -60,7 +60,7 @@ export function SidebarIndex({
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="w-fit cursor-pointer text-left font-serif text-[20px] font-medium tracking-[-0.02em] text-ink editorial-hover hover-accent"
+          className="w-fit cursor-pointer text-left allo-display text-[19px] font-semibold tracking-[-0.025em] text-ink editorial-hover hover-accent"
         >
           {PROFILE.name}
         </button>

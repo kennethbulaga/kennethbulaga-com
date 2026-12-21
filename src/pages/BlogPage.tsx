@@ -21,7 +21,7 @@ export function BlogPage({ navigate }: BlogPageProps) {
         <h1
           id="page-heading"
           tabIndex={-1}
-          className="font-serif text-[34px] leading-[1.12] font-normal tracking-[-0.02em] text-ink outline-none sm:text-[38px]"
+          className="allo-display text-[32px] leading-[1.1] font-semibold tracking-[-0.03em] text-ink outline-none sm:text-[36px]"
         >
           Blog
         </h1>

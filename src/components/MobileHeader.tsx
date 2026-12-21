@@ -62,9 +62,9 @@ export function MobileHeader({
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="flex min-h-11 items-center rounded-sm font-serif text-[18px] leading-none font-medium tracking-[-0.02em] text-ink pressable focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+          className="flex min-h-11 items-center rounded-sm allo-display text-[17px] leading-none font-semibold tracking-[-0.025em] text-ink pressable focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
         >
-          <span className="translate-y-[2.5px]">{PROFILE.name}</span>
+          <span>{PROFILE.name}</span>
         </button>
 
         <div className="-mr-2 flex items-center">
@@ -89,7 +89,7 @@ export function MobileHeader({
             </DrawerTrigger>
             <DrawerContent className="border-hairline bg-surface">
               <DrawerHeader className="border-b border-hairline px-4 pt-1 pb-3">
-                <DrawerTitle className="font-serif text-[20px] font-medium text-ink">
+                <DrawerTitle className="allo-display text-[19px] font-semibold tracking-[-0.025em] text-ink">
                   {PROFILE.name}
                 </DrawerTitle>
                 <DrawerDescription className="flex items-center gap-2 font-mono text-[11px] text-ink-muted tabular-nums">

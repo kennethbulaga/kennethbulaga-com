@@ -4,10 +4,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Allo";
+  src: url("allo-font/fonts/webfonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("allo-font/fonts/webfonts/Allo-Oblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme inline {
   --font-serif: "Newsreader", Georgia, serif;
-  --font-heading: "Newsreader", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--canvas);
@@ -126,6 +142,8 @@
 
   html {
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-variation-settings: "ROND" 65;
     background-color: var(--canvas);
     color: var(--ink);
     -webkit-tap-highlight-color: transparent;
@@ -167,6 +185,11 @@
     background-color: var(--accent-ink);
     color: #ffffff;
   }
+}
+
+.allo-display {
+  font-family: var(--font-heading);
+  font-variation-settings: "ROND" 85, "opsz" 32;
 }
 
 .paper-grain {

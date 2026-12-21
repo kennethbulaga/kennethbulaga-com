@@ -1127,7 +1127,7 @@ function JpIntramsPreview({ compact = false }: { compact?: boolean }) {
                       alt="2025 Champion"
                       className="size-10 rounded-full border border-hairline bg-surface p-1 object-contain"
                     />
-                    <p className="font-serif text-[16px] text-ink">
+                    <p className="allo-display text-[16px] font-semibold tracking-[-0.02em] text-ink">
                       2025 Overall Champion
                     </p>
                     <p className="font-mono text-[10px] text-accent-ink">

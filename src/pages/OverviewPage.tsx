@@ -56,7 +56,7 @@ export function OverviewPage({
             <h1
               id="page-heading"
               tabIndex={-1}
-              className="font-serif text-[34px] leading-[1.12] font-normal tracking-[-0.02em] text-ink outline-none sm:text-[40px]"
+              className="allo-display text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-ink outline-none sm:text-[38px]"
             >
               {PROFILE.name}
             </h1>
@@ -162,7 +162,7 @@ export function OverviewPage({
         <div className="flex items-baseline justify-between gap-4">
           <h2
             id="projects-heading"
-            className="font-serif text-[22px] font-normal tracking-[-0.02em] text-ink"
+            className="allo-display text-[21px] font-semibold tracking-[-0.025em] text-ink"
           >
             Projects
           </h2>
@@ -259,7 +259,7 @@ export function OverviewPage({
       >
         <h2
           id="experience-heading"
-          className="font-serif text-[22px] font-normal tracking-[-0.02em] text-ink"
+          className="allo-display text-[21px] font-semibold tracking-[-0.025em] text-ink"
         >
           Experience
         </h2>
@@ -311,7 +311,7 @@ export function OverviewPage({
         <div className="flex items-baseline justify-between gap-4">
           <h2
             id="setup-heading"
-            className="font-serif text-[22px] font-normal tracking-[-0.02em] text-ink"
+            className="allo-display text-[21px] font-semibold tracking-[-0.025em] text-ink"
           >
             Setup
           </h2>
@@ -348,7 +348,7 @@ export function OverviewPage({
         <div className="flex items-baseline justify-between gap-4">
           <h2
             id="blog-heading"
-            className="font-serif text-[22px] font-normal tracking-[-0.02em] text-ink"
+            className="allo-display text-[21px] font-semibold tracking-[-0.025em] text-ink"
           >
             Blog
           </h2>
@@ -379,7 +379,7 @@ export function OverviewPage({
         <div className="flex flex-col gap-2">
           <h2
             id="contact-heading"
-            className="font-serif text-[24px] font-normal tracking-[-0.02em] text-ink"
+            className="allo-display text-[22px] font-semibold tracking-[-0.025em] text-ink"
           >
             Available for freelance &amp; full-time roles
           </h2>
