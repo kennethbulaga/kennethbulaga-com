@@ -40,6 +40,8 @@ export interface ProjectItem {
 export interface ExperienceLink {
   label: string
   href: string
+  width?: number
+  height?: number
 }
 
 export interface ExperienceItem {
@@ -386,8 +388,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     summary:
       'I built two reporting systems: CSMR, a feedback portal with 4,632+ responses across 10 regional units, and SPRS, a monthly MFO accomplishment reporting platform. Consolidation that took 3 to 4 days in spreadsheets is now a one-click Excel export. The work earned two Certificates of Recognition.',
     links: [
-      { label: 'csmr certificate', href: '/csmr.webp' },
-      { label: 'sprs certificate', href: '/sprs.webp' },
+      { label: 'csmr certificate', href: '/csmr.webp', width: 953, height: 1400 },
+      { label: 'sprs certificate', href: '/sprs.webp', width: 966, height: 1400 },
     ],
   },
   {
@@ -402,6 +404,8 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         label: 'institutional service award',
         href: '/institutional-service-award.webp',
+        width: 1032,
+        height: 1400,
       },
     ],
   },

@@ -323,6 +323,8 @@ export function OverviewPage({
                               label: link.label,
                               href: link.href,
                               org: item.org,
+                              width: link.width,
+                              height: link.height,
                             })
                             setCertOpen(true)
                           }}

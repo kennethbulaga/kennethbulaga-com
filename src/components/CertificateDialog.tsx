@@ -11,6 +11,8 @@ export interface ActiveCertificate {
   label: string
   href: string
   org: string
+  width?: number
+  height?: number
 }
 
 interface CertificateDialogProps {
@@ -29,11 +31,14 @@ export function CertificateDialog({
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain border-hairline bg-surface p-4 pt-12 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] sm:max-w-2xl sm:p-5 sm:pt-12 dark:shadow-none">
         {certificate && (
           <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-center overflow-hidden rounded-md border border-hairline bg-white p-2">
+            <div className="flex h-[min(68dvh,560px)] w-full items-center justify-center overflow-hidden rounded-md border border-hairline bg-stone/40 p-2 dark:bg-surface">
               <img
                 src={certificate.href}
                 alt={`${certificate.label} from ${certificate.org}`}
-                className="max-h-[68dvh] w-full object-contain"
+                width={certificate.width}
+                height={certificate.height}
+                decoding="async"
+                className="size-full rounded-sm bg-white object-contain"
               />
             </div>
 
