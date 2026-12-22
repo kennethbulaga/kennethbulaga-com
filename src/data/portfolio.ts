@@ -37,6 +37,11 @@ export interface ProjectItem {
   }
 }
 
+export interface ExperienceLink {
+  label: string
+  href: string
+}
+
 export interface ExperienceItem {
   id: string
   role: string
@@ -44,6 +49,7 @@ export interface ExperienceItem {
   period: string
   summary: string
   logo?: string
+  links?: ExperienceLink[]
 }
 
 export interface SideProjectItem {
@@ -165,7 +171,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2025',
     status: 'shipped',
     tagline:
-      'Live intramurals leaderboard, 5-slide gym projector display, and Redis cheer engine for 9 departments.',
+      'Live intramurals leaderboard, 5-slide gym projector display, and Redis cheer engine handling 66,423 cheers across 9 departments.',
     logo: '/projects/jp-intrams-logo.webp',
     liveUrl: 'https://jp-intrams.vercel.app/',
     mockScreenKind: 'jp-intrams',
@@ -179,6 +185,7 @@ export const PROJECTS: ProjectItem[] = [
         'I split high-volume cheering from official scoring: student cheers run through a rate-limited Upstash Redis script so bursts never hit Postgres, while referee updates sync live to phones and the gym display over 200ms Supabase Realtime.',
       outcomes: [
         'Live standings synced across 9 departments and 23 Major and Minor tier events.',
+        '66,423 spirit cheers processed through Upstash Redis Lua without hitting PostgreSQL.',
         '5-slide auto-cycling gym projector display (/tv) with staged rank-climb updates and QR voting.',
         '0 edge middleware invocations for public spectators on / and /tv.',
         'Full referee history kept intact across every score correction and No-Show reversal.',
@@ -238,7 +245,7 @@ export const PROJECTS: ProjectItem[] = [
       outcomes: [
         '4,632 surveyed citizen and OFW respondents consolidated across 10 regional units.',
         '72 monthly reports (53 submitted, 19 drafts) tracked across 8 reporting periods.',
-        'Cut monthly consolidation from 3 to 4 working days down to a 1-click export under 1s.',
+        'Cut monthly consolidation from 3 to 4 working days down to a 1-click Excel export.',
         'Removed stale aggregate tables by computing master reports on demand from submitted snapshots.',
       ],
       highlights: [
@@ -255,7 +262,7 @@ export const PROJECTS: ProjectItem[] = [
         {
           title: 'In-browser ARTA/CSC Excel export',
           detail:
-            'A 2,100-line ExcelJS engine builds Masterlist, Office, and Multi-Tab Bulk .xlsx workbooks in memory in under 1s with N/A-excluded ARTA math and CART signatory blocks.',
+            'A 2,100-line ExcelJS engine builds Masterlist, Office, and Multi-Tab Bulk .xlsx workbooks in memory with N/A-excluded ARTA math and CART signatory blocks.',
         },
         {
           title: 'Postgres triggers and multi-office access',
@@ -368,7 +375,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Aug 2025 – Present',
     logo: '/projects/sjp2cd-logo.webp',
     summary:
-      'I built and deployed JP Connect for 7,207 student and faculty profiles in the 2025–26 school year. It schedules 781 exam slots with no overlaps, checks clearances against 14,778 registrar records, and tracks PHP 707,750 in SSC sanctions.',
+      'I built and deployed JP Connect for 7,207 student and faculty profiles in the 2025–26 school year. It schedules 781 exam slots with no overlaps, checks clearances against 14,778 registrar records, and tracks PHP 707,750 in SSC sanctions. Also shipped the OSA Clearance Assistant (Manifest V3 Chrome extension) used by campus offices to batch-clear student IDs on the legacy school portal.',
   },
   {
     id: 'owwa-intern',
@@ -377,7 +384,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Jan 2026 – May 2026',
     logo: '/projects/owwa-logo.webp',
     summary:
-      'I built two reporting systems: CSMR, a feedback portal with 4,632+ responses across 10 regional units, and SPRS, a monthly KPI platform. Consolidation that took 4 days in spreadsheets is now a one-click Excel export. The work earned two Certificates of Recognition.',
+      'I built two reporting systems: CSMR, a feedback portal with 4,632+ responses across 10 regional units, and SPRS, a monthly MFO accomplishment reporting platform. Consolidation that took 3 to 4 days in spreadsheets is now a one-click Excel export. The work earned two Certificates of Recognition.',
+    links: [
+      { label: 'csmr certificate', href: '/csmr.webp' },
+      { label: 'sprs certificate', href: '/sprs.webp' },
+    ],
   },
   {
     id: 'bsit-sjp2cd',
@@ -444,11 +455,6 @@ export const SETUP_GROUPS: SetupGroup[] = [
         note: 'Linux 7.2 kernel with COSMIC tiling workspaces.',
       },
       {
-        label: 'Panel Applet',
-        value: 'Aprilrics (built in Rust · libcosmic)',
-        note: 'Dynamic Island-style synced lyrics & 60 FPS waveform, listed on System76 COSMIC Orbit.',
-      },
-      {
         label: 'Shell & Terminal',
         value: 'fish 4.2.1 on cosmic-term (Noto Sans Mono)',
         note: 'Uses ripgrep, fd, and jq for local search and JSON filtering.',
@@ -465,6 +471,26 @@ export const SETUP_GROUPS: SetupGroup[] = [
     ],
   },
   {
+    id: 'tech-stack',
+    title: 'Tech Stack & Services',
+    rows: [
+      {
+        label: 'Frontend',
+        value:
+          'React 19, Next.js, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, Recharts, React Native',
+      },
+      {
+        label: 'Backend & Data',
+        value:
+          'PostgreSQL, Supabase, Upstash Redis, Node.js, Next.js Server Actions, REST APIs, Google SSO, Vercel',
+      },
+      {
+        label: 'APIs & Automation',
+        value: 'Google Apps Script, Resend, Google Calendar API, ExcelJS, Zod',
+      },
+    ],
+  },
+  {
     id: 'workflow-tools',
     title: 'Workflow & Daily Tools',
     rows: [
@@ -474,16 +500,12 @@ export const SETUP_GROUPS: SetupGroup[] = [
         note: 'Multi-agent workflows for planning, refactoring, and verification.',
       },
       {
-        label: 'Stack',
-        value: 'React 19, TypeScript, Next.js, Tailwind CSS v4, PostgreSQL',
-      },
-      {
-        label: 'Backend & Infra',
-        value: 'Supabase, Upstash Redis, Vercel',
-      },
-      {
         label: 'Browser & Design',
         value: 'Chromium DevTools, Stitch, Figma',
+      },
+      {
+        label: 'Version Control & CLI',
+        value: 'Git, GitHub, Vercel CLI, oxlint',
       },
     ],
   },

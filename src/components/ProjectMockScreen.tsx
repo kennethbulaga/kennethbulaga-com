@@ -2317,7 +2317,7 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
       {/* Footer */}
       {compact && (
         <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint">
-          <span>OWWA Region XI · MFO II KPIs</span>
+          <span>OWWA Region XI · MFO II Targets</span>
           <span className="text-accent-ink">PostgreSQL + Zod · ExcelJS</span>
         </div>
       )}
