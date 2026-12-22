@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import { getPostBySlug } from '@/lib/posts'
 
-export type RoutePath = '/' | '/setup' | '/blog'
+export type RoutePath = '/' | '/setup' | '/blog' | `/blog/${string}`
 
-const PAGE_META: Record<RoutePath, { title: string; description: string }> = {
+const PAGE_META: Record<
+  '/' | '/setup' | '/blog',
+  { title: string; description: string }
+> = {
   '/': {
     title: 'Kenneth Bulaga | Full-Stack Developer in Davao City',
     description:
@@ -16,13 +20,27 @@ const PAGE_META: Record<RoutePath, { title: string; description: string }> = {
   '/blog': {
     title: 'Blog | Kenneth Bulaga',
     description:
-      'Essays and notes from Kenneth Bulaga on software, psychology, and how he thinks about work and building things. Nothing published yet.',
+      'Essays and notes from Kenneth Bulaga on software, shipping real systems, and how he thinks about work and building things.',
   },
 }
 
+export function getBlogSlug(route: RoutePath): string | null {
+  if (!route.startsWith('/blog/')) return null
+  const slug = route.slice('/blog/'.length)
+  return slug || null
+}
+
 function normalizePath(pathname: string): RoutePath {
-  if (pathname === '/setup') return '/setup'
-  if (pathname === '/blog') return '/blog'
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (clean === '/setup') return '/setup'
+  if (clean === '/blog') return '/blog'
+  if (clean.startsWith('/blog/')) {
+    const slug = clean.slice('/blog/'.length)
+    if (/^[a-z0-9-]+$/i.test(slug)) {
+      return `/blog/${slug.toLowerCase()}`
+    }
+    return '/blog'
+  }
   return '/'
 }
 
@@ -41,7 +59,20 @@ export function useRoute() {
   }, [])
 
   useEffect(() => {
-    const meta = PAGE_META[route]
+    const slug = getBlogSlug(route)
+    const post = slug ? getPostBySlug(slug) : undefined
+    const meta = post
+      ? {
+          title: `${post.title} | Kenneth Bulaga`,
+          description: post.description || PAGE_META['/blog'].description,
+        }
+      : slug
+        ? {
+            title: 'Post Not Found | Kenneth Bulaga',
+            description: PAGE_META['/blog'].description,
+          }
+        : PAGE_META[route as '/' | '/setup' | '/blog']
+
     document.title = meta.title
     document
       .querySelector('meta[name="description"]')

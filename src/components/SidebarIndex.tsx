@@ -8,6 +8,7 @@ import {
   Search,
   Sun,
 } from 'lucide-react'
+import { DavaoClock } from '@/components/DavaoClock'
 import { PROFILE } from '@/data/portfolio'
 import type { RoutePath } from '@/hooks/useRoute'
 import type { ResolvedTheme, ThemePreference } from '@/hooks/useTheme'
@@ -17,7 +18,6 @@ interface SidebarIndexProps {
   route: RoutePath
   navigate: (path: RoutePath, hash?: string) => void
   onOpenCommand: () => void
-  davaoTime: string
   themePreference: ThemePreference
   resolvedTheme: ResolvedTheme
   onThemeChange: (
@@ -32,7 +32,6 @@ export function SidebarIndex({
   route,
   navigate,
   onOpenCommand,
-  davaoTime,
   themePreference,
   resolvedTheme,
   onThemeChange,
@@ -86,7 +85,8 @@ export function SidebarIndex({
               onClick={() => navigate('/blog')}
               className={cn(
                 'flex cursor-pointer items-center gap-2 text-left text-ink-muted pressable hover-ink',
-                route === '/blog' && 'text-accent-ink font-medium'
+                (route === '/blog' || route.startsWith('/blog/')) &&
+                  'text-accent-ink font-medium'
               )}
             >
               <BookOpen className="size-3.5 shrink-0" />
@@ -149,7 +149,7 @@ export function SidebarIndex({
             className="size-1.5 shrink-0 rounded-full bg-status status-pulse"
           />
           <span className="truncate">
-            Davao · {davaoTime}
+            Davao · <DavaoClock />
           </span>
         </div>
 

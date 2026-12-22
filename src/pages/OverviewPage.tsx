@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { Portrait } from '@/components/Portrait'
 import { GithubContributions } from '@/components/GithubContributions'
@@ -12,6 +12,7 @@ import {
   SIDE_PROJECTS,
   type ProjectItem,
 } from '@/data/portfolio'
+import { POSTS, formatPostDate } from '@/lib/posts'
 import type { RoutePath } from '@/hooks/useRoute'
 import type { ResolvedTheme } from '@/hooks/useTheme'
 
@@ -297,6 +298,28 @@ export function OverviewPage({
                 <p className="max-w-[58ch] text-[14px] text-ink-muted">
                   {item.summary}
                 </p>
+                {item.links && item.links.length > 0 && (
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[12px] text-ink-faint">
+                    {item.links.map((link, index) => (
+                      <Fragment key={link.href}>
+                        {index > 0 && (
+                          <span aria-hidden="true" className="text-hairline">
+                            ·
+                          </span>
+                        )}
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group inline-flex min-h-11 items-center gap-1 editorial-hover hover-accent sm:min-h-8"
+                        >
+                          <span>{link.label}</span>
+                          <ArrowUpRight className="size-3 arrow-nudge-ne" />
+                        </a>
+                      </Fragment>
+                    ))}
+                  </div>
+                )}
               </div>
             </li>
           ))}
@@ -362,10 +385,34 @@ export function OverviewPage({
           </button>
         </div>
 
-        <p className="max-w-[58ch] text-[14.5px] text-ink-muted">
-          Personal essays and notes on software, psychology, and how I think
-          about work and building things. Nothing published yet.
-        </p>
+        {POSTS.length === 0 ? (
+          <p className="max-w-[58ch] text-[14.5px] text-ink-muted">
+            Personal essays and notes on software, psychology, and how I think
+            about work and building things. Nothing published yet.
+          </p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-hairline">
+            {POSTS.slice(0, 3).map((post) => (
+              <li key={post.slug}>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/blog/${post.slug}`)}
+                  className="group flex w-full cursor-pointer flex-col gap-1 py-3.5 text-left pressable sm:grid sm:grid-cols-[120px_1fr] sm:gap-6"
+                >
+                  <span className="font-mono text-[12px] text-ink-faint tabular-nums">
+                    {formatPostDate(post.date)}
+                  </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[14.5px] font-medium text-ink editorial-hover group-hover:text-accent-ink">
+                      {post.title}
+                    </span>
+                    <ArrowRight className="size-3.5 shrink-0 text-ink-faint arrow-nudge-e group-hover:text-accent-ink" />
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* GitHub Contributions */}

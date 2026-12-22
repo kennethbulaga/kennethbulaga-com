@@ -2,7 +2,6 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { MobileHeader } from '@/components/MobileHeader'
 import { SidebarIndex } from '@/components/SidebarIndex'
 import { PROFILE, type ProjectItem } from '@/data/portfolio'
-import { useDavaoClock } from '@/hooks/useDavaoClock'
 import { useRoute } from '@/hooks/useRoute'
 import { useTheme } from '@/hooks/useTheme'
 import { OverviewPage } from '@/pages/OverviewPage'
@@ -27,7 +26,6 @@ const CommandPalette = lazy(() =>
 export function App() {
   const { preference, resolvedTheme, setTheme } = useTheme()
   const { route, navigate } = useRoute()
-  const davaoTime = useDavaoClock()
 
   const [commandOpen, setCommandOpen] = useState(false)
   const [commandEverOpened, setCommandEverOpened] = useState(false)
@@ -99,7 +97,6 @@ export function App() {
         route={route}
         navigate={navigate}
         onOpenCommand={openCommand}
-        davaoTime={davaoTime}
         themePreference={preference}
         resolvedTheme={resolvedTheme}
         onThemeChange={setTheme}
@@ -112,7 +109,6 @@ export function App() {
           route={route}
           navigate={navigate}
           onOpenCommand={openCommand}
-          davaoTime={davaoTime}
           themePreference={preference}
           resolvedTheme={resolvedTheme}
           onThemeChange={setTheme}
@@ -124,8 +120,8 @@ export function App() {
           <Suspense fallback={<div className="min-h-[60dvh]" />}>
             {route === '/setup' ? (
               <SetupPage navigate={navigate} />
-            ) : route === '/blog' ? (
-              <BlogPage navigate={navigate} />
+            ) : route === '/blog' || route.startsWith('/blog/') ? (
+              <BlogPage route={route} navigate={navigate} />
             ) : (
               <OverviewPage
                 resolvedTheme={resolvedTheme}

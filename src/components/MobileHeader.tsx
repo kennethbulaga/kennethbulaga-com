@@ -18,6 +18,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer'
+import { DavaoClock } from '@/components/DavaoClock'
 import { PROFILE } from '@/data/portfolio'
 import type { RoutePath } from '@/hooks/useRoute'
 import type { ResolvedTheme, ThemePreference } from '@/hooks/useTheme'
@@ -27,7 +28,6 @@ interface MobileHeaderProps {
   route: RoutePath
   navigate: (path: RoutePath, hash?: string) => void
   onOpenCommand: () => void
-  davaoTime: string
   themePreference: ThemePreference
   resolvedTheme: ResolvedTheme
   onThemeChange: (
@@ -42,7 +42,6 @@ export function MobileHeader({
   route,
   navigate,
   onOpenCommand,
-  davaoTime,
   themePreference,
   resolvedTheme,
   onThemeChange,
@@ -98,7 +97,7 @@ export function MobileHeader({
                     className="size-1.5 rounded-full bg-status status-pulse"
                   />
                   <span>
-                    {PROFILE.timezoneLabel} · {davaoTime}
+                    {PROFILE.timezoneLabel} · <DavaoClock />
                   </span>
                 </DrawerDescription>
               </DrawerHeader>
@@ -119,7 +118,8 @@ export function MobileHeader({
                   onClick={() => go('/blog')}
                   className={cn(
                     'pressable flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
-                    route === '/blog' && 'bg-stone text-accent-ink font-medium'
+                    (route === '/blog' || route.startsWith('/blog/')) &&
+                      'bg-stone text-accent-ink font-medium'
                   )}
                 >
                   <BookOpen className="size-4" />
