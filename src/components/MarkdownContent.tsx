@@ -277,7 +277,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
                   alt={block.alt}
                   loading="lazy"
                   decoding="async"
-                  className="w-full rounded-md border border-hairline bg-surface object-cover"
+                  className="max-h-[540px] w-full rounded-md border border-hairline bg-surface object-contain"
                 />
                 {block.caption && (
                   <figcaption className="font-mono text-[12px] text-ink-faint">

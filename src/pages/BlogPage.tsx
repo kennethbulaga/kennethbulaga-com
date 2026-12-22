@@ -48,42 +48,53 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
             onClick={() => navigate('/blog')}
             className="-mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable lg:-mt-3"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
             <span>All notes</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] text-ink-faint tabular-nums">
-            {post.date && <time dateTime={post.date}>{formatPostDate(post.date)}</time>}
-            <span aria-hidden="true" className="text-hairline">
-              ·
-            </span>
-            <span>{post.readingMinutes} min read</span>
-            {post.tags.length > 0 && (
-              <>
-                <span aria-hidden="true" className="text-hairline">
-                  ·
-                </span>
-                <span>{post.tags.join(', ')}</span>
-              </>
+          <div className="flex flex-col gap-3">
+            <h1
+              id="page-heading"
+              tabIndex={-1}
+              className="allo-display text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-ink text-balance outline-none sm:text-[36px]"
+            >
+              {post.title}
+            </h1>
+
+            {post.description && (
+              <p className="max-w-[58ch] text-[15.5px] leading-relaxed text-ink-muted">
+                {post.description}
+              </p>
             )}
           </div>
 
-          <h1
-            id="page-heading"
-            tabIndex={-1}
-            className="allo-display text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-ink outline-none sm:text-[36px]"
-          >
-            {post.title}
-          </h1>
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-y border-hairline py-3 font-mono text-[12px] text-ink-faint tabular-nums">
+            <div className="flex items-center gap-2">
+              {post.date && (
+                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              )}
+              <span aria-hidden="true" className="text-ink-faint/50">
+                ·
+              </span>
+              <span>{post.readingMinutes} min read</span>
+            </div>
 
-          {post.description && (
-            <p className="max-w-[58ch] text-[15.5px] leading-relaxed text-ink-muted">
-              {post.description}
-            </p>
-          )}
+            {post.tags.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-sm bg-stone px-2 py-0.5 text-[11px] text-ink-muted"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
         </header>
 
-        <div className="border-t border-hairline pt-8">
+        <div className="pt-1">
           <MarkdownContent content={post.content} />
         </div>
 
@@ -136,25 +147,30 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
                 onClick={() => navigate(`/blog/${post.slug}`)}
                 className="group flex w-full cursor-pointer flex-col gap-1.5 py-5 text-left pressable sm:grid sm:grid-cols-[120px_1fr] sm:gap-6"
               >
-                <span className="font-mono text-[12px] text-ink-faint tabular-nums">
-                  {formatPostDate(post.date)}
-                </span>
+                <div className="flex items-center gap-2 font-mono text-[12px] text-ink-faint tabular-nums sm:flex-col sm:items-start sm:gap-0.5">
+                  <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                  <span aria-hidden="true" className="text-ink-faint/50 sm:hidden">
+                    ·
+                  </span>
+                  <span className="text-[11px] text-ink-faint/80">
+                    {post.readingMinutes} min read
+                  </span>
+                </div>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[15.5px] font-medium text-ink editorial-hover group-hover:text-accent-ink">
                       {post.title}
                     </span>
-                    <ArrowRight className="size-3.5 shrink-0 text-ink-faint arrow-nudge-e group-hover:text-accent-ink" />
+                    <ArrowRight
+                      className="size-3.5 shrink-0 text-ink-faint arrow-nudge-e group-hover:text-accent-ink"
+                      aria-hidden="true"
+                    />
                   </div>
                   {post.description && (
                     <p className="max-w-[56ch] text-[14px] text-ink-muted">
                       {post.description}
                     </p>
                   )}
-                  <span className="font-mono text-[11.5px] text-ink-faint">
-                    {post.readingMinutes} min read
-                    {post.tags.length > 0 ? ` · ${post.tags.join(', ')}` : ''}
-                  </span>
                 </div>
               </button>
             </li>
