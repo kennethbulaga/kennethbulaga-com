@@ -44,9 +44,17 @@ After that, I waited. Months passed while it moved through the approval chain, a
 
 ## What changed from v1 to today
 
-Even while the approval was moving, the system was already running on campus. Once everything was finalized, I rebuilt the rough no-login prototype into the version running today: institutional Google SSO, 7 role-based workspaces, two-stage room and proctor conflict checks, registrar masterlist matching, and the SSC sanctions ledger serving 7,207 profiles across 9 departments.
+Even while the approval was moving, the system was already running on campus. Once everything was finalized, I rebuilt the rough no-login prototype into the version running today: institutional Google SSO, 7 role-based workspaces, the two-stage conflict validator, registrar masterlist matching, and the SSC sanctions ledger serving 7,207 profiles across 9 departments.
 
 ![JP Connect student dashboard showing SSC clearance, exam schedule, and attendance history](/blog/jp-connect-student-dashboard.webp "The rebuilt student dashboard: SSC clearance status, QR attendance pass, exam schedule, and sanction records in one place.")
+
+## Fixing exam conflicts before publish
+
+Remember the line in that Facebook announcement saying new conflicts from revisions could no longer be addressed? That was the biggest reason the rebuild mattered.
+
+When the exam scheduler uploads an `.xlsx` sheet into JP Connect, the importer auto-detects the header row, parses messy time strings like `600PM-800PM`, and maps abbreviated faculty names through a reusable alias table so they only have to be resolved once. Before a schedule can be published, JP Connect blocks three hard conflicts: double-booked rooms, double-booked proctors, and instructors accidentally assigned to proctor their own class. A sweep-line check flags conflicts live in the browser while the scheduler edits, and a `FOR UPDATE`-locked PostgreSQL publish check re-verifies every row in the database so a broken schedule cannot go live.
+
+On the student and faculty side, students save their offer codes to see their personal timetable and get warned if any of their own exams overlap. Both students and proctors can also sync their schedules straight to Google Calendar with 1-day and 30-minute reminders, updating or removing stale events automatically if a room or time changes.
 
 Seeing it go from a rough prototype to a standing display on campus and getting feedback from faculty made the months of waiting worth it.
 
