@@ -1,5 +1,6 @@
-import { Fragment, type CSSProperties } from 'react'
+import { Fragment, Suspense, lazy, useState, type CSSProperties } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
+import type { ActiveCertificate } from '@/components/CertificateDialog'
 import { Portrait } from '@/components/Portrait'
 import { GithubContributions } from '@/components/GithubContributions'
 import { HeroWarpWash } from '@/components/PaperShaders'
@@ -16,6 +17,12 @@ import { POSTS, formatPostDate } from '@/lib/posts'
 import type { RoutePath } from '@/hooks/useRoute'
 import type { ResolvedTheme } from '@/hooks/useTheme'
 
+const CertificateDialog = lazy(() =>
+  import('@/components/CertificateDialog').then((m) => ({
+    default: m.CertificateDialog,
+  }))
+)
+
 interface OverviewPageProps {
   resolvedTheme: ResolvedTheme
   navigate: (path: RoutePath, hash?: string) => void
@@ -31,6 +38,8 @@ export function OverviewPage({
   emailCopied,
   onCopyEmail,
 }: OverviewPageProps) {
+  const [activeCert, setActiveCert] = useState<ActiveCertificate | null>(null)
+  const [certOpen, setCertOpen] = useState(false)
   return (
     <div className="flex flex-col gap-10 pb-16">
       {/* Hero / About */}
@@ -307,15 +316,21 @@ export function OverviewPage({
                             ·
                           </span>
                         )}
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="group inline-flex min-h-11 items-center gap-1 editorial-hover hover-accent sm:min-h-8"
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveCert({
+                              label: link.label,
+                              href: link.href,
+                              org: item.org,
+                            })
+                            setCertOpen(true)
+                          }}
+                          className="group inline-flex min-h-11 cursor-pointer items-center gap-1 editorial-hover hover-accent pressable sm:min-h-8"
                         >
                           <span>{link.label}</span>
-                          <ArrowUpRight className="size-3 arrow-nudge-ne" />
-                        </a>
+                          <ArrowUpRight className="size-3 arrow-nudge-ne" aria-hidden="true" />
+                        </button>
                       </Fragment>
                     ))}
                   </div>
@@ -501,6 +516,16 @@ export function OverviewPage({
           </div>
         </div>
       </footer>
+
+      {activeCert && (
+        <Suspense fallback={null}>
+          <CertificateDialog
+            certificate={activeCert}
+            open={certOpen}
+            onOpenChange={setCertOpen}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }
