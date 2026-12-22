@@ -398,6 +398,12 @@ export const EXPERIENCE: ExperienceItem[] = [
     logo: '/projects/sjp2cd-logo.webp',
     summary:
       "Received the Institutional Service Award, the college's highest student honor, in 2026. Also a Dean's Lister, SSC Senator, and Davao HackEstate 2025 participant.",
+    links: [
+      {
+        label: 'institutional service award',
+        href: '/institutional-service-award.webp',
+      },
+    ],
   },
 ]
 
