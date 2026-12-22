@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 
+const DAVAO_TIME_FORMATTER = new Intl.DateTimeFormat('en-PH', {
+  timeZone: 'Asia/Manila',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: true,
+})
+
 function formatDavaoTime(date: Date): string {
-  return new Intl.DateTimeFormat('en-PH', {
-    timeZone: 'Asia/Manila',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  }).format(date)
+  return DAVAO_TIME_FORMATTER.format(date)
 }
 
 export function useDavaoClock(): string {

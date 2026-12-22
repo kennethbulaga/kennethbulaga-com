@@ -64,10 +64,9 @@ export function useTheme() {
   const [preference, setPreference] = useState<ThemePreference>(() =>
     readStoredPreference()
   )
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => {
-    const initial = readStoredPreference()
-    return initial === 'system' ? getSystemTheme() : initial
-  })
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() =>
+    preference === 'system' ? getSystemTheme() : preference
+  )
 
   useEffect(() => {
     applyThemeToDocument(preference)

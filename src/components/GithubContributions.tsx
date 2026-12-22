@@ -67,10 +67,15 @@ function toWeeks(days: ContributionsApiDay[]): ContributionWeek[] {
   return weeks
 }
 
+let cachedContributions: typeof GITHUB_CONTRIBUTIONS_SNAPSHOT | null = null
+
 export function GithubContributions() {
-  const [data, setData] = useState(GITHUB_CONTRIBUTIONS_SNAPSHOT)
+  const [data, setData] = useState(
+    () => cachedContributions ?? GITHUB_CONTRIBUTIONS_SNAPSHOT
+  )
 
   useEffect(() => {
+    if (cachedContributions) return
     const controller = new AbortController()
     fetch('https://github-contributions-api.jogruber.de/v4/kennethbulaga?y=last', {
       signal: controller.signal,
@@ -87,10 +92,12 @@ export function GithubContributions() {
           ) {
             return
           }
-          setData({
+          const next = {
             total: json.total.lastYear,
             weeks: toWeeks(json.contributions),
-          })
+          }
+          cachedContributions = next
+          setData(next)
         }
       )
       .catch(() => {
