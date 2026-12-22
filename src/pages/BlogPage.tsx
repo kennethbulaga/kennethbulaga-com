@@ -132,8 +132,7 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
           Blog
         </h1>
         <p className="max-w-[58ch] text-[15px] text-ink-muted">
-          Essays and notes on software, shipping real systems, and how I think
-          about work and building things.
+          Notes on things I&apos;ve built, shipped, and learned along the way.
           {POSTS.length === 0 ? ' Nothing published yet.' : ''}
         </p>
       </div>
@@ -145,7 +144,7 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
               <button
                 type="button"
                 onClick={() => navigate(`/blog/${post.slug}`)}
-                className="group flex w-full cursor-pointer flex-col gap-1.5 py-5 text-left pressable sm:grid sm:grid-cols-[120px_1fr] sm:gap-6"
+                className="group flex w-full cursor-pointer flex-col gap-1.5 py-5 text-left pressable sm:grid sm:grid-cols-[120px_1fr] sm:items-baseline sm:gap-6"
               >
                 <div className="flex items-center gap-2 font-mono text-[12px] text-ink-faint tabular-nums sm:flex-col sm:items-start sm:gap-0.5">
                   <time dateTime={post.date}>{formatPostDate(post.date)}</time>

@@ -60,7 +60,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
             {group.rows.map((row) => (
               <div
                 key={row.label}
-                className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[170px_1fr] sm:gap-6"
+                className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[170px_1fr] sm:items-baseline sm:gap-6"
               >
                 <dt className="font-mono text-[12px] text-ink-faint">
                   {row.label}

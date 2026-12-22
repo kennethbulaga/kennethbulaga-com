@@ -20,7 +20,7 @@ const PAGE_META: Record<
   '/blog': {
     title: 'Blog | Kenneth Bulaga',
     description:
-      'Essays and notes from Kenneth Bulaga on software, shipping real systems, and how he thinks about work and building things.',
+      "Notes from Kenneth Bulaga on things he's built, shipped, and learned along the way.",
   },
 }
 

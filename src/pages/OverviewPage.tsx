@@ -269,7 +269,7 @@ export function OverviewPage({
           {EXPERIENCE.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col gap-1.5 py-4 sm:grid sm:grid-cols-[120px_1fr] sm:gap-6"
+              className="flex flex-col gap-1.5 py-4 sm:grid sm:grid-cols-[120px_1fr] sm:items-baseline sm:gap-6"
             >
               <span className="font-mono text-[12px] text-ink-faint tabular-nums">
                 {item.period}
@@ -281,11 +281,11 @@ export function OverviewPage({
                       src={item.logo}
                       alt=""
                       aria-hidden="true"
-                      width={20}
-                      height={20}
+                      width={24}
+                      height={24}
                       loading="lazy"
                       decoding="async"
-                      className="size-5 shrink-0 rounded-full border border-hairline bg-surface p-0.5 object-contain"
+                      className="size-6 shrink-0 rounded-full border border-hairline bg-surface p-0.5 object-contain"
                     />
                   )}
                   <span className="text-[14.5px] font-medium text-ink">
@@ -352,7 +352,7 @@ export function OverviewPage({
           {SETUP_TEASER.map((row) => (
             <div
               key={row.label}
-              className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-6"
+              className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[140px_1fr] sm:items-baseline sm:gap-6"
             >
               <dt className="font-mono text-[12px] text-ink-faint">
                 {row.label}
@@ -387,8 +387,8 @@ export function OverviewPage({
 
         {POSTS.length === 0 ? (
           <p className="max-w-[58ch] text-[14.5px] text-ink-muted">
-            Personal essays and notes on software, psychology, and how I think
-            about work and building things. Nothing published yet.
+            Notes on things I&apos;ve built, shipped, and learned along the way.
+            Nothing published yet.
           </p>
         ) : (
           <ul className="flex flex-col divide-y divide-hairline">
@@ -397,7 +397,7 @@ export function OverviewPage({
                 <button
                   type="button"
                   onClick={() => navigate(`/blog/${post.slug}`)}
-                  className="group flex w-full cursor-pointer flex-col gap-1 py-3.5 text-left pressable sm:grid sm:grid-cols-[120px_1fr] sm:gap-6"
+                  className="group flex w-full cursor-pointer flex-col gap-1 py-3.5 text-left pressable sm:grid sm:grid-cols-[120px_1fr] sm:items-baseline sm:gap-6"
                 >
                   <span className="font-mono text-[12px] text-ink-faint tabular-nums">
                     {formatPostDate(post.date)}
