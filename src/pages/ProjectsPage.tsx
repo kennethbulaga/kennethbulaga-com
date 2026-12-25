@@ -9,7 +9,6 @@ import {
   Monitor,
   Play,
 } from 'lucide-react'
-import { NeuroNoiseStrip } from '@/components/PaperShaders'
 import { ProjectMockScreen } from '@/components/ProjectMockScreen'
 import {
   Dialog,
@@ -24,28 +23,22 @@ import {
   type ProjectItem,
 } from '@/data/portfolio'
 import type { RoutePath } from '@/hooks/useRoute'
-import type { ResolvedTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
 
 const ZOOMABLE_PROJECTS = PROJECTS.filter((p) => Boolean(p.previewImage))
 
 interface ProjectsPageProps {
-  resolvedTheme: ResolvedTheme
   navigate: (path: RoutePath, hash?: string) => void
 }
 
 interface ProjectShelfProps {
   project: ProjectItem
-  isFlagship: boolean
-  resolvedTheme: ResolvedTheme
   navigate: (path: RoutePath, hash?: string) => void
   onZoomPreview: (project: ProjectItem) => void
 }
 
 function ProjectShelf({
   project,
-  isFlagship,
-  resolvedTheme,
   navigate,
   onZoomPreview,
 }: ProjectShelfProps) {
@@ -162,55 +155,18 @@ function ProjectShelf({
 
       {/* Interactive preview shelf */}
       <div className="overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_1px_2px_rgba(23,22,20,0.04)] dark:shadow-none">
-        {isFlagship ? (
-          <NeuroNoiseStrip resolvedTheme={resolvedTheme} className="h-10">
-            <div
-              className={cn(
-                'flex min-w-0 items-center gap-2 font-mono text-[11px]',
-                resolvedTheme === 'dark' ? 'text-white' : 'text-ink'
-              )}
-            >
-              <span className="truncate font-medium">{project.name}</span>
-              <span
-                className={cn(
-                  'hidden sm:inline',
-                  resolvedTheme === 'dark' ? 'text-white/65' : 'text-ink-faint'
-                )}
-              >
-                ·
-              </span>
-              <span
-                className={cn(
-                  'hidden truncate sm:inline',
-                  resolvedTheme === 'dark' ? 'text-white/80' : 'text-accent-ink'
-                )}
-              >
-                {stripLabel}
-              </span>
-            </div>
-            <span
-              className={cn(
-                'shrink-0 font-mono text-[11px] tabular-nums',
-                resolvedTheme === 'dark' ? 'text-white/80' : 'text-accent-ink'
-              )}
-            >
-              {project.year}
-            </span>
-          </NeuroNoiseStrip>
-        ) : (
-          <div className="flex h-10 items-center justify-between border-b border-hairline bg-stone/50 px-4">
-            <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-ink">
-              <span className="truncate font-medium">{project.name}</span>
-              <span className="hidden text-ink-faint sm:inline">·</span>
-              <span className="hidden truncate text-ink-muted sm:inline">
-                {stripLabel}
-              </span>
-            </div>
-            <span className="shrink-0 font-mono text-[11px] text-ink-faint tabular-nums">
-              {project.year}
+        <div className="flex h-10 items-center justify-between border-b border-hairline bg-stone/50 px-4">
+          <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-ink">
+            <span className="truncate font-medium">{project.name}</span>
+            <span className="hidden text-ink-faint sm:inline">·</span>
+            <span className="hidden truncate text-ink-muted sm:inline">
+              {stripLabel}
             </span>
           </div>
-        )}
+          <span className="shrink-0 font-mono text-[11px] text-ink-faint tabular-nums">
+            {project.year}
+          </span>
+        </div>
 
         <div
           className={cn(
@@ -335,7 +291,7 @@ function ProjectShelf({
   )
 }
 
-export function ProjectsPage({ resolvedTheme, navigate }: ProjectsPageProps) {
+export function ProjectsPage({ navigate }: ProjectsPageProps) {
   const [zoomedProject, setZoomedProject] = useState<ProjectItem | null>(null)
   const [zoomOpen, setZoomOpen] = useState(false)
 
@@ -458,12 +414,10 @@ export function ProjectsPage({ resolvedTheme, navigate }: ProjectsPageProps) {
         </nav>
       </div>
 
-      {PROJECTS.map((project, index) => (
+      {PROJECTS.map((project) => (
         <ProjectShelf
           key={project.id}
           project={project}
-          isFlagship={index === 0}
-          resolvedTheme={resolvedTheme}
           navigate={navigate}
           onZoomPreview={(item) => {
             setZoomedProject(item)

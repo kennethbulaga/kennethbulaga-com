@@ -144,10 +144,6 @@ export default defineConfig({
               name: 'radix-vendor',
               test: /node_modules[\\/](radix-ui|@radix-ui)[\\/]/,
             },
-            {
-              name: 'shaders-vendor',
-              test: /node_modules[\\/]@paper-design[\\/]/,
-            },
           ],
         },
       },

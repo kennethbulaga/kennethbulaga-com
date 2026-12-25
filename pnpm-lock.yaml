@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@paper-design/shaders-react':
-        specifier: ^0.0.84
-        version: 0.0.84(@types/react@19.3.4)(react@19.3.1)
       allo-font:
         specifier: ^1.2.5
         version: 1.2.5
@@ -393,18 +390,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
-
-  '@paper-design/shaders-react@0.0.84':
-    resolution: {integrity: sha512-Lq7OsitcVnDpZAFzZN3SPWYI9vfuQFsj9o7vmHPWDOLOmiwTFYyGOx7+yngc9+M2zjohn5nNME/SVdbXLIxVrw==}
-    peerDependencies:
-      '@types/react': ^18 || ^19
-      react: ^18 || ^19
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@paper-design/shaders@0.0.84':
-    resolution: {integrity: sha512-Ujcxv+nMB6Mvp7Ew3fRWU/QtEXSxR4KOZTKrgMkVV7Q66EEuDlhpFasbMcmIs9Qd2mzfnIGDxpYCTS0Q1gdQxA==}
 
   '@radix-ui/react-accessible-icon@1.2.5':
     resolution: {integrity: sha512-nonjeuvOCXAQ/exO4DX9T+Hm5m/vyfREkJgqe9d0f/LvsLWFYniMecJT41SnstkEgKwAgrmJoucyBtM+8RIZKg==}
@@ -2806,15 +2791,6 @@ snapshots:
 
   '@oxlint/binding-win32-x64-msvc@1.98.0':
     optional: true
-
-  '@paper-design/shaders-react@0.0.84(@types/react@19.3.4)(react@19.3.1)':
-    dependencies:
-      '@paper-design/shaders': 0.0.84
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-
-  '@paper-design/shaders@0.0.84': {}
 
   '@radix-ui/react-accessible-icon@1.2.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:

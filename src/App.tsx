@@ -176,10 +176,7 @@ export function App() {
         <main className="w-full min-w-0 max-w-[740px] flex-1 pt-8 pb-[env(safe-area-inset-bottom,0px)] lg:pt-12">
           <Suspense fallback={<div className="min-h-[60dvh]" />}>
             {route === '/projects' ? (
-              <ProjectsPage
-                resolvedTheme={resolvedTheme}
-                navigate={navigate}
-              />
+              <ProjectsPage navigate={navigate} />
             ) : route === '/setup' ? (
               <SetupPage navigate={navigate} />
             ) : route === '/blog' || route.startsWith('/blog/') ? (

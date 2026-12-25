@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@paper-design/shaders-react": "^0.0.84",
     "allo-font": "^1.2.5",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
