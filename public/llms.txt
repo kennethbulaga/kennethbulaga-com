@@ -1,0 +1,45 @@
+# Kenneth Bulaga
+
+> Full-stack developer based in Davao City, Philippines. I build websites, web apps, and internal reporting systems for businesses and organizations, from design through deployment and maintenance.
+
+## Profile & Links
+
+- Website: https://kennethbulaga.co
+- Role: Full-Stack Developer
+- Location: Davao City, PH (UTC+8)
+- Email: kennethbulaga.dev@gmail.com
+- GitHub: https://github.com/kennethbulaga
+- LinkedIn: https://www.linkedin.com/in/kenneth-bulaga/
+- Resume (PDF): https://kennethbulaga.co/Kenneth_Bulaga_Resume.pdf
+- vCard: https://kennethbulaga.co/kenneth-bulaga.vcf
+- RSS Feed: https://kennethbulaga.co/rss.xml
+
+## Shipped Projects
+
+- [JP Connect](https://jp-connect.vercel.app/) (2025-2026): Campus operations web app for St. John Paul II College of Davao covering exam schedules, proctoring duties, sanctions, and SSC e-clearance across 7,207 authenticated profiles, 9 departments, and 7 RBAC roles. Validates 781 exam rows against 14,778 registrar masterlist records with zero room, proctor, or self-proctor overlaps, tracks PHP 707,750 in SSC clearance collections, and syncs schedules to Google Calendar. Stack: Next.js, React, TypeScript, PostgreSQL, Supabase, Google Calendar API, fflate, Tailwind CSS. Write-up: https://kennethbulaga.co/blog/how-i-pitched-and-shipped-jp-connect
+- [LaagDVO](https://laagdvo.me/) (2026): Account-free live events map and directory for Davao City and Samal with synchronized list and MapLibre GL vector map views, URL-synced filters across 6 time windows, 7 areas, and 6 categories, Asia/Manila database-level RLS auto-expiry, Cloudflare Turnstile-verified poster submissions, and per-event Open Graph previews. Stack: React 19, TypeScript, Vite, MapLibre GL, Supabase, PostgreSQL, Cloudflare Turnstile, Zod, Tailwind CSS, Vercel. Source: https://github.com/kennethbulaga/laagdvo
+- [JP Intrams](https://jp-intrams.vercel.app/) (2025): Live intramurals leaderboard and 5-slide gym projector display (`/tv`) across 9 departments and 23 events. Separates high-volume student cheering (66,423 cheers handled via a rate-limited Upstash Redis Lua script) from official referee scoring synced over Supabase Realtime with an append-only ledger. Stack: Next.js, React, TypeScript, Supabase Realtime, PostgreSQL, Upstash Redis, Tailwind CSS.
+- OWWA CSMR System (2026): Internal citizen satisfaction survey reporting portal for OWWA Region XI consolidating 4,632 citizen and OFW responses across 10 regional units and 72 monthly reports. Replaced 3 to 4 working days of manual spreadsheet reconciliation with live sum-parity validation, on-demand JSONB snapshot rollups, and 1-click ARTA/CSC Excel exports via ExcelJS. Stack: Next.js, React, TypeScript, PostgreSQL, Supabase, ExcelJS, Recharts, Tailwind CSS.
+- OWWA SPRS Platform (2026): Monthly MFO performance reporting platform for OWWA Region XI tracking annual targets, 4-way Male/Female by Land-Based (LB) and Sea-Based (SB) worker rollups, office-scoped data entry, and 1-click multi-sheet OWWA Central Excel exports. Stack: Next.js, TypeScript, PostgreSQL, Supabase SSR, Zod, ExcelJS, Recharts, Tailwind CSS.
+
+## Tools & Open Source
+
+- [Aprilrics](https://github.com/kennethbulaga/aprilrics): Dynamic Island-style COSMIC panel applet built in Rust (`libcosmic`) for Pop!_OS showing synced lyrics, MPRIS controls, and a 60 FPS audio waveform. Listed on [System76 Orbit](https://orbit.system76.com/#applets).
+- [OSA Clearance Assistant](https://github.com/kennethbulaga/osa-clearance-assistant): Manifest V3 Chrome extension with a Shadow DOM panel that lets OSA and SSC staff batch-clear student IDs on the legacy school portal.
+
+## Experience & Education
+
+- Full-Stack Developer (Freelance Contract), St. John Paul II College of Davao (Aug 2025 - Present): Built and deployed JP Connect for 7,207 profiles and shipped the OSA Clearance Assistant Chrome extension.
+- Software Developer Intern, OWWA Region XI (Jan 2026 - May 2026): Built the CSMR and SPRS reporting systems for regional units; received two OWWA Region XI Certificates of Recognition.
+- BS in Information Technology, St. John Paul II College of Davao (May 2026): Institutional Service Award (2026), Dean's Lister, SSC Senator, Davao HackEstate 2025 participant.
+
+## Blog
+
+- [How I pitched and shipped JP Connect as a student](https://kennethbulaga.co/blog/how-i-pitched-and-shipped-jp-connect) (2026-12-22): How a rough student council tool turned into a campus-wide exam and clearance app for 7,207 profiles, and what it took to get it approved and paid.
+
+## Pages
+
+- [Overview](https://kennethbulaga.co/)
+- [Projects](https://kennethbulaga.co/projects)
+- [Blog](https://kennethbulaga.co/blog)
+- [Setup & Colophon](https://kennethbulaga.co/setup)

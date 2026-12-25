@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Bulaga;Kenneth;;;
+FN:Kenneth Bulaga
+TITLE:Full-Stack Developer
+EMAIL;TYPE=INTERNET:kennethbulaga.dev@gmail.com
+TEL;TYPE=CELL:+639513929917
+URL:https://kennethbulaga.co
+ADR;TYPE=WORK:;;Davao City;;;Philippines
+END:VCARD

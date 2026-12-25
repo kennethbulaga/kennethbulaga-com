@@ -26,8 +26,9 @@ dist-ssr
 # Vercel
 .vercel
 
-# Local resume source
+# Local resume source & agent skills
 resume/
+.agents/
 
 # Environment
 .env

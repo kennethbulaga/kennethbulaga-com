@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kenneth Bulaga | Blog</title>
+    <link>https://kennethbulaga.co/blog</link>
+    <description>Notes from Kenneth Bulaga on things built, shipped, and learned along the way.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://kennethbulaga.co/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How I pitched and shipped JP Connect as a student</title>
+      <link>https://kennethbulaga.co/blog/how-i-pitched-and-shipped-jp-connect</link>
+      <guid isPermaLink="true">https://kennethbulaga.co/blog/how-i-pitched-and-shipped-jp-connect</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How a rough student council tool turned into a campus-wide exam and clearance app for 7,207 profiles, and what it took to get it approved and paid.</description>
+      <category>jp-connect</category>
+      <category>shipping</category>
+      <category>freelance</category>
+    </item>
+  </channel>
+</rss>
