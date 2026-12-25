@@ -1,16 +1,26 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getPostBySlug } from '@/lib/posts'
 
-export type RoutePath = '/' | '/setup' | '/blog' | `/blog/${string}`
+export type RoutePath =
+  | '/'
+  | '/projects'
+  | '/setup'
+  | '/blog'
+  | `/blog/${string}`
 
 const PAGE_META: Record<
-  '/' | '/setup' | '/blog',
+  '/' | '/projects' | '/setup' | '/blog',
   { title: string; description: string }
 > = {
   '/': {
     title: 'Kenneth Bulaga | Full-Stack Developer in Davao City',
     description:
       'Full-stack developer in Davao City building websites and web apps for businesses and organizations, from design to deployment and maintenance. Open to freelance projects and junior full-stack roles.',
+  },
+  '/projects': {
+    title: 'Projects | Kenneth Bulaga',
+    description:
+      'Interactive previews and engineering highlights of web apps, reporting systems, and tools built by Kenneth Bulaga.',
   },
   '/setup': {
     title: 'Setup | Kenneth Bulaga',
@@ -32,6 +42,7 @@ export function getBlogSlug(route: RoutePath): string | null {
 
 function normalizePath(pathname: string): RoutePath {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (clean === '/projects') return '/projects'
   if (clean === '/setup') return '/setup'
   if (clean === '/blog') return '/blog'
   if (clean.startsWith('/blog/')) {
@@ -71,7 +82,7 @@ export function useRoute() {
             title: 'Post Not Found | Kenneth Bulaga',
             description: PAGE_META['/blog'].description,
           }
-        : PAGE_META[route as '/' | '/setup' | '/blog']
+        : PAGE_META[route as '/' | '/projects' | '/setup' | '/blog']
 
     document.title = meta.title
     document
@@ -103,6 +114,8 @@ export function useRoute() {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' })
           return
         }
+        // Lazy route isn't mounted yet; let its mount effect scroll straight to #hash
+        if (currentPath !== nextPath) return
       }
       window.scrollTo({ top: 0, behavior: 'auto' })
       const heading = document.getElementById('page-heading')

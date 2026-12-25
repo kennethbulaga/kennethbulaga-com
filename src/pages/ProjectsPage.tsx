@@ -1,0 +1,622 @@
+import { useCallback, useEffect, useState, type CSSProperties } from 'react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Monitor,
+  Play,
+} from 'lucide-react'
+import { NeuroNoiseStrip } from '@/components/PaperShaders'
+import { ProjectMockScreen } from '@/components/ProjectMockScreen'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import {
+  PROJECTS,
+  SIDE_PROJECTS,
+  type ProjectItem,
+} from '@/data/portfolio'
+import type { RoutePath } from '@/hooks/useRoute'
+import type { ResolvedTheme } from '@/hooks/useTheme'
+import { cn } from '@/lib/utils'
+
+const ZOOMABLE_PROJECTS = PROJECTS.filter((p) => Boolean(p.previewImage))
+
+interface ProjectsPageProps {
+  resolvedTheme: ResolvedTheme
+  navigate: (path: RoutePath, hash?: string) => void
+}
+
+interface ProjectShelfProps {
+  project: ProjectItem
+  isFlagship: boolean
+  resolvedTheme: ResolvedTheme
+  navigate: (path: RoutePath, hash?: string) => void
+  onZoomPreview: (project: ProjectItem) => void
+}
+
+function ProjectShelf({
+  project,
+  isFlagship,
+  resolvedTheme,
+  navigate,
+  onZoomPreview,
+}: ProjectShelfProps) {
+  const [showDemo, setShowDemo] = useState(false)
+
+  const stripLabel =
+    showDemo && project.demoVideoUrl
+      ? 'Recorded demo'
+      : project.previewImage
+        ? 'Live screenshot'
+        : 'Interactive reconstruction · internal gov app'
+
+  return (
+    <article
+      id={project.id}
+      aria-labelledby={`project-${project.id}`}
+      className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-5 border-t border-hairline pt-8"
+    >
+      {/* Shelf header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        <div className="flex min-w-0 items-start gap-3">
+          {project.logo && (
+            <img
+              src={project.logo}
+              alt={`${project.name} logo`}
+              width={28}
+              height={28}
+              loading="lazy"
+              decoding="async"
+              className="mt-0.5 size-7 shrink-0 rounded-sm border border-hairline bg-surface p-0.5 object-contain"
+            />
+          )}
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+              <h2
+                id={`project-${project.id}`}
+                className="allo-display text-[21px] font-semibold tracking-[-0.025em] text-ink"
+              >
+                {project.name}
+              </h2>
+              <span className="font-mono text-[11.5px] text-ink-faint tabular-nums">
+                {project.category} · {project.year}
+              </span>
+            </div>
+            <p className="font-mono text-[11.5px] text-ink-faint">
+              {project.caseStudy.role}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex shrink-0 flex-wrap items-center gap-3 pl-10 font-mono text-[12px] sm:pl-0">
+          {project.demoVideoUrl && (
+            <button
+              type="button"
+              onClick={() => setShowDemo((prev) => !prev)}
+              className="inline-grid min-h-11 cursor-pointer items-center justify-items-start text-ink-muted pressable hover-accent sm:min-h-9"
+            >
+              <span
+                aria-hidden={showDemo}
+                className={cn(
+                  'col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                  showDemo
+                    ? 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                    : 'scale-100 opacity-100 blur-0'
+                )}
+              >
+                <Play className="size-3.5" />
+                <span>{project.demoLabel ?? 'Demo'}</span>
+              </span>
+              <span
+                aria-hidden={!showDemo}
+                className={cn(
+                  'col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                  showDemo
+                    ? 'scale-100 opacity-100 blur-0'
+                    : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                )}
+              >
+                <Monitor className="size-3.5" />
+                <span>{project.previewImage ? 'Screenshot' : 'Interactive'}</span>
+              </span>
+            </button>
+          )}
+          {project.liveUrl && project.status === 'shipped' ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex min-h-11 items-center gap-0.5 text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-9"
+            >
+              <span>Live</span>
+              <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
+            </a>
+          ) : (
+            <span className="text-ink-faint">Internal</span>
+          )}
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted pressable hover-accent sm:min-h-9"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
+            </a>
+          )}
+        </div>
+      </div>
+
+      <p className="max-w-[64ch] text-[14.5px] leading-relaxed text-ink-muted">
+        {project.caseStudy.summary}
+      </p>
+
+      {/* Interactive preview shelf */}
+      <div className="overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_1px_2px_rgba(23,22,20,0.04)] dark:shadow-none">
+        {isFlagship ? (
+          <NeuroNoiseStrip resolvedTheme={resolvedTheme} className="h-10">
+            <div
+              className={cn(
+                'flex min-w-0 items-center gap-2 font-mono text-[11px]',
+                resolvedTheme === 'dark' ? 'text-white' : 'text-ink'
+              )}
+            >
+              <span className="truncate font-medium">{project.name}</span>
+              <span
+                className={cn(
+                  'hidden sm:inline',
+                  resolvedTheme === 'dark' ? 'text-white/65' : 'text-ink-faint'
+                )}
+              >
+                ·
+              </span>
+              <span
+                className={cn(
+                  'hidden truncate sm:inline',
+                  resolvedTheme === 'dark' ? 'text-white/80' : 'text-accent-ink'
+                )}
+              >
+                {stripLabel}
+              </span>
+            </div>
+            <span
+              className={cn(
+                'shrink-0 font-mono text-[11px] tabular-nums',
+                resolvedTheme === 'dark' ? 'text-white/80' : 'text-accent-ink'
+              )}
+            >
+              {project.year}
+            </span>
+          </NeuroNoiseStrip>
+        ) : (
+          <div className="flex h-10 items-center justify-between border-b border-hairline bg-stone/50 px-4">
+            <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-ink">
+              <span className="truncate font-medium">{project.name}</span>
+              <span className="hidden text-ink-faint sm:inline">·</span>
+              <span className="hidden truncate text-ink-muted sm:inline">
+                {stripLabel}
+              </span>
+            </div>
+            <span className="shrink-0 font-mono text-[11px] text-ink-faint tabular-nums">
+              {project.year}
+            </span>
+          </div>
+        )}
+
+        <div
+          className={cn(
+            'w-full overflow-hidden bg-stone/40',
+            (showDemo && project.demoVideoUrl) || project.previewImage
+              ? 'aspect-[16/10]'
+              : 'h-[460px] sm:aspect-[16/10] sm:h-auto'
+          )}
+        >
+          {showDemo && project.demoVideoUrl ? (
+            <video
+              src={project.demoVideoUrl}
+              poster={project.demoPosterUrl}
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              className="size-full bg-black object-cover"
+            />
+          ) : project.previewImage ? (
+            <button
+              type="button"
+              onClick={() => onZoomPreview(project)}
+              aria-label={`Inspect ${project.name} screenshot`}
+              className="group relative block size-full cursor-zoom-in overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-ink"
+            >
+              <img
+                src={project.previewImage}
+                alt={`${project.name} desktop screenshot`}
+                width={1600}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover object-top transition-transform duration-200 ease-[var(--ease-out)] group-active:scale-[0.992] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.012] motion-reduce:transition-none motion-reduce:transform-none"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-sm border border-hairline bg-surface/95 px-2 py-1 font-mono text-[10.5px] text-ink opacity-90 shadow-xs transition-[opacity,transform] duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-y-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-[opacity] motion-reduce:transform-none"
+              >
+                <Maximize2 className="size-3" />
+                <span>Inspect</span>
+              </span>
+            </button>
+          ) : (
+            <ProjectMockScreen kind={project.mockScreenKind} />
+          )}
+        </div>
+      </div>
+
+      {/* Problem & Approach */}
+      <div className="grid grid-cols-1 gap-4 border-t border-hairline pt-4 sm:grid-cols-2 sm:gap-6">
+        <div className="flex flex-col gap-1">
+          <h3 className="font-mono text-[11px] font-medium tracking-[0.04em] text-ink-faint uppercase">
+            Problem
+          </h3>
+          <p className="text-[13.5px] leading-relaxed text-ink-muted">
+            {project.caseStudy.problem}
+          </p>
+        </div>
+        <div className="flex flex-col gap-1">
+          <h3 className="font-mono text-[11px] font-medium tracking-[0.04em] text-ink-faint uppercase">
+            Approach
+          </h3>
+          <p className="text-[13.5px] leading-relaxed text-ink-muted">
+            {project.caseStudy.approach}
+          </p>
+        </div>
+      </div>
+
+      {/* Engineering highlights */}
+      {project.caseStudy.highlights &&
+        project.caseStudy.highlights.length > 0 && (
+          <div className="grid grid-cols-1 gap-x-6 gap-y-3 pt-1 sm:grid-cols-2">
+            {project.caseStudy.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="flex flex-col gap-0.5 border-l border-hairline pl-3"
+              >
+                <h3 className="text-[13.5px] font-medium text-ink">
+                  {h.title}
+                </h3>
+                <p className="text-[13px] leading-relaxed text-ink-muted">
+                  {h.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+      {/* Outcomes */}
+      {project.caseStudy.outcomes.length > 0 && (
+        <ul className="flex flex-col gap-1.5 border-t border-hairline pt-4 text-[13.5px] leading-relaxed text-ink-muted">
+          {project.caseStudy.outcomes.map((outcome) => (
+            <li key={outcome} className="flex items-start gap-2">
+              <span
+                aria-hidden="true"
+                className="mt-2 size-1 shrink-0 rounded-full bg-accent-ink"
+              />
+              <span>{outcome}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Stack & build log */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p className="font-mono text-[11.5px] text-ink-faint">
+          {project.caseStudy.stack.join(' · ')}
+        </p>
+        {project.blogSlug && (
+          <button
+            type="button"
+            onClick={() => navigate(`/blog/${project.blogSlug}`)}
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-9"
+          >
+            <span>Read build log</span>
+            <ArrowRight className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
+          </button>
+        )}
+      </div>
+    </article>
+  )
+}
+
+export function ProjectsPage({ resolvedTheme, navigate }: ProjectsPageProps) {
+  const [zoomedProject, setZoomedProject] = useState<ProjectItem | null>(null)
+  const [zoomOpen, setZoomOpen] = useState(false)
+
+  const zoomedIndex = zoomedProject
+    ? ZOOMABLE_PROJECTS.findIndex((p) => p.id === zoomedProject.id)
+    : -1
+
+  const stepZoom = useCallback((delta: -1 | 1) => {
+    if (ZOOMABLE_PROJECTS.length <= 1) return
+    setZoomedProject((current) => {
+      const idx = current
+        ? ZOOMABLE_PROJECTS.findIndex((p) => p.id === current.id)
+        : 0
+      const nextIdx =
+        (idx + delta + ZOOMABLE_PROJECTS.length) % ZOOMABLE_PROJECTS.length
+      return ZOOMABLE_PROJECTS[nextIdx]
+    })
+  }, [])
+
+  useEffect(() => {
+    if (!zoomOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        stepZoom(-1)
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        stepZoom(1)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [zoomOpen, stepZoom])
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, '')
+    if (!hash) return
+    const target = document.getElementById(hash)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
+
+  const scrollToShelf = (id: string) => {
+    window.history.replaceState({}, '', `/projects#${id}`)
+    const target = document.getElementById(id)
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  return (
+    <div className="flex flex-col gap-12 pb-20">
+      <div className="flex flex-col gap-4">
+        <div
+          className="hero-enter flex flex-col gap-4"
+          style={
+            {
+              '--hero-delay': '0ms',
+              '--hero-duration': '320ms',
+              '--hero-y': '6px',
+            } as CSSProperties
+          }
+        >
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
+          >
+            <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
+            <span>Overview</span>
+          </button>
+
+          <div className="flex items-baseline justify-between gap-4">
+            <h1
+              id="page-heading"
+              tabIndex={-1}
+              className="allo-display text-[32px] leading-[1.1] font-semibold tracking-[-0.03em] text-ink outline-none sm:text-[36px]"
+            >
+              Projects
+            </h1>
+            <span className="font-mono text-[11.5px] text-ink-faint tabular-nums">
+              {String(PROJECTS.length).padStart(2, '0')} shipped
+            </span>
+          </div>
+
+          <p className="max-w-[58ch] text-[15px] text-ink-muted">
+            Web apps, internal reporting tools, and utilities I designed, built,
+            and shipped.
+          </p>
+        </div>
+
+        {/* Quick shelf jump bar */}
+        <nav
+          aria-label="Jump to project shelf"
+          className="hero-enter flex flex-wrap items-center gap-1.5 pt-1 font-mono text-[11.5px]"
+          style={
+            {
+              '--hero-delay': '45ms',
+              '--hero-duration': '280ms',
+              '--hero-y': '4px',
+            } as CSSProperties
+          }
+        >
+          {PROJECTS.map((project) => (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => scrollToShelf(project.id)}
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-hairline bg-stone/50 px-2.5 text-ink-muted pressable active:border-accent-ink/60 active:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-ink/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-accent-ink sm:min-h-9"
+            >
+              {project.name}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => scrollToShelf('tools')}
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-sm border border-hairline bg-stone/50 px-2.5 text-ink-muted pressable active:border-accent-ink/60 active:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-ink/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-accent-ink sm:min-h-9"
+          >
+            Tools &amp; OSS
+          </button>
+        </nav>
+      </div>
+
+      {PROJECTS.map((project, index) => (
+        <ProjectShelf
+          key={project.id}
+          project={project}
+          isFlagship={index === 0}
+          resolvedTheme={resolvedTheme}
+          navigate={navigate}
+          onZoomPreview={(item) => {
+            setZoomedProject(item)
+            setZoomOpen(true)
+          }}
+        />
+      ))}
+
+      {/* Tools & Open Source */}
+      <section
+        id="tools"
+        aria-labelledby="tools-heading"
+        className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-3 border-t border-hairline pt-8"
+      >
+        <div className="flex items-baseline justify-between gap-4">
+          <h2
+            id="tools-heading"
+            className="allo-display text-[20px] font-semibold tracking-[-0.025em] text-ink"
+          >
+            Tools &amp; Open Source
+          </h2>
+          <span className="font-mono text-[11px] text-ink-faint tabular-nums">
+            {String(SIDE_PROJECTS.length).padStart(2, '0')} utilities
+          </span>
+        </div>
+
+        <ul className="flex flex-col divide-y divide-hairline">
+          {SIDE_PROJECTS.map((item) => (
+            <li
+              key={item.id}
+              className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+            >
+              <div className="flex min-w-0 items-start gap-3">
+                <img
+                  src={item.logo}
+                  alt={`${item.name} icon`}
+                  width={24}
+                  height={24}
+                  loading="lazy"
+                  decoding="async"
+                  className="mt-0.5 size-6 shrink-0 rounded-sm object-contain"
+                />
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <span className="font-sans text-[14.5px] font-medium text-ink">
+                      {item.name}
+                    </span>
+                    <span className="font-mono text-[11px] text-ink-faint">
+                      {item.stackTag}
+                    </span>
+                  </div>
+                  <p className="max-w-[58ch] text-[13.5px] leading-snug text-ink-muted">
+                    {item.tagline}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 flex-wrap items-center gap-3 pl-9 font-mono text-[11.5px] sm:pl-0">
+                {item.directoryUrl && (
+                  <a
+                    href={item.directoryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted pressable hover-accent sm:min-h-9"
+                  >
+                    <span>{item.directoryLabel ?? 'Directory'}</span>
+                    <ArrowUpRight className="size-3 arrow-nudge-ne" />
+                  </a>
+                )}
+                {item.repoUrl && (
+                  <a
+                    href={item.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted pressable hover-accent sm:min-h-9"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="size-3 arrow-nudge-ne" />
+                  </a>
+                )}
+                {item.badgeLabel && (
+                  <span className="text-ink-faint">{item.badgeLabel}</span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
+        <DialogContent className="max-w-[min(94vw,1160px)] border-hairline bg-surface p-3 sm:p-4">
+          <DialogHeader className="flex-row items-center justify-between gap-3 pr-13 sm:pr-10">
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <DialogTitle className="allo-display truncate text-[17px] font-semibold tracking-[-0.02em] text-ink">
+                {zoomedProject?.name ?? 'Project screenshot'}
+              </DialogTitle>
+              <DialogDescription className="font-mono text-[11.5px] text-ink-muted">
+                {zoomedProject
+                  ? `${zoomedProject.category} · ${zoomedProject.year}`
+                  : 'Desktop screenshot preview'}
+              </DialogDescription>
+            </div>
+            <div className="flex shrink-0 items-center gap-2.5">
+              {zoomedProject?.liveUrl && (
+                <a
+                  href={zoomedProject.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex min-h-11 items-center gap-0.5 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
+                >
+                  <span>Live</span>
+                  <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
+                </a>
+              )}
+              {ZOOMABLE_PROJECTS.length > 1 && zoomedIndex >= 0 && (
+                <div className="flex items-center gap-1 font-mono text-[11px] text-ink-faint tabular-nums">
+                  <button
+                    type="button"
+                    onClick={() => stepZoom(-1)}
+                    aria-label="Previous project screenshot"
+                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-stone/50 text-ink-muted pressable hover-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:size-8"
+                  >
+                    <ChevronLeft className="size-4" />
+                  </button>
+                  <span className="px-1">
+                    {zoomedIndex + 1}/{ZOOMABLE_PROJECTS.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => stepZoom(1)}
+                    aria-label="Next project screenshot"
+                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-stone/50 text-ink-muted pressable hover-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:size-8"
+                  >
+                    <ChevronRight className="size-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </DialogHeader>
+          {zoomedProject?.previewImage && (
+            <div className="aspect-[16/10] max-h-[82dvh] w-full overflow-hidden rounded-md border border-hairline bg-canvas">
+              <img
+                src={zoomedProject.previewImage}
+                alt={`${zoomedProject.name} full desktop screenshot`}
+                width={1600}
+                height={1000}
+                decoding="async"
+                className="size-full object-contain"
+              />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}

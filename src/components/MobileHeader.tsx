@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
   BookOpen,
   Check,
   Laptop,
+  Layers,
   Menu,
   Monitor,
   Moon,
@@ -49,6 +50,50 @@ export function MobileHeader({
   onCopyEmail,
 }: MobileHeaderProps) {
   const [open, setOpen] = useState(false)
+  const [headingOutOfView, setHeadingOutOfView] = useState(false)
+
+  useEffect(() => {
+    if (route !== '/' || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const heading = document.getElementById('page-heading')
+    if (!heading) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return
+        setHeadingOutOfView(!entry.isIntersecting)
+      },
+      {
+        rootMargin: '-48px 0px 0px 0px',
+        threshold: 0,
+      }
+    )
+
+    observer.observe(heading)
+    return () => {
+      observer.disconnect()
+      setHeadingOutOfView(false)
+    }
+  }, [route])
+
+  const showBrand = route !== '/' || headingOutOfView
+
+  const themeOptions = [
+    {
+      id: 'system',
+      label: `System theme (currently ${resolvedTheme})`,
+      icon: Monitor,
+    },
+    { id: 'light', label: 'Light theme', icon: Sun },
+    { id: 'dark', label: 'Dark theme', icon: Moon },
+  ] as const
+
+  const activeThemeIndex = Math.max(
+    0,
+    themeOptions.findIndex((option) => option.id === themePreference)
+  )
 
   const go = (path: RoutePath, hash?: string) => {
     setOpen(false)
@@ -62,7 +107,14 @@ export function MobileHeader({
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="flex min-h-11 items-center rounded-sm allo-display text-[17px] leading-none font-semibold tracking-[-0.025em] text-ink pressable focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+          aria-hidden={!showBrand}
+          tabIndex={showBrand ? 0 : -1}
+          className={cn(
+            'flex min-h-11 items-center rounded-sm allo-display text-[17px] leading-none font-semibold tracking-[-0.025em] text-ink pressable transition-[opacity,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink',
+            showBrand
+              ? 'translate-y-0 opacity-100'
+              : 'pointer-events-none translate-y-1 opacity-0'
+          )}
         >
           <span>{PROFILE.name}</span>
         </button>
@@ -72,7 +124,7 @@ export function MobileHeader({
             type="button"
             onClick={onOpenCommand}
             aria-label="Open command palette"
-            className="flex size-11 items-center justify-center rounded-md text-ink-muted editorial-hover hover-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:scale-[0.97]"
+            className="flex size-11 items-center justify-center rounded-md text-ink-muted pressable hover-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
           >
             <Search className="size-[17px]" strokeWidth={1.75} />
           </button>
@@ -82,7 +134,7 @@ export function MobileHeader({
               <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="flex size-11 items-center justify-center rounded-md text-ink editorial-hover hover-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink active:scale-[0.97]"
+                className="flex size-11 items-center justify-center rounded-md text-ink pressable hover-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
               >
                 <Menu className="size-[18px]" strokeWidth={1.75} />
               </button>
@@ -106,6 +158,7 @@ export function MobileHeader({
               <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain px-4 py-2 font-mono text-[13px]">
                 <button
                   type="button"
+                  aria-current={route === '/' ? 'page' : undefined}
                   onClick={() => go('/')}
                   className={cn(
                     'pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
@@ -116,6 +169,24 @@ export function MobileHeader({
                 </button>
                 <button
                   type="button"
+                  aria-current={route === '/projects' ? 'page' : undefined}
+                  onClick={() => go('/projects')}
+                  className={cn(
+                    'pressable flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
+                    route === '/projects' &&
+                      'bg-stone text-accent-ink font-medium'
+                  )}
+                >
+                  <Layers className="size-4" />
+                  <span>Projects</span>
+                </button>
+                <button
+                  type="button"
+                  aria-current={
+                    route === '/blog' || route.startsWith('/blog/')
+                      ? 'page'
+                      : undefined
+                  }
                   onClick={() => go('/blog')}
                   className={cn(
                     'pressable flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
@@ -128,6 +199,7 @@ export function MobileHeader({
                 </button>
                 <button
                   type="button"
+                  aria-current={route === '/setup' ? 'page' : undefined}
                   onClick={() => go('/setup')}
                   className={cn(
                     'pressable flex min-h-11 items-center gap-2.5 rounded-md px-2 text-left text-ink-muted active:bg-stone/70',
@@ -140,13 +212,6 @@ export function MobileHeader({
 
                 <div className="my-1.5 h-px w-full bg-hairline" />
 
-                <button
-                  type="button"
-                  onClick={() => go('/', 'projects')}
-                  className="pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
-                >
-                  Projects
-                </button>
                 <button
                   type="button"
                   onClick={() => go('/', 'experience')}
@@ -177,56 +242,72 @@ export function MobileHeader({
                 <div
                   role="group"
                   aria-label="Color theme"
-                  className="inline-flex items-center gap-1 rounded-md border border-hairline bg-stone/70 p-1"
+                  className="inline-flex rounded-md border border-hairline bg-stone/70 p-1"
                 >
-                  {(
-                    [
-                      {
-                        id: 'system',
-                        label: `System theme (currently ${resolvedTheme})`,
-                        icon: Monitor,
-                      },
-                      { id: 'light', label: 'Light theme', icon: Sun },
-                      { id: 'dark', label: 'Dark theme', icon: Moon },
-                    ] as const
-                  ).map(({ id, label, icon: Icon }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-label={label}
-                      title={label}
-                      aria-pressed={themePreference === id}
-                      onClick={(e) => {
-                        const rect = e.currentTarget.getBoundingClientRect()
-                        onThemeChange(id, {
-                          x: Math.round(rect.left + rect.width / 2),
-                          y: Math.round(rect.top + rect.height / 2),
-                        })
+                  <div className="relative grid grid-cols-3">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/3 rounded-sm bg-surface shadow-xs transition-transform duration-200 ease-[var(--ease-in-out)] motion-reduce:transition-none"
+                      style={{
+                        transform: `translateX(${activeThemeIndex * 100}%)`,
                       }}
-                      className={cn(
-                        'flex size-11 items-center justify-center rounded-sm text-ink-faint sm:size-9',
-                        themePreference === id &&
-                          'bg-surface text-accent-ink shadow-xs'
-                      )}
-                    >
-                      <Icon className="size-4" />
-                    </button>
-                  ))}
+                    />
+                    {themeOptions.map(({ id, label, icon: Icon }) => {
+                      const active = themePreference === id
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-label={label}
+                          title={label}
+                          aria-pressed={active}
+                          onClick={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect()
+                            onThemeChange(id, {
+                              x: Math.round(rect.left + rect.width / 2),
+                              y: Math.round(rect.top + rect.height / 2),
+                            })
+                          }}
+                          className={cn(
+                            'relative z-10 flex size-11 items-center justify-center rounded-sm pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:size-9',
+                            active ? 'text-accent-ink' : 'text-ink-faint'
+                          )}
+                        >
+                          <Icon className="size-4" />
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={onCopyEmail}
-                  className="flex min-h-11 items-center gap-1.5 font-mono text-[12px] text-ink-muted pressable"
+                  className="inline-grid min-h-11 items-center justify-items-end font-mono text-[12px] text-ink-muted pressable"
                 >
-                  {emailCopied ? (
-                    <>
-                      <Check className="size-3.5 text-status" />
-                      <span className="text-ink">Copied</span>
-                    </>
-                  ) : (
-                    <span>{PROFILE.email}</span>
-                  )}
+                  <span
+                    aria-hidden={emailCopied}
+                    className={cn(
+                      'col-start-1 row-start-1 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                      emailCopied
+                        ? 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                        : 'scale-100 opacity-100 blur-0'
+                    )}
+                  >
+                    {PROFILE.email}
+                  </span>
+                  <span
+                    aria-hidden={!emailCopied}
+                    className={cn(
+                      'col-start-1 row-start-1 inline-flex items-center gap-1.5 text-ink transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                      emailCopied
+                        ? 'scale-100 opacity-100 blur-0'
+                        : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                    )}
+                  >
+                    <Check className="size-3.5 text-status" />
+                    <span>Copied</span>
+                  </span>
                 </button>
               </div>
             </DrawerContent>

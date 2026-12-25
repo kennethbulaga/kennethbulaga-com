@@ -2,6 +2,7 @@ export type ProjectStatus = 'shipped' | 'soon'
 
 export type MockScreenKind =
   | 'jp-connect'
+  | 'laagdvo'
   | 'jp-intrams'
   | 'owwa-csmr'
   | 'owwa-sprs'
@@ -19,8 +20,10 @@ export interface ProjectItem {
   status: ProjectStatus
   tagline: string
   logo?: string
+  previewImage?: string
   liveUrl?: string
   repoUrl?: string
+  blogSlug?: string
   demoVideoUrl?: string
   demoPosterUrl?: string
   demoLabel?: string
@@ -31,7 +34,6 @@ export interface ProjectItem {
     approach: string
     outcomes: string[]
     highlights?: ProjectHighlight[]
-    mobileSamplesKind?: 'jp-connect' | 'jp-intrams' | 'owwa-csmr' | 'owwa-sprs'
     stack: string[]
     role: string
   }
@@ -111,7 +113,9 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       'Campus operations web app for exams, proctoring, sanctions, and SSC e-clearance across 7,207 profiles.',
     logo: '/projects/jp-connect-logo.webp',
+    previewImage: '/projects/jp-connect-preview.webp',
     liveUrl: 'https://jp-connect.vercel.app/',
+    blogSlug: 'how-i-pitched-and-shipped-jp-connect',
     demoVideoUrl: '/projects/jp-connect-demo.mp4',
     demoPosterUrl: '/projects/jp-connect-demo-poster.jpg',
     demoLabel: '18s demo (WIP)',
@@ -153,7 +157,6 @@ export const PROJECTS: ProjectItem[] = [
             'Records paid, waived, or donated sanctions, audits cash-drawer entries, finalizes retroactive attendance, and confirms portal export batches.',
         },
       ],
-      mobileSamplesKind: 'jp-connect',
       stack: [
         'Next.js',
         'React',
@@ -167,6 +170,70 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    id: 'laagdvo',
+    name: 'LaagDVO',
+    category: 'Events Map',
+    year: '2026',
+    status: 'shipped',
+    tagline:
+      'Live events map and directory for Davao City and Samal with URL-synced filters, Asia/Manila auto-expiry, and moderated submissions.',
+    logo: '/projects/laagdvo-logo.webp',
+    previewImage: '/projects/laagdvo-preview.webp',
+    liveUrl: 'https://laagdvo.me/',
+    repoUrl: 'https://github.com/kennethbulaga/laagdvo',
+    mockScreenKind: 'laagdvo',
+    caseStudy: {
+      role: 'Full-Stack Developer',
+      summary:
+        'I built an account-free events discovery web app for Davao City and Samal so locals and visitors can browse weekend markets, food fairs, gigs, and runs on a live map without digging through scattered social posts.',
+      problem:
+        'Local events in Davao and Samal are mostly posted as flyers across separate Facebook pages and Instagram stories. There was no map-backed directory where you could filter what is happening today or this weekend, and old listings stayed up long after they ended.',
+      approach:
+        'I paired a synchronized list and MapLibre GL vector map with URL-synced filters and Asia/Manila wall-clock scheduling that hides expired events at the database layer. Organizers submit posters without signing up through a Turnstile-verified Supabase Edge Function, and allowlisted admins review and pin entries before they publish.',
+      outcomes: [
+        'Live at laagdvo.me with synchronized list and MapLibre GL vector map views locked to Davao City and Samal bounds.',
+        'URL-synced filters across 6 time windows, 7 Davao and Samal areas, and 6 categories, sorted by proximity in Asia/Manila time.',
+        'Database-level RLS auto-expiry hides past non-recurring events automatically while keeping weekly recurring staples active.',
+        'Server-rendered Open Graph event previews and a dynamic sitemap via Vercel Functions so shared links show each event poster.',
+        '13 Vitest unit tests covering Zod schemas and Manila timezone math alongside a static invariant check script.',
+      ],
+      highlights: [
+        {
+          title: 'Synchronized list and MapLibre GL map',
+          detail:
+            'Runs MapLibre GL v6 in a dedicated web worker on OpenFreeMap vector tiles with 3-tier pin priority (active, upcoming, recurring), 30 curated Davao venues, and a swipeable mobile preview drawer.',
+        },
+        {
+          title: 'Moderated submission pipeline',
+          detail:
+            'Compresses uploaded posters to <=1200px WebP in the browser, verifies Cloudflare Turnstile in a Deno Edge Function, blocks duplicate source links (409), and rolls back Storage uploads if the database insert fails.',
+        },
+        {
+          title: 'Google OAuth admin allowlist hooks',
+          detail:
+            'Postgres Auth Hooks block non-allowlisted signups before user creation (403) and inject admin role claims into JWTs, paired with an admin review queue and click-to-pin map modal.',
+        },
+        {
+          title: 'Per-event OG previews and safe map links',
+          detail:
+            'Vercel Functions inject per-event Open Graph tags and Schema.org Event JSON-LD for social crawlers, while a regex parser extracts coordinates from full Google Maps URLs without following short redirects.',
+        },
+      ],
+      stack: [
+        'React 19',
+        'TypeScript',
+        'Vite',
+        'MapLibre GL',
+        'Supabase',
+        'PostgreSQL',
+        'Cloudflare Turnstile',
+        'Zod',
+        'Tailwind CSS',
+        'Vercel',
+      ],
+    },
+  },
+  {
     id: 'jp-intrams',
     name: 'JP Intrams',
     category: 'Live Events',
@@ -175,6 +242,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       'Live intramurals leaderboard, 5-slide gym projector display, and Redis cheer engine handling 66,423 cheers across 9 departments.',
     logo: '/projects/jp-intrams-logo.webp',
+    previewImage: '/projects/jp-intrams-preview.webp',
     liveUrl: 'https://jp-intrams.vercel.app/',
     mockScreenKind: 'jp-intrams',
     caseStudy: {
@@ -214,7 +282,6 @@ export const PROJECTS: ProjectItem[] = [
             'Filters leetspeak Cebuano, Tagalog, and English profanity on write, and archives multi-year seasons from Redis to Supabase in chunks.',
         },
       ],
-      mobileSamplesKind: 'jp-intrams',
       stack: [
         'Next.js',
         'React',
@@ -272,7 +339,6 @@ export const PROJECTS: ProjectItem[] = [
             'AFTER INSERT triggers create monthly unit drafts and deterministic slugs automatically, backed by user_offices RBAC and full audit logs.',
         },
       ],
-      mobileSamplesKind: 'owwa-csmr',
       stack: [
         'Next.js',
         'React',
@@ -331,7 +397,6 @@ export const PROJECTS: ProjectItem[] = [
             'Combines cross-office submissions for Monthly, Quarterly, or Annual windows into government-formatted .xlsx sheets using ExcelJS.',
         },
       ],
-      mobileSamplesKind: 'owwa-sprs',
       stack: [
         'Next.js',
         'TypeScript',
@@ -377,7 +442,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Aug 2025 – Present',
     logo: '/projects/sjp2cd-logo.webp',
     summary:
-      'I built and deployed JP Connect for 7,207 student and faculty profiles in the 2025–26 school year. It schedules 781 exam slots with no overlaps, checks clearances against 14,778 registrar records, and tracks PHP 707,750 in SSC sanctions. Also shipped the OSA Clearance Assistant (Manifest V3 Chrome extension) used by campus offices to batch-clear student IDs on the legacy school portal.',
+      'I built and deployed JP Connect for 7,207 student and faculty profiles in the 2025–26 school year, covering 781 conflict-free exam slots, 14,778 registrar clearance checks, and PHP 707,750 in SSC sanctions. I also shipped the OSA Clearance Assistant, a Manifest V3 Chrome extension campus offices use to batch-clear student IDs on the legacy portal.',
   },
   {
     id: 'owwa-intern',
@@ -386,7 +451,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Jan 2026 – May 2026',
     logo: '/projects/owwa-logo.webp',
     summary:
-      'I built two reporting systems: CSMR, a feedback portal with 4,632+ responses across 10 regional units, and SPRS, a monthly MFO accomplishment reporting platform. Consolidation that took 3 to 4 days in spreadsheets is now a one-click Excel export. The work earned two Certificates of Recognition.',
+      'I built two internal reporting systems: CSMR, a survey portal consolidating 4,632 responses across 10 regional units, and SPRS, a monthly MFO performance tracker. Both replaced 3 to 4 days of spreadsheet consolidation with 1-click Excel exports and earned two Certificates of Recognition.',
     links: [
       { label: 'csmr certificate', href: '/csmr.webp', width: 953, height: 1400 },
       { label: 'sprs certificate', href: '/sprs.webp', width: 966, height: 1400 },
@@ -399,7 +464,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'May 2026',
     logo: '/projects/sjp2cd-logo.webp',
     summary:
-      "Received the Institutional Service Award, the college's highest student honor, in 2026. Also a Dean's Lister, SSC Senator, and Davao HackEstate 2025 participant.",
+      "Awarded the Institutional Service Award in 2026, the college's highest student honor. Served as SSC Senator, made the Dean's List, and built a 48-hour prototype at Davao HackEstate 2025.",
     links: [
       {
         label: 'institutional service award',

@@ -1,21 +1,19 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { MobileHeader } from '@/components/MobileHeader'
 import { SidebarIndex } from '@/components/SidebarIndex'
-import { PROFILE, type ProjectItem } from '@/data/portfolio'
+import { PROFILE } from '@/data/portfolio'
 import { useRoute } from '@/hooks/useRoute'
 import { useTheme } from '@/hooks/useTheme'
 import { OverviewPage } from '@/pages/OverviewPage'
 
+const ProjectsPage = lazy(() =>
+  import('@/pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage }))
+)
 const SetupPage = lazy(() =>
   import('@/pages/SetupPage').then((m) => ({ default: m.SetupPage }))
 )
 const BlogPage = lazy(() =>
   import('@/pages/BlogPage').then((m) => ({ default: m.BlogPage }))
-)
-const CaseStudyPanel = lazy(() =>
-  import('@/components/CaseStudyPanel').then((m) => ({
-    default: m.CaseStudyPanel,
-  }))
 )
 const CommandPalette = lazy(() =>
   import('@/components/CommandPalette').then((m) => ({
@@ -29,12 +27,9 @@ export function App() {
 
   const [commandOpen, setCommandOpen] = useState(false)
   const [commandEverOpened, setCommandEverOpened] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
-    null
-  )
-  const [projectEverOpened, setProjectEverOpened] = useState(false)
   const [emailCopied, setEmailCopied] = useState(false)
   const copyTimerRef = useRef<number | null>(null)
+  const chordTimerRef = useRef<number | null>(null)
 
   const openCommand = useCallback(() => {
     setCommandEverOpened(true)
@@ -44,11 +39,6 @@ export function App() {
   const handleCommandOpenChange = useCallback((next: boolean) => {
     if (next) setCommandEverOpened(true)
     setCommandOpen(next)
-  }, [])
-
-  const openProject = useCallback((project: ProjectItem) => {
-    setProjectEverOpened(true)
-    setSelectedProject(project)
   }, [])
 
   useEffect(() => {
@@ -62,6 +52,73 @@ export function App() {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  useEffect(() => {
+    const clearChord = () => {
+      if (chordTimerRef.current !== null) {
+        window.clearTimeout(chordTimerRef.current)
+        chordTimerRef.current = null
+      }
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        commandOpen ||
+        event.repeat ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
+      ) {
+        return
+      }
+
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+
+      const key = event.key.toLowerCase()
+
+      if (chordTimerRef.current !== null) {
+        clearChord()
+        if (key === 'h') {
+          event.preventDefault()
+          navigate('/')
+        } else if (key === 'p') {
+          event.preventDefault()
+          navigate('/projects')
+        } else if (key === 'b') {
+          event.preventDefault()
+          navigate('/blog')
+        } else if (key === 's') {
+          event.preventDefault()
+          navigate('/setup')
+        }
+        return
+      }
+
+      if (key === 'g') {
+        chordTimerRef.current = window.setTimeout(() => {
+          chordTimerRef.current = null
+        }, 750)
+      } else if (key === 't') {
+        event.preventDefault()
+        setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      clearChord()
+    }
+  }, [commandOpen, navigate, resolvedTheme, setTheme])
 
   const handleCopyEmail = useCallback(() => {
     const onCopied = () => {
@@ -118,7 +175,12 @@ export function App() {
 
         <main className="w-full min-w-0 max-w-[740px] flex-1 pt-8 pb-[env(safe-area-inset-bottom,0px)] lg:pt-12">
           <Suspense fallback={<div className="min-h-[60dvh]" />}>
-            {route === '/setup' ? (
+            {route === '/projects' ? (
+              <ProjectsPage
+                resolvedTheme={resolvedTheme}
+                navigate={navigate}
+              />
+            ) : route === '/setup' ? (
               <SetupPage navigate={navigate} />
             ) : route === '/blog' || route.startsWith('/blog/') ? (
               <BlogPage route={route} navigate={navigate} />
@@ -126,7 +188,6 @@ export function App() {
               <OverviewPage
                 resolvedTheme={resolvedTheme}
                 navigate={navigate}
-                onOpenProject={openProject}
                 emailCopied={emailCopied}
                 onCopyEmail={handleCopyEmail}
               />
@@ -135,23 +196,12 @@ export function App() {
         </main>
       </div>
 
-      {projectEverOpened && (
-        <Suspense fallback={null}>
-          <CaseStudyPanel
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-            resolvedTheme={resolvedTheme}
-          />
-        </Suspense>
-      )}
-
       {commandEverOpened && (
         <Suspense fallback={null}>
           <CommandPalette
             open={commandOpen}
             onOpenChange={handleCommandOpenChange}
             navigate={navigate}
-            onSelectProject={openProject}
             onCopyEmail={handleCopyEmail}
             onThemeChange={(next) => setTheme(next)}
           />

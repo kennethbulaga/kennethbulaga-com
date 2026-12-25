@@ -111,7 +111,7 @@ export function GithubContributions() {
   return (
     <section
       aria-labelledby="contributions-heading"
-      className="flex flex-col gap-5 border-t border-hairline pt-8"
+      className="flex flex-col gap-5 border-t border-hairline pt-10"
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2
@@ -124,10 +124,10 @@ export function GithubContributions() {
           href={PROFILE.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="-my-2 inline-flex min-h-11 items-center gap-1 px-1 font-mono text-[12px] text-ink-muted editorial-hover hover-accent"
+          className="group -my-2 inline-flex min-h-11 items-center gap-1 px-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
         >
           <span>{PROFILE.githubHandle}</span>
-          <ArrowUpRight className="size-3.5" />
+          <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
         </a>
       </div>
 

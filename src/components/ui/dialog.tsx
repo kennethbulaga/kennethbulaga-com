@@ -39,10 +39,12 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
+      data-animate={animate ? "true" : "false"}
       className={cn(
         "fixed inset-0 isolate z-50 bg-black/35",
-        animate &&
-          "duration-200 ease-[var(--ease-out)] data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        animate
+          ? "ease-[var(--ease-out)] data-open:animate-in data-open:fade-in-0 data-open:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-150"
+          : "transition-none",
         className
       )}
       {...props}
@@ -65,10 +67,12 @@ function DialogContent({
       <DialogOverlay animate={animate} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
+        data-animate={animate ? "true" : "false"}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 outline-none sm:max-w-sm",
-          animate &&
-            "duration-200 ease-[var(--ease-out)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-[0.96] data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-[0.96]",
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[min(calc(100%-2rem),24rem)] origin-center -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 outline-none",
+          animate
+            ? "ease-[var(--ease-out)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-[0.96] data-open:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-[0.96] data-closed:duration-150"
+            : "transition-none",
           className
         )}
         {...props}
@@ -78,7 +82,7 @@ function DialogContent({
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button
               variant="ghost"
-              className="absolute top-1.5 right-1.5 size-11 sm:size-8"
+              className="pressable absolute top-1.5 right-1.5 size-11 sm:size-8"
               size="icon-sm"
             >
               <XIcon

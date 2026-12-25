@@ -9,11 +9,6 @@ const LazyWarp = lazy(() =>
 const LazyNeuroNoise = lazy(() =>
   import('@paper-design/shaders-react').then((m) => ({ default: m.NeuroNoise }))
 )
-const LazyGrainGradient = lazy(() =>
-  import('@paper-design/shaders-react').then((m) => ({
-    default: m.GrainGradient,
-  }))
-)
 
 function useInViewport<T extends HTMLElement>() {
   const ref = useRef<T | null>(null)
@@ -55,8 +50,8 @@ export function HeroWarpWash({ resolvedTheme, className }: HeroWarpWashProps) {
       className="size-full"
       style={{
         background: isDark
-          ? 'radial-gradient(circle at 38% 42%, #60A5FA 0%, #1E3A8A 42%, transparent 74%)'
-          : 'radial-gradient(circle at 38% 42%, #2563EB 0%, #BFDBFE 42%, transparent 74%)',
+          ? 'radial-gradient(circle at 72% 28%, #60A5FA 0%, #1E3A8A 42%, transparent 72%)'
+          : 'radial-gradient(circle at 72% 28%, #2563EB 0%, #BFDBFE 42%, transparent 72%)',
       }}
     />
   )
@@ -70,11 +65,11 @@ export function HeroWarpWash({ resolvedTheme, className }: HeroWarpWashProps) {
         className
       )}
       style={{
-        opacity: isDark ? 0.28 : 0.26,
+        opacity: isDark ? 0.14 : 0.11,
         maskImage:
-          'radial-gradient(ellipse 74% 68% at 36% 42%, black 18%, transparent 74%)',
+          'radial-gradient(ellipse 65% 60% at 72% 28%, black 15%, transparent 72%)',
         WebkitMaskImage:
-          'radial-gradient(ellipse 74% 68% at 36% 42%, black 18%, transparent 74%)',
+          'radial-gradient(ellipse 65% 60% at 72% 28%, black 15%, transparent 72%)',
       }}
     >
       {reducedMotion ? (
@@ -165,56 +160,6 @@ export function NeuroNoiseStrip({
       <div className="relative z-10 flex h-full items-center justify-between px-4">
         {children}
       </div>
-    </div>
-  )
-}
-
-interface PortraitHaloProps {
-  resolvedTheme: ResolvedTheme
-  className?: string
-}
-
-export function PortraitHalo({ resolvedTheme, className }: PortraitHaloProps) {
-  const isDark = resolvedTheme === 'dark'
-  const mask = 'radial-gradient(circle, black 40%, transparent 70%)'
-
-  const fallback = (
-    <div
-      className="size-full"
-      style={{
-        background: isDark
-          ? 'radial-gradient(circle, #1E3A8A 0%, #172554 45%, transparent 72%)'
-          : 'radial-gradient(circle, #93B4F5 0%, #DBEAFE 48%, transparent 72%)',
-      }}
-    />
-  )
-
-  return (
-    <div
-      aria-hidden="true"
-      className={cn('pointer-events-none absolute -inset-7', className)}
-      style={{
-        opacity: isDark ? 0.55 : 0.5,
-        maskImage: mask,
-        WebkitMaskImage: mask,
-      }}
-    >
-      <Suspense fallback={fallback}>
-        <LazyGrainGradient
-          style={{ width: '100%', height: '100%' }}
-          colorBack={isDark ? '#10100F' : '#F7F5F0'}
-          colors={
-            isDark
-              ? ['#172554', '#1E3A8A', '#3B5FB8']
-              : ['#DBEAFE', '#93B4F5', '#3B63D6']
-          }
-          softness={0.9}
-          intensity={0.5}
-          noise={0.45}
-          shape="sphere"
-          speed={0}
-        />
-      </Suspense>
     </div>
   )
 }

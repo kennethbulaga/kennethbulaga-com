@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowLeft, Maximize2 } from 'lucide-react'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { ArrowLeft, ArrowUpRight, Download, Maximize2 } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -18,15 +18,36 @@ export function SetupPage({ navigate }: SetupPageProps) {
   const [activeItem, setActiveItem] = useState<SetupRow | null>(null)
   const [dialogOpen, setDialogOpen] = useState(false)
 
+  useEffect(() => {
+    const hash = window.location.hash.slice(1)
+    if (!hash) return
+    const raf = window.requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    })
+    return () => window.cancelAnimationFrame(raf)
+  }, [])
+
   return (
     <div className="flex flex-col gap-12 pb-20">
-      <div className="flex flex-col gap-4">
+      <div
+        className="hero-enter flex flex-col gap-4"
+        style={
+          {
+            '--hero-delay': '0ms',
+            '--hero-duration': '320ms',
+            '--hero-y': '6px',
+          } as CSSProperties
+        }
+      >
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="-mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable lg:-mt-3"
+          className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
         >
-          <ArrowLeft className="size-3.5" />
+          <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
           <span>Overview</span>
         </button>
 
@@ -82,17 +103,20 @@ export function SetupPage({ navigate }: SetupPageProps) {
                         setDialogOpen(true)
                       }}
                       aria-label={`Inspect ${row.value}`}
-                      className="group relative flex h-14 w-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-hairline bg-white p-1.5 pressable hover:border-accent-ink/50"
+                      className="group relative flex h-14 w-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-hairline bg-white p-1.5 pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-ink/50"
                     >
                       <img
                         src={row.image}
                         alt={row.value}
+                        width={80}
+                        height={56}
                         loading="lazy"
-                        className="size-full object-contain"
+                        decoding="async"
+                        className="size-full object-contain transition-transform duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:transform-none"
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute right-1 bottom-1 flex size-4 items-center justify-center rounded-sm bg-black/60 text-white opacity-85 transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
+                        className="absolute right-1 bottom-1 flex size-4 items-center justify-center rounded-sm bg-black/60 text-white opacity-85 transition-opacity duration-150 group-focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
                       >
                         <Maximize2 className="size-2.5" />
                       </span>
@@ -105,6 +129,135 @@ export function SetupPage({ navigate }: SetupPageProps) {
         </section>
       ))}
 
+      <section
+        id="colophon"
+        aria-labelledby="setup-colophon"
+        className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-2 border-t border-hairline pt-8"
+      >
+        <h2
+          id="setup-colophon"
+          className="allo-display text-[20px] font-semibold tracking-[-0.025em] text-ink"
+        >
+          Colophon
+        </h2>
+
+        <dl className="flex flex-col divide-y divide-hairline">
+          <div className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-[170px_1fr] sm:items-baseline sm:gap-6">
+            <dt className="font-mono text-[12px] text-ink-faint">Typography</dt>
+            <dd className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5">
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="allo-display text-[15px] font-semibold tracking-[-0.02em] text-ink">
+                  Allo
+                </span>
+                <span className="font-mono text-[11.5px] text-ink-faint">
+                  display &amp; body
+                </span>
+              </span>
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="font-serif text-[16.5px] italic text-ink">
+                  Newsreader
+                </span>
+                <span className="font-mono text-[11.5px] text-ink-faint">
+                  italic accent
+                </span>
+              </span>
+              <span className="inline-flex items-baseline gap-1.5">
+                <span className="font-mono text-[13px] text-ink">
+                  JetBrains Mono
+                </span>
+                <span className="font-mono text-[11.5px] text-ink-faint">
+                  metadata
+                </span>
+              </span>
+            </dd>
+          </div>
+
+          <div className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-[170px_1fr] sm:items-baseline sm:gap-6">
+            <dt className="font-mono text-[12px] text-ink-faint">
+              Paper &amp; Ink
+            </dt>
+            <dd className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <span className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0 rounded-xs border border-hairline bg-canvas"
+                />
+                <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+                  #F7F5F0 / #10100F
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0 rounded-xs border border-hairline bg-surface"
+                />
+                <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+                  #FFFFFF / #181816
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0 rounded-xs border border-hairline bg-accent-ink"
+                />
+                <span className="font-mono text-[12px] text-ink-muted tabular-nums">
+                  #1D4ED8 / #60A5FA
+                </span>
+              </span>
+            </dd>
+          </div>
+
+          <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[170px_1fr] sm:items-baseline sm:gap-6">
+            <dt className="font-mono text-[12px] text-ink-faint">Built with</dt>
+            <dd className="text-[14.5px] text-ink">
+              Vite 8, React 19, TypeScript, Tailwind CSS v4, Radix UI, zero
+              analytics tracking.
+            </dd>
+          </div>
+
+          <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[170px_1fr] sm:items-baseline sm:gap-6">
+            <dt className="font-mono text-[12px] text-ink-faint">Endpoints</dt>
+            <dd className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12.5px] text-ink-muted">
+              <a
+                href="/llms.txt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-11 items-center gap-1 pressable hover-accent sm:min-h-9"
+              >
+                <span>/llms.txt</span>
+                <ArrowUpRight
+                  className="size-3 text-ink-faint arrow-nudge-ne"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="/rss.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-11 items-center gap-1 pressable hover-accent sm:min-h-9"
+              >
+                <span>/rss.xml</span>
+                <ArrowUpRight
+                  className="size-3 text-ink-faint arrow-nudge-ne"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="/kenneth-bulaga.vcf"
+                download="kenneth-bulaga.vcf"
+                className="group inline-flex min-h-11 items-center gap-1 pressable hover-accent sm:min-h-9"
+              >
+                <span>/kenneth-bulaga.vcf</span>
+                <Download
+                  className="size-3 text-ink-faint"
+                  aria-hidden="true"
+                />
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain border-hairline bg-surface p-4 pt-12 shadow-[0_2.8px_2.2px_rgba(0,_0,_0,_0.034),_0_6.7px_5.3px_rgba(0,_0,_0,_0.048),_0_12.5px_10px_rgba(0,_0,_0,_0.06),_0_22.3px_17.9px_rgba(0,_0,_0,_0.072),_0_41.8px_33.4px_rgba(0,_0,_0,_0.086),_0_100px_80px_rgba(0,_0,_0,_0.12)] sm:max-w-lg sm:p-5 sm:pt-12 dark:shadow-none">
           {activeItem?.image && (
@@ -112,6 +265,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
               <img
                 src={activeItem.image}
                 alt={activeItem.value}
+                decoding="async"
                 className="size-full object-contain"
               />
             </div>

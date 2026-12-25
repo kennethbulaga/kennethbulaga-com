@@ -1,7 +1,9 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react'
 import { MarkdownContent } from '@/components/MarkdownContent'
 import { getBlogSlug, type RoutePath } from '@/hooks/useRoute'
 import { POSTS, formatPostDate, getPostBySlug } from '@/lib/posts'
+import { cn } from '@/lib/utils'
 
 interface BlogPageProps {
   route: RoutePath
@@ -10,6 +12,17 @@ interface BlogPageProps {
 
 export function BlogPage({ route, navigate }: BlogPageProps) {
   const slug = getBlogSlug(route)
+  const [copiedSlug, setCopiedSlug] = useState<string | null>(null)
+  const copyTimerRef = useRef<number | null>(null)
+  const markdownCopied = slug !== null && copiedSlug === slug
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+    }
+  }, [])
 
   if (slug) {
     const post = getPostBySlug(slug)
@@ -20,9 +33,9 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
           <button
             type="button"
             onClick={() => navigate('/blog')}
-            className="-mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable lg:-mt-3"
+            className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
             <span>Blog</span>
           </button>
 
@@ -40,15 +53,47 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
       )
     }
 
+    const handleCopyMarkdown = () => {
+      const markdown = `# ${post.title}\n\n${post.content}\n`
+      const onCopied = () => {
+        setCopiedSlug(post.slug)
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current)
+        }
+        copyTimerRef.current = window.setTimeout(() => {
+          setCopiedSlug(null)
+          copyTimerRef.current = null
+        }, 1800)
+      }
+
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(markdown).then(onCopied).catch(onCopied)
+      } else {
+        onCopied()
+      }
+    }
+
     return (
       <article className="flex flex-col gap-8 pb-20">
-        <header className="flex flex-col gap-4">
+        <header
+          className="hero-enter flex flex-col gap-4"
+          style={
+            {
+              '--hero-delay': '0ms',
+              '--hero-duration': '320ms',
+              '--hero-y': '6px',
+            } as CSSProperties
+          }
+        >
           <button
             type="button"
             onClick={() => navigate('/blog')}
-            className="-mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable lg:-mt-3"
+            className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
           >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            <ArrowLeft
+              className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+              aria-hidden="true"
+            />
             <span>All notes</span>
           </button>
 
@@ -79,18 +124,52 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
               <span>{post.readingMinutes} min read</span>
             </div>
 
-            {post.tags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-sm bg-stone px-2 py-0.5 text-[11px] text-ink-muted"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {post.tags.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-sm bg-stone px-2 py-0.5 text-[11px] text-ink-muted"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handleCopyMarkdown}
+                aria-label={markdownCopied ? 'Copied markdown' : 'Copy post as markdown'}
+                className="inline-grid min-h-11 cursor-pointer items-center justify-items-end text-ink-muted pressable hover-accent sm:min-h-9"
+              >
+                <span
+                  aria-hidden={markdownCopied}
+                  className={cn(
+                    'col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                    markdownCopied
+                      ? 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                      : 'scale-100 opacity-100 blur-0'
+                  )}
+                >
+                  <Copy className="size-3" aria-hidden="true" />
+                  <span>Copy .md</span>
+                </span>
+                <span
+                  aria-hidden={!markdownCopied}
+                  className={cn(
+                    'col-start-1 row-start-1 inline-flex items-center gap-1.5 text-ink transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                    markdownCopied
+                      ? 'scale-100 opacity-100 blur-0'
+                      : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                  )}
+                >
+                  <Check className="size-3 text-accent-ink" aria-hidden="true" />
+                  <span>Copied .md</span>
+                </span>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -102,9 +181,9 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
           <button
             type="button"
             onClick={() => navigate('/blog')}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable"
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent"
           >
-            <ArrowLeft className="size-3.5" />
+            <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
             <span>Back to all notes</span>
           </button>
         </footer>
@@ -114,13 +193,22 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
 
   return (
     <div className="flex flex-col gap-8 pb-20">
-      <div className="flex flex-col gap-4">
+      <div
+        className="hero-enter flex flex-col gap-4"
+        style={
+          {
+            '--hero-delay': '0ms',
+            '--hero-duration': '320ms',
+            '--hero-y': '6px',
+          } as CSSProperties
+        }
+      >
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="-mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted editorial-hover hover-accent pressable lg:-mt-3"
+          className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
         >
-          <ArrowLeft className="size-3.5" />
+          <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
           <span>Overview</span>
         </button>
 
@@ -157,11 +245,11 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
                 </div>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[15.5px] font-medium text-ink editorial-hover group-hover:text-accent-ink">
+                    <span className="text-[15.5px] font-medium text-ink editorial-hover group-active:text-accent-ink [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-accent-ink">
                       {post.title}
                     </span>
                     <ArrowRight
-                      className="size-3.5 shrink-0 text-ink-faint arrow-nudge-e group-hover:text-accent-ink"
+                      className="size-3.5 shrink-0 text-ink-faint arrow-nudge-e group-active:text-accent-ink [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-accent-ink"
                       aria-hidden="true"
                     />
                   </div>

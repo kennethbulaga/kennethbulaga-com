@@ -3,6 +3,7 @@ import {
   BookOpen,
   Check,
   Laptop,
+  Layers,
   Monitor,
   Moon,
   Search,
@@ -38,6 +39,21 @@ export function SidebarIndex({
   emailCopied,
   onCopyEmail,
 }: SidebarIndexProps) {
+  const themeOptions = [
+    {
+      id: 'system',
+      label: `System theme (currently ${resolvedTheme})`,
+      icon: Monitor,
+    },
+    { id: 'light', label: 'Light theme', icon: Sun },
+    { id: 'dark', label: 'Dark theme', icon: Moon },
+  ] as const
+
+  const activeThemeIndex = Math.max(
+    0,
+    themeOptions.findIndex((option) => option.id === themePreference)
+  )
+
   const handleThemeClick = (
     event: React.MouseEvent<HTMLButtonElement>,
     next: ThemePreference
@@ -59,7 +75,7 @@ export function SidebarIndex({
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="w-fit cursor-pointer text-left allo-display text-[19px] font-semibold tracking-[-0.025em] text-ink editorial-hover hover-accent"
+          className="w-fit cursor-pointer text-left allo-display text-[19px] font-semibold tracking-[-0.025em] text-ink pressable hover-accent"
         >
           {PROFILE.name}
         </button>
@@ -67,7 +83,7 @@ export function SidebarIndex({
         <button
           type="button"
           onClick={onOpenCommand}
-          className="flex h-9 w-full cursor-pointer items-center justify-between rounded-md border border-hairline bg-stone/70 px-2.5 font-mono text-[12px] text-ink-muted pressable hover:border-accent-ink/40 hover:text-ink"
+          className="flex h-9 w-full cursor-pointer items-center justify-between rounded-md border border-hairline bg-stone/70 px-2.5 font-mono text-[12px] text-ink-muted pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-ink/40 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink"
         >
           <span className="flex items-center gap-1.5">
             <Search className="size-3.5 text-ink-faint" />
@@ -80,29 +96,49 @@ export function SidebarIndex({
 
         <nav className="flex flex-col gap-5 font-mono text-[12.5px]">
           <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('/blog')}
-              className={cn(
-                'flex cursor-pointer items-center gap-2 text-left text-ink-muted pressable hover-ink',
-                (route === '/blog' || route.startsWith('/blog/')) &&
-                  'text-accent-ink font-medium'
-              )}
-            >
-              <BookOpen className="size-3.5 shrink-0" />
-              <span>Blog</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/setup')}
-              className={cn(
-                'flex cursor-pointer items-center gap-2 text-left text-ink-muted pressable hover-ink',
-                route === '/setup' && 'text-accent-ink font-medium'
-              )}
-            >
-              <Laptop className="size-3.5 shrink-0" />
-              <span>Setup</span>
-            </button>
+            {(
+              [
+                {
+                  path: '/projects' as const,
+                  label: 'Projects',
+                  icon: Layers,
+                  active: route === '/projects',
+                },
+                {
+                  path: '/blog' as const,
+                  label: 'Blog',
+                  icon: BookOpen,
+                  active: route === '/blog' || route.startsWith('/blog/'),
+                },
+                {
+                  path: '/setup' as const,
+                  label: 'Setup',
+                  icon: Laptop,
+                  active: route === '/setup',
+                },
+              ] as const
+            ).map(({ path, label, icon: Icon, active }) => (
+              <button
+                key={path}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => navigate(path)}
+                className={cn(
+                  'relative flex cursor-pointer items-center gap-2 text-left text-ink-muted pressable hover-ink',
+                  active && 'text-accent-ink font-medium'
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'pointer-events-none absolute -left-3 h-3.5 w-[2px] rounded-full bg-accent-ink transition-[opacity,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:transform-none',
+                    active ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0'
+                  )}
+                />
+                <Icon className="size-3.5 shrink-0" />
+                <span>{label}</span>
+              </button>
+            ))}
           </div>
 
           <div className="h-px w-full bg-hairline" aria-hidden="true" />
@@ -110,24 +146,10 @@ export function SidebarIndex({
           <div className="flex flex-col gap-2">
             <button
               type="button"
-              onClick={() => navigate('/', 'projects')}
-              className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
-            >
-              Projects
-            </button>
-            <button
-              type="button"
               onClick={() => navigate('/', 'experience')}
               className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
             >
               Experience
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/', 'about')}
-              className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
-            >
-              About
             </button>
             <a
               href={PROFILE.resumeUrl}
@@ -156,54 +178,64 @@ export function SidebarIndex({
         <div
           role="group"
           aria-label="Color theme"
-          className="inline-flex w-fit items-center gap-0.5 rounded-md border border-hairline bg-stone/60 p-0.5"
+          className="inline-flex w-fit rounded-md border border-hairline bg-stone/60 p-0.5"
         >
-          {(
-            [
-              {
-                id: 'system',
-                label: `System theme (currently ${resolvedTheme})`,
-                icon: Monitor,
-              },
-              { id: 'light', label: 'Light theme', icon: Sun },
-              { id: 'dark', label: 'Dark theme', icon: Moon },
-            ] as const
-          ).map(({ id, label, icon: Icon }) => {
-            const active = themePreference === id
-            return (
-              <button
-                key={id}
-                type="button"
-                aria-label={label}
-                title={label}
-                aria-pressed={active}
-                onClick={(e) => handleThemeClick(e, id)}
-                className={cn(
-                  'flex size-7 cursor-pointer items-center justify-center rounded-sm text-ink-faint pressable',
-                  active
-                    ? 'bg-surface text-accent-ink shadow-xs'
-                    : 'hover-ink'
-                )}
-              >
-                <Icon className="size-3.5" />
-              </button>
-            )
-          })}
+          <div className="relative grid grid-cols-3">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 rounded-sm bg-surface shadow-xs transition-transform duration-200 ease-[var(--ease-in-out)] motion-reduce:transition-none"
+              style={{ transform: `translateX(${activeThemeIndex * 100}%)` }}
+            />
+            {themeOptions.map(({ id, label, icon: Icon }) => {
+              const active = themePreference === id
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-label={label}
+                  title={label}
+                  aria-pressed={active}
+                  onClick={(e) => handleThemeClick(e, id)}
+                  className={cn(
+                    'relative z-10 flex size-7 cursor-pointer items-center justify-center rounded-sm pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink',
+                    active ? 'text-accent-ink' : 'text-ink-faint hover-ink'
+                  )}
+                >
+                  <Icon className="size-3.5" />
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         <button
           type="button"
           onClick={onCopyEmail}
-          className="flex w-fit cursor-pointer items-center gap-1.5 font-mono text-[11px] text-ink-faint pressable hover-accent"
+          className="inline-grid w-fit max-w-full cursor-pointer items-center justify-items-start font-mono text-[11px] text-ink-faint pressable hover-accent"
         >
-          {emailCopied ? (
-            <>
-              <Check className="icon-pop size-3 text-status" />
-              <span className="text-ink">Copied email</span>
-            </>
-          ) : (
-            <span className="truncate">{PROFILE.email}</span>
-          )}
+          <span
+            aria-hidden={emailCopied}
+            className={cn(
+              'col-start-1 row-start-1 truncate transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+              emailCopied
+                ? 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                : 'scale-100 opacity-100 blur-0'
+            )}
+          >
+            {PROFILE.email}
+          </span>
+          <span
+            aria-hidden={!emailCopied}
+            className={cn(
+              'col-start-1 row-start-1 inline-flex items-center gap-1.5 text-ink transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+              emailCopied
+                ? 'scale-100 opacity-100 blur-0'
+                : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+            )}
+          >
+            <Check className="size-3 shrink-0 text-status" />
+            <span>Copied email</span>
+          </span>
         </button>
       </div>
       </aside>

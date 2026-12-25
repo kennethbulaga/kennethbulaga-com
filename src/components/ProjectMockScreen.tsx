@@ -4,6 +4,7 @@ import {
   Check,
   CheckCircle2,
   FileSpreadsheet,
+  MapPin,
   QrCode,
   ShieldCheck,
 } from 'lucide-react'
@@ -2325,12 +2326,396 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
   )
 }
 
+type LaagDvoTab = 'explore' | 'pipeline'
+type LaagDvoTimeFilter = 'all' | 'today' | 'weekend' | 'recurring'
+
+interface LaagDvoSampleEvent {
+  id: string
+  title: string
+  venue: string
+  area: string
+  category: string
+  tier: 'active' | 'upcoming' | 'recurring'
+  timeBucket: Exclude<LaagDvoTimeFilter, 'all'>
+  schedule: string
+  pinX: number
+  pinY: number
+}
+
+const LAAGDVO_EVENTS: LaagDvoSampleEvent[] = [
+  {
+    id: 'coastal-run',
+    title: 'Coastal Road Sunset Run',
+    venue: 'Davao Coastal Rd · Bago Aplaya',
+    area: 'Coastal Road',
+    category: 'Sports',
+    tier: 'active',
+    timeBucket: 'today',
+    schedule: 'Today · 5:00 PM PHT',
+    pinX: 34,
+    pinY: 71,
+  },
+  {
+    id: 'mts-gig',
+    title: 'Acoustic Night at MTS',
+    venue: 'Matina Town Square',
+    area: 'Matina / Talomo',
+    category: 'Music',
+    tier: 'upcoming',
+    timeBucket: 'weekend',
+    schedule: 'Sat · 7:30 PM PHT',
+    pinX: 43,
+    pinY: 57,
+  },
+  {
+    id: 'samal-fair',
+    title: 'Island Weekend Food Fair',
+    venue: 'Peñaplata Freedom Park',
+    area: 'Samal (IGaCoS)',
+    category: 'Food',
+    tier: 'upcoming',
+    timeBucket: 'weekend',
+    schedule: 'Sun · 4:00 PM PHT',
+    pinX: 79,
+    pinY: 46,
+  },
+  {
+    id: 'roxas-market',
+    title: 'Roxas Night Market',
+    venue: 'Roxas Avenue',
+    area: 'Downtown / Poblacion',
+    category: 'Market',
+    tier: 'recurring',
+    timeBucket: 'recurring',
+    schedule: 'Daily · 5:00 PM PHT',
+    pinX: 54,
+    pinY: 49,
+  },
+]
+
+const LAAGDVO_TABS = [
+  { id: 'explore', label: 'Map & List' },
+  { id: 'pipeline', label: 'Submit & Queue' },
+] as const
+
+const LAAGDVO_FILTERS: { id: LaagDvoTimeFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'today', label: 'Today' },
+  { id: 'weekend', label: 'Weekend' },
+  { id: 'recurring', label: 'Recurring' },
+]
+
+function LaagDvoPreview({ compact = false }: { compact?: boolean }) {
+  const [tab, setTab] = useState<LaagDvoTab>('explore')
+  const [timeFilter, setTimeFilter] = useState<LaagDvoTimeFilter>('all')
+  const [selectedId, setSelectedId] = useState<string>(LAAGDVO_EVENTS[0].id)
+  const [approved, setApproved] = useState(false)
+
+  const filtered =
+    timeFilter === 'all'
+      ? LAAGDVO_EVENTS
+      : LAAGDVO_EVENTS.filter((e) => e.timeBucket === timeFilter)
+  const selected =
+    filtered.find((e) => e.id === selectedId) ?? filtered[0] ?? LAAGDVO_EVENTS[0]
+
+  return (
+    <div
+      className={cn(
+        'flex size-full min-h-0 flex-col bg-surface text-ink select-none',
+        compact ? 'gap-2.5 p-3' : 'gap-2.5 p-3 sm:gap-3 sm:p-4'
+      )}
+    >
+      {/* Header */}
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <img
+            src="/projects/laagdvo-logo.webp"
+            alt="LaagDVO logo"
+            className="size-5 shrink-0 rounded-sm border border-hairline bg-canvas object-contain p-0.5"
+          />
+          <div className="flex min-w-0 items-baseline gap-1.5">
+            <span className="truncate font-sans text-[12px] font-semibold tracking-[-0.01em] text-ink">
+              LaagDVO
+            </span>
+            <span className="hidden font-mono text-[10px] text-ink-faint sm:inline">
+              laagdvo.me
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-sm border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[9.5px] text-ink-muted tabular-nums">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-status"
+            />
+            PHT · UTC+8
+          </span>
+        </div>
+
+        <WorkbenchTabs
+          tabs={LAAGDVO_TABS}
+          value={tab}
+          onChange={setTab}
+          ariaLabel="LaagDVO preview views"
+        />
+      </div>
+
+      {/* Main Content */}
+      <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden">
+        {tab === 'explore' ? (
+          <>
+            {/* URL-synced filter bar */}
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1">
+                {LAAGDVO_FILTERS.map((f) => {
+                  const active = timeFilter === f.id
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => {
+                        setTimeFilter(f.id)
+                        const nextList =
+                          f.id === 'all'
+                            ? LAAGDVO_EVENTS
+                            : LAAGDVO_EVENTS.filter((e) => e.timeBucket === f.id)
+                        if (nextList[0]) setSelectedId(nextList[0].id)
+                      }}
+                      className={cn(
+                        'cursor-pointer rounded-sm border px-2 py-0.5 font-mono text-[10px] transition-colors',
+                        active
+                          ? 'border-accent-ink/40 bg-accent-wash text-accent-ink'
+                          : 'border-hairline bg-canvas text-ink-muted hover:text-ink'
+                      )}
+                    >
+                      {f.label}
+                    </button>
+                  )
+                })}
+              </div>
+              <span className="hidden font-mono text-[9.5px] text-ink-faint sm:inline">
+                ?when={timeFilter}&amp;tz=Asia/Manila
+              </span>
+            </div>
+
+            {/* Split list + MapLibre schematic */}
+            <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 sm:grid-cols-[1.05fr_1fr]">
+              {/* Event list */}
+              <div className="flex min-h-0 flex-col gap-1.5 overflow-y-auto pr-0.5">
+                {filtered.map((ev) => {
+                  const isSelected = ev.id === selected.id
+                  return (
+                    <button
+                      key={ev.id}
+                      type="button"
+                      onClick={() => setSelectedId(ev.id)}
+                      className={cn(
+                        'flex cursor-pointer flex-col gap-0.5 rounded-md border px-2.5 py-2 text-left transition-colors',
+                        isSelected
+                          ? 'border-accent-ink/45 bg-accent-wash/60'
+                          : 'border-hairline bg-canvas hover:bg-stone/50'
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate font-sans text-[11.5px] font-medium text-ink">
+                          {ev.title}
+                        </span>
+                        <span
+                          className={cn(
+                            'shrink-0 font-mono text-[9px] uppercase',
+                            ev.tier === 'active'
+                              ? 'text-accent-ink'
+                              : 'text-ink-faint'
+                          )}
+                        >
+                          {ev.category}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] text-ink-muted">
+                        <span className="truncate">{ev.area}</span>
+                        <span className="shrink-0 tabular-nums text-ink-faint">
+                          {ev.schedule}
+                        </span>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Vector map canvas */}
+              <div className="relative flex min-h-[160px] flex-col justify-between overflow-hidden rounded-md border border-hairline bg-canvas p-2.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 size-full opacity-75"
+                >
+                  {/* Davao Gulf water */}
+                  <path
+                    d="M 56 0 C 62 28, 60 54, 48 100 L 100 100 L 100 0 Z"
+                    className="fill-stone/65"
+                  />
+                  {/* Samal Island */}
+                  <path
+                    d="M 72 26 C 81 24, 90 36, 86 58 C 82 68, 72 66, 68 54 C 66 42, 68 30, 72 26 Z"
+                    className="fill-surface stroke-hairline"
+                    strokeWidth="0.8"
+                  />
+                  {/* Major roads schematic */}
+                  <path
+                    d="M 10 80 Q 34 70, 52 50 T 62 12"
+                    fill="none"
+                    className="stroke-hairline"
+                    strokeWidth="0.9"
+                  />
+                  <path
+                    d="M 14 44 Q 36 48, 56 49"
+                    fill="none"
+                    className="stroke-hairline"
+                    strokeWidth="0.7"
+                  />
+                </svg>
+
+                <div className="relative z-10 flex items-center justify-between font-mono text-[9px] text-ink-faint">
+                  <span>MapLibre GL · OpenFreeMap</span>
+                  <span>Davao &amp; Samal</span>
+                </div>
+
+                {/* Interactive pins */}
+                {filtered.map((ev) => {
+                  const isSelected = ev.id === selected.id
+                  return (
+                    <button
+                      key={ev.id}
+                      type="button"
+                      aria-label={`Select ${ev.title}`}
+                      onClick={() => setSelectedId(ev.id)}
+                      style={{
+                        left: `${ev.pinX}%`,
+                        top: `${ev.pinY}%`,
+                      }}
+                      className={cn(
+                        'absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border p-1 transition-transform',
+                        isSelected
+                          ? 'scale-110 border-accent-ink bg-accent-ink text-canvas shadow-sm'
+                          : 'border-hairline bg-surface text-ink-muted hover:border-accent-ink/50 hover:text-accent-ink'
+                      )}
+                    >
+                      <MapPin className="size-3" />
+                    </button>
+                  )
+                })}
+
+                {/* Selected pin preview card */}
+                <div className="relative z-10 mt-auto flex items-center justify-between gap-2 rounded-sm border border-hairline bg-surface/95 px-2 py-1.5">
+                  <div className="min-w-0">
+                    <p className="truncate font-sans text-[11px] font-medium text-ink">
+                      {selected.title}
+                    </p>
+                    <p className="truncate font-mono text-[9.5px] text-ink-muted">
+                      {selected.venue}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-mono text-[9px] text-accent-ink tabular-nums">
+                    {selected.tier}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {/* Submission Pipeline Steps */}
+            <div className="flex flex-col gap-2 rounded-md border border-hairline bg-canvas p-2.5">
+              <div className="flex items-center justify-between font-mono text-[9.5px] text-ink-faint">
+                <span>POST /functions/v1/submit-event</span>
+                <span className="text-accent-ink">Edge Function</span>
+              </div>
+              <ul className="flex flex-col gap-1.5 font-mono text-[10px]">
+                <li className="flex items-center justify-between rounded-sm border border-hairline bg-surface px-2 py-1.5">
+                  <span className="text-ink">1. Browser WebP compress</span>
+                  <span className="text-ink-faint">&lt;=1200px</span>
+                </li>
+                <li className="flex items-center justify-between rounded-sm border border-hairline bg-surface px-2 py-1.5">
+                  <span className="text-ink">2. Cloudflare Turnstile</span>
+                  <span className="text-accent-ink">Verified</span>
+                </li>
+                <li className="flex items-center justify-between rounded-sm border border-hairline bg-surface px-2 py-1.5">
+                  <span className="text-ink">3. Zod v4 + link dedup</span>
+                  <span className="text-ink-faint">409 guard</span>
+                </li>
+                <li className="flex items-center justify-between rounded-sm border border-hairline bg-surface px-2 py-1.5">
+                  <span className="text-ink">4. RLS pending insert</span>
+                  <span className="text-ink-faint">Auto-rollback</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Admin Moderation Queue */}
+            <div className="flex flex-col justify-between gap-2 rounded-md border border-hairline bg-canvas p-2.5">
+              <div className="flex items-center justify-between font-mono text-[9.5px] text-ink-faint">
+                <span className="inline-flex items-center gap-1 text-ink">
+                  <ShieldCheck className="size-3 text-accent-ink" />
+                  Admin Allowlist Hook
+                </span>
+                <span>JWT role=admin</span>
+              </div>
+
+              <div className="flex flex-col gap-1.5 rounded-sm border border-hairline bg-surface p-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-sans text-[11.5px] font-medium text-ink">
+                    Davao Coffee Crawl
+                  </span>
+                  <span
+                    className={cn(
+                      'font-mono text-[9px] uppercase',
+                      approved ? 'text-accent-ink' : 'text-ink-faint'
+                    )}
+                  >
+                    {approved ? 'published' : 'pending'}
+                  </span>
+                </div>
+                <p className="font-mono text-[9.5px] text-ink-muted">
+                  Venue matched: Poblacion Market Central (7.0731, 125.6128)
+                </p>
+                <p className="font-mono text-[9px] text-ink-faint">
+                  OG preview + /sitemap.xml update automatically on publish
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setApproved((prev) => !prev)}
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-accent-ink/40 bg-accent-wash px-2.5 py-1.5 font-mono text-[10px] text-accent-ink transition-colors hover:bg-accent-wash/80"
+              >
+                <CheckCircle2 className="size-3.5" />
+                <span>
+                  {approved ? 'Reset to pending queue' : 'Approve & publish pin'}
+                </span>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {compact && (
+        <div className="mt-auto flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-hairline pt-2 font-mono text-[10px] text-ink-faint">
+          <span>Davao City &amp; Samal · RLS Auto-Expiry</span>
+          <span className="text-accent-ink">MapLibre GL · Supabase</span>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function ProjectMockScreen({
   kind,
   compact = false,
 }: ProjectMockScreenProps) {
   if (kind === 'jp-connect') {
     return <JpConnectPreview compact={compact} />
+  }
+
+  if (kind === 'laagdvo') {
+    return <LaagDvoPreview compact={compact} />
   }
 
   if (kind === 'jp-intrams') {

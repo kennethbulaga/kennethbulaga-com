@@ -104,6 +104,8 @@
 
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .dark {
@@ -302,14 +304,14 @@ html body[data-scroll-locked] {
 }
 
 .tab-indicator {
-  transition: transform 180ms var(--ease-out), width 180ms var(--ease-out),
-    height 180ms var(--ease-out);
+  transition: transform 200ms var(--ease-in-out), width 200ms var(--ease-in-out),
+    height 200ms var(--ease-in-out);
 }
 
 @keyframes icon-pop {
   from {
     opacity: 0;
-    transform: scale(0.85);
+    transform: scale(0.9);
   }
   to {
     opacity: 1;
@@ -319,6 +321,80 @@ html body[data-scroll-locked] {
 
 .icon-pop {
   animation: icon-pop 180ms var(--ease-out) both;
+}
+
+@keyframes state-swap {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+.state-swap {
+  animation: state-swap 180ms var(--ease-out) both;
+}
+
+@keyframes stagger-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-item {
+  animation: stagger-enter 260ms var(--ease-out) var(--stagger-delay, 0ms) both;
+}
+
+.stagger-item:nth-child(1) {
+  --stagger-delay: 0ms;
+}
+.stagger-item:nth-child(2) {
+  --stagger-delay: 45ms;
+}
+.stagger-item:nth-child(3) {
+  --stagger-delay: 85ms;
+}
+.stagger-item:nth-child(4) {
+  --stagger-delay: 120ms;
+}
+.stagger-item:nth-child(5) {
+  --stagger-delay: 150ms;
+}
+.stagger-item:nth-child(n + 6) {
+  --stagger-delay: 175ms;
+}
+
+@keyframes fade-out-only {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Vaul drawer uses iOS-like curve with asymmetric exit faster than enter;
+   leave `transition` untouched so 1:1 drag tracking stays unbuffered. */
+[data-vaul-drawer] {
+  animation-timing-function: var(--ease-drawer);
+}
+
+[data-vaul-drawer][data-state='open'] {
+  animation-duration: 420ms;
+}
+
+[data-vaul-drawer][data-state='closed'] {
+  animation-duration: 280ms;
 }
 
 @keyframes hero-enter {
@@ -337,6 +413,11 @@ html body[data-scroll-locked] {
     var(--hero-delay, 0ms) both;
 }
 
+.editorial-list > li {
+  transition: opacity 180ms var(--ease-editorial),
+    background-color 180ms var(--ease-editorial);
+}
+
 .arrow-nudge-ne,
 .arrow-nudge-e {
   transition: transform 160ms var(--ease-out);
@@ -351,8 +432,14 @@ html body[data-scroll-locked] {
 .hover-ink:active {
   color: var(--ink);
 }
+.hover-border-accent:active {
+  border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+}
 
 @media (hover: hover) and (pointer: fine) {
+  .editorial-list:has(> li:hover) > li:not(:hover) {
+    opacity: 0.65;
+  }
   .hover-accent:hover {
     color: var(--accent-ink);
   }
@@ -361,6 +448,9 @@ html body[data-scroll-locked] {
   }
   .hover-ink:hover {
     color: var(--ink);
+  }
+  .hover-border-accent:hover {
+    border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
   }
   .group:hover .arrow-nudge-ne {
     transform: translate(1.5px, -1.5px);
@@ -432,7 +522,8 @@ html body[data-scroll-locked] {
   }
 
   .stage-enter,
-  .icon-pop {
+  .icon-pop,
+  .state-swap {
     animation: fade-only 120ms ease-out both;
   }
 
@@ -444,12 +535,34 @@ html body[data-scroll-locked] {
     transition: none;
   }
 
-  .hero-enter {
+  .hero-enter,
+  .stagger-item {
     animation: fade-only 160ms ease-out 0ms both;
   }
 
-  .pressable:active {
+  .pressable:active,
+  [data-slot='button']:active {
     transform: none;
+  }
+
+  [data-slot='dialog-content'][data-state='open'],
+  [data-slot='sheet-content'][data-state='open'],
+  [data-vaul-drawer][data-state='open'] {
+    animation: fade-only 140ms ease-out both;
+  }
+
+  [data-slot='dialog-content'][data-state='closed'],
+  [data-slot='sheet-content'][data-state='closed'],
+  [data-vaul-drawer][data-state='closed'] {
+    animation: fade-out-only 100ms ease-out both;
+  }
+
+  [data-slot='dialog-content'][data-animate='false'] {
+    animation: none;
+  }
+
+  .editorial-list > li {
+    transition: none;
   }
 
   .arrow-nudge-ne,
