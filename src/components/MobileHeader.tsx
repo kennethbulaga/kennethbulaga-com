@@ -102,7 +102,14 @@ export function MobileHeader({
 
   return (
     <>
-      <header className="safe-top-standalone fixed inset-x-0 top-0 z-30 border-b border-hairline bg-canvas/95 lg:hidden">
+      <header
+        className={cn(
+          'safe-top-standalone fixed inset-x-0 top-0 z-30 border-b transition-[background-color,border-color] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-none lg:hidden',
+          showBrand
+            ? 'border-hairline bg-canvas/95'
+            : 'border-transparent bg-transparent'
+        )}
+      >
       <div className="mx-auto flex h-12 max-w-[740px] items-center justify-between pr-[max(1rem,env(safe-area-inset-right,0px))] pl-[max(1rem,env(safe-area-inset-left,0px))] sm:px-6">
         <button
           type="button"

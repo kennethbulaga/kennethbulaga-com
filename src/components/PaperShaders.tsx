@@ -61,7 +61,7 @@ export function HeroWarpWash({ resolvedTheme, className }: HeroWarpWashProps) {
       ref={ref}
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute -top-12 -right-8 -left-10 h-64 overflow-hidden sm:h-72',
+        'pointer-events-none absolute -top-20 -right-8 -left-10 h-72 overflow-hidden sm:-top-12',
         className
       )}
       style={{
