@@ -59,16 +59,16 @@ function ProjectShelf({
     >
       {/* Shelf header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-        <div className="flex min-w-0 items-start gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           {project.logo && (
             <img
               src={project.logo}
               alt={`${project.name} logo`}
-              width={28}
-              height={28}
+              width={36}
+              height={36}
               loading="lazy"
               decoding="async"
-              className="mt-0.5 size-7 shrink-0 rounded-sm border border-hairline bg-surface p-0.5 object-contain"
+              className="size-9 shrink-0 rounded-md border border-hairline bg-surface p-1 object-contain"
             />
           )}
           <div className="flex min-w-0 flex-col gap-0.5">
@@ -89,7 +89,7 @@ function ProjectShelf({
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-3 pl-10 font-mono text-[12px] sm:pl-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-3 pl-12 font-mono text-[12px] sm:pl-0">
           {project.demoVideoUrl && (
             <button
               type="button"

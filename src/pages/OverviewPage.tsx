@@ -268,11 +268,11 @@ export function OverviewPage({
                   <img
                     src={project.logo}
                     alt={`${project.name} logo`}
-                    width={24}
-                    height={24}
+                    width={36}
+                    height={36}
                     loading="lazy"
                     decoding="async"
-                    className="mt-0.5 size-6 shrink-0 rounded-sm border border-hairline bg-surface p-0.5 object-contain"
+                    className="mt-0.5 size-9 shrink-0 rounded-md border border-hairline bg-surface p-1 object-contain"
                   />
                 ) : (
                   <span
@@ -290,7 +290,7 @@ export function OverviewPage({
                 </div>
               </button>
 
-              <div className="flex shrink-0 items-center pl-9 font-mono text-[11.5px] sm:pl-0">
+              <div className="flex shrink-0 items-center pl-12 font-mono text-[11.5px] sm:pl-0">
                 {project.liveUrl && project.status === 'shipped' ? (
                   <a
                     href={project.liveUrl}
