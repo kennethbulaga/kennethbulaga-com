@@ -8,6 +8,8 @@ import {
   Moon,
   Search,
   Sun,
+  Volume2,
+  VolumeX,
 } from 'lucide-react'
 import { DavaoClock } from '@/components/DavaoClock'
 import { PROFILE } from '@/data/portfolio'
@@ -25,6 +27,8 @@ interface SidebarIndexProps {
     next: ThemePreference,
     origin?: { x: number; y: number }
   ) => void
+  soundOn: boolean
+  onToggleSound: () => void
   emailCopied: boolean
   onCopyEmail: () => void
 }
@@ -36,6 +40,8 @@ export function SidebarIndex({
   themePreference,
   resolvedTheme,
   onThemeChange,
+  soundOn,
+  onToggleSound,
   emailCopied,
   onCopyEmail,
 }: SidebarIndexProps) {
@@ -175,37 +181,57 @@ export function SidebarIndex({
           </span>
         </div>
 
-        <div
-          role="group"
-          aria-label="Color theme"
-          className="inline-flex w-fit rounded-md border border-hairline bg-stone/60 p-0.5"
-        >
-          <div className="relative grid grid-cols-3">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 rounded-sm bg-surface shadow-xs transition-transform duration-200 ease-[var(--ease-in-out)] motion-reduce:transition-none"
-              style={{ transform: `translateX(${activeThemeIndex * 100}%)` }}
-            />
-            {themeOptions.map(({ id, label, icon: Icon }) => {
-              const active = themePreference === id
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-label={label}
-                  title={label}
-                  aria-pressed={active}
-                  onClick={(e) => handleThemeClick(e, id)}
-                  className={cn(
-                    'relative z-10 flex size-7 cursor-pointer items-center justify-center rounded-sm pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink',
-                    active ? 'text-accent-ink' : 'text-ink-faint hover-ink'
-                  )}
-                >
-                  <Icon className="size-3.5" />
-                </button>
-              )
-            })}
+        <div className="flex items-center gap-2">
+          <div
+            role="group"
+            aria-label="Color theme"
+            className="inline-flex w-fit rounded-md border border-hairline bg-stone/60 p-0.5"
+          >
+            <div className="relative grid grid-cols-3">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 rounded-sm bg-surface shadow-xs transition-transform duration-200 ease-[var(--ease-in-out)] motion-reduce:transition-none"
+                style={{ transform: `translateX(${activeThemeIndex * 100}%)` }}
+              />
+              {themeOptions.map(({ id, label, icon: Icon }) => {
+                const active = themePreference === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-label={label}
+                    title={label}
+                    aria-pressed={active}
+                    onClick={(e) => handleThemeClick(e, id)}
+                    className={cn(
+                      'relative z-10 flex size-7 cursor-pointer items-center justify-center rounded-sm pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink',
+                      active ? 'text-accent-ink' : 'text-ink-faint hover-ink'
+                    )}
+                  >
+                    <Icon className="size-3.5" />
+                  </button>
+                )
+              })}
+            </div>
           </div>
+
+          <button
+            type="button"
+            aria-label={soundOn ? 'Mute UI sounds' : 'Enable UI sounds'}
+            title={soundOn ? 'Mute UI sounds' : 'Enable UI sounds'}
+            aria-pressed={soundOn}
+            onClick={onToggleSound}
+            className={cn(
+              'flex size-8 cursor-pointer items-center justify-center rounded-md border border-hairline bg-stone/60 pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink',
+              soundOn ? 'text-accent-ink' : 'text-ink-faint hover-ink'
+            )}
+          >
+            {soundOn ? (
+              <Volume2 className="size-3.5" />
+            ) : (
+              <VolumeX className="size-3.5" />
+            )}
+          </button>
         </div>
 
         <button

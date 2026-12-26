@@ -11,6 +11,7 @@ import {
   Play,
 } from 'lucide-react'
 import { ProjectMockScreen } from '@/components/ProjectMockScreen'
+import { ScoutPipelineTrace } from '@/components/ScoutPipelineTrace'
 import {
   Dialog,
   DialogContent,
@@ -350,6 +351,8 @@ function ProjectShelf({
           id={notesId}
           className="flex flex-col gap-5 rounded-md border border-hairline bg-surface/60 p-4 sm:p-5"
         >
+          {project.id === 'laagdvo' && <ScoutPipelineTrace />}
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             <div className="flex flex-col gap-1">
               <h3 className="font-mono text-[11px] font-medium tracking-[0.04em] text-ink-faint uppercase">

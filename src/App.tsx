@@ -1,9 +1,11 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { CommandPalette } from '@/components/CommandPalette'
 import { MobileHeader } from '@/components/MobileHeader'
 import { SidebarIndex } from '@/components/SidebarIndex'
 import { PROFILE } from '@/data/portfolio'
 import { useRoute } from '@/hooks/useRoute'
 import { useTheme } from '@/hooks/useTheme'
+import { isSoundEnabled, playClick, playSuccess, setSoundEnabled } from '@/lib/sound'
 import { OverviewPage } from '@/pages/OverviewPage'
 
 const ProjectsPage = lazy(() =>
@@ -15,29 +17,56 @@ const SetupPage = lazy(() =>
 const BlogPage = lazy(() =>
   import('@/pages/BlogPage').then((m) => ({ default: m.BlogPage }))
 )
-const CommandPalette = lazy(() =>
-  import('@/components/CommandPalette').then((m) => ({
-    default: m.CommandPalette,
-  }))
-)
 
 export function App() {
   const { preference, resolvedTheme, setTheme } = useTheme()
   const { route, navigate } = useRoute()
 
   const [commandOpen, setCommandOpen] = useState(false)
-  const [commandEverOpened, setCommandEverOpened] = useState(false)
   const [emailCopied, setEmailCopied] = useState(false)
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled())
   const copyTimerRef = useRef<number | null>(null)
   const chordTimerRef = useRef<number | null>(null)
 
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return
+      const interactive = event.target.closest(
+        'button, a, [role="tab"], [role="menuitem"], [cmdk-item]'
+      )
+      if (
+        !interactive ||
+        interactive.hasAttribute('disabled') ||
+        interactive.getAttribute('aria-disabled') === 'true'
+      ) {
+        return
+      }
+      playClick()
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [])
+
+  const handleToggleSound = useCallback(() => {
+    setSoundOn((prev) => {
+      const next = !prev
+      setSoundEnabled(next)
+      return next
+    })
+  }, [])
+
+  const handleThemeChange = useCallback(
+    (next: Parameters<typeof setTheme>[0]) => {
+      setTheme(next)
+    },
+    [setTheme]
+  )
+
   const openCommand = useCallback(() => {
-    setCommandEverOpened(true)
     setCommandOpen(true)
   }, [])
 
   const handleCommandOpenChange = useCallback((next: boolean) => {
-    if (next) setCommandEverOpened(true)
     setCommandOpen(next)
   }, [])
 
@@ -45,7 +74,7 @@ export function App() {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        setCommandEverOpened(true)
+        playClick()
         setCommandOpen((prev) => !prev)
       }
     }
@@ -109,7 +138,8 @@ export function App() {
         }, 750)
       } else if (key === 't') {
         event.preventDefault()
-        setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
+        playClick()
+        handleThemeChange(resolvedTheme === 'dark' ? 'light' : 'dark')
       }
     }
 
@@ -118,10 +148,11 @@ export function App() {
       window.removeEventListener('keydown', onKeyDown)
       clearChord()
     }
-  }, [commandOpen, navigate, resolvedTheme, setTheme])
+  }, [commandOpen, handleThemeChange, navigate, resolvedTheme])
 
   const handleCopyEmail = useCallback(() => {
     const onCopied = () => {
+      playSuccess()
       setEmailCopied(true)
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current)
@@ -156,7 +187,9 @@ export function App() {
         onOpenCommand={openCommand}
         themePreference={preference}
         resolvedTheme={resolvedTheme}
-        onThemeChange={setTheme}
+        onThemeChange={handleThemeChange}
+        soundOn={soundOn}
+        onToggleSound={handleToggleSound}
         emailCopied={emailCopied}
         onCopyEmail={handleCopyEmail}
       />
@@ -168,7 +201,9 @@ export function App() {
           onOpenCommand={openCommand}
           themePreference={preference}
           resolvedTheme={resolvedTheme}
-          onThemeChange={setTheme}
+          onThemeChange={handleThemeChange}
+          soundOn={soundOn}
+          onToggleSound={handleToggleSound}
           emailCopied={emailCopied}
           onCopyEmail={handleCopyEmail}
         />
@@ -193,17 +228,15 @@ export function App() {
         </main>
       </div>
 
-      {commandEverOpened && (
-        <Suspense fallback={null}>
-          <CommandPalette
-            open={commandOpen}
-            onOpenChange={handleCommandOpenChange}
-            navigate={navigate}
-            onCopyEmail={handleCopyEmail}
-            onThemeChange={(next) => setTheme(next)}
-          />
-        </Suspense>
-      )}
+      <CommandPalette
+        open={commandOpen}
+        onOpenChange={handleCommandOpenChange}
+        navigate={navigate}
+        onCopyEmail={handleCopyEmail}
+        onThemeChange={handleThemeChange}
+        soundOn={soundOn}
+        onToggleSound={handleToggleSound}
+      />
     </div>
   )
 }

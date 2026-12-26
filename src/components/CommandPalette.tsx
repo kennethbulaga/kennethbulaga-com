@@ -9,6 +9,8 @@ import {
   Monitor,
   Moon,
   Sun,
+  Volume2,
+  VolumeX,
 } from 'lucide-react'
 import {
   Command,
@@ -21,7 +23,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from '@/components/ui/command'
-import { PROFILE, PROJECTS } from '@/data/portfolio'
+import { PROFILE, PROJECTS, SIDE_PROJECTS } from '@/data/portfolio'
 import { POSTS, formatPostDate } from '@/lib/posts'
 import type { RoutePath } from '@/hooks/useRoute'
 import type { ThemePreference } from '@/hooks/useTheme'
@@ -32,6 +34,8 @@ interface CommandPaletteProps {
   navigate: (path: RoutePath, hash?: string) => void
   onCopyEmail: () => void
   onThemeChange: (next: ThemePreference) => void
+  soundOn: boolean
+  onToggleSound: () => void
 }
 
 export function CommandPalette({
@@ -40,6 +44,8 @@ export function CommandPalette({
   navigate,
   onCopyEmail,
   onThemeChange,
+  soundOn,
+  onToggleSound,
 }: CommandPaletteProps) {
   const run = (fn: () => void) => {
     onOpenChange(false)
@@ -55,7 +61,7 @@ export function CommandPalette({
       showCloseButton
     >
       <Command className="bg-surface">
-        <CommandInput placeholder="Jump to a page, project, or action..." />
+        <CommandInput placeholder="Search projects by stack (automation, supabase, rust) or jump..." />
         <CommandList>
           <CommandEmpty className="font-mono text-[12px] text-ink-faint">
             No matching commands.
@@ -113,10 +119,28 @@ export function CommandPalette({
             {PROJECTS.map((project) => (
               <CommandItem
                 key={project.id}
+                keywords={[
+                  project.category,
+                  project.caseStudy.role,
+                  ...project.caseStudy.stack,
+                  ...(project.id === 'laagdvo'
+                    ? ['automation', 'ai', 'telegram', 'scraper', 'bot', 'scout']
+                    : []),
+                ]}
                 onSelect={() => run(() => navigate('/projects', project.id))}
               >
                 <span>{project.name}</span>
                 <CommandShortcut>{project.year}</CommandShortcut>
+              </CommandItem>
+            ))}
+            {SIDE_PROJECTS.map((item) => (
+              <CommandItem
+                key={item.id}
+                keywords={[item.stackTag, item.tagline]}
+                onSelect={() => run(() => navigate('/projects', 'more-work'))}
+              >
+                <span>{item.name}</span>
+                <CommandShortcut>{item.stackTag}</CommandShortcut>
               </CommandItem>
             ))}
           </CommandGroup>
@@ -193,6 +217,11 @@ export function CommandPalette({
             >
               <ArrowUpRight />
               <span>Open GitHub</span>
+            </CommandItem>
+            <CommandItem onSelect={() => run(onToggleSound)}>
+              {soundOn ? <Volume2 /> : <VolumeX />}
+              <span>{soundOn ? 'Mute UI sounds' : 'Enable UI sounds'}</span>
+              <CommandShortcut>{soundOn ? 'ON' : 'OFF'}</CommandShortcut>
             </CommandItem>
             <CommandItem onSelect={() => run(() => onThemeChange('light'))}>
               <Sun />

@@ -10,6 +10,8 @@ import {
   Moon,
   Search,
   Sun,
+  Volume2,
+  VolumeX,
 } from 'lucide-react'
 import {
   Drawer,
@@ -35,6 +37,8 @@ interface MobileHeaderProps {
     next: ThemePreference,
     origin?: { x: number; y: number }
   ) => void
+  soundOn: boolean
+  onToggleSound: () => void
   emailCopied: boolean
   onCopyEmail: () => void
 }
@@ -46,6 +50,8 @@ export function MobileHeader({
   themePreference,
   resolvedTheme,
   onThemeChange,
+  soundOn,
+  onToggleSound,
   emailCopied,
   onCopyEmail,
 }: MobileHeaderProps) {
@@ -127,6 +133,23 @@ export function MobileHeader({
         </button>
 
         <div className="-mr-2 flex items-center">
+          <button
+            type="button"
+            onClick={onToggleSound}
+            aria-label={soundOn ? 'Mute UI sounds' : 'Enable UI sounds'}
+            aria-pressed={soundOn}
+            className={cn(
+              'flex size-11 items-center justify-center rounded-md pressable hover-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink',
+              soundOn ? 'text-accent-ink' : 'text-ink-muted'
+            )}
+          >
+            {soundOn ? (
+              <Volume2 className="size-[17px]" strokeWidth={1.75} />
+            ) : (
+              <VolumeX className="size-[17px]" strokeWidth={1.75} />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={onOpenCommand}
