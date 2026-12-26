@@ -1,15 +1,15 @@
-import { Fragment, Suspense, lazy, useState, type CSSProperties } from 'react'
-import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
+import { Fragment, Suspense, lazy, useEffect, useState, type CSSProperties } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { ActiveCertificate } from '@/components/CertificateDialog'
+import { ContactSection } from '@/components/ContactSection'
 import { Portrait } from '@/components/Portrait'
 import { GithubContributions } from '@/components/GithubContributions'
 import { HeroWarpWash } from '@/components/PaperShaders'
+import { WorkingTogetherSection } from '@/components/WorkingTogetherSection'
 import {
   EXPERIENCE,
   PROFILE,
   PROJECTS,
-  SETUP_TEASER,
-  SIDE_PROJECTS,
 } from '@/data/portfolio'
 import { POSTS, formatPostDate } from '@/lib/posts'
 import type { RoutePath } from '@/hooks/useRoute'
@@ -38,6 +38,16 @@ export function OverviewPage({
 }: OverviewPageProps) {
   const [activeCert, setActiveCert] = useState<ActiveCertificate | null>(null)
   const [certOpen, setCertOpen] = useState(false)
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, '')
+    if (!hash) return
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(hash)
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
   return (
     <div className="flex flex-col gap-12 pb-16">
       {/* Hero / About */}
@@ -107,7 +117,7 @@ export function OverviewPage({
         </div>
 
         <div
-          className="hero-enter relative z-10 flex flex-nowrap items-center gap-x-2 whitespace-nowrap font-mono text-[11.5px] text-ink-muted sm:gap-x-4 sm:text-[12.5px]"
+          className="hero-enter relative z-10 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono text-[12px] text-ink-muted sm:gap-x-4 sm:text-[12.5px]"
           style={
             {
               '--hero-delay': '100ms',
@@ -120,7 +130,7 @@ export function OverviewPage({
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center gap-1 pressable hover-accent sm:min-h-9"
+            className="group inline-flex min-h-11 items-center gap-1 whitespace-nowrap pressable hover-accent sm:min-h-9"
           >
             <span>github</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -132,7 +142,7 @@ export function OverviewPage({
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center gap-1 pressable hover-accent sm:min-h-9"
+            className="group inline-flex min-h-11 items-center gap-1 whitespace-nowrap pressable hover-accent sm:min-h-9"
           >
             <span>linkedin</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -144,7 +154,7 @@ export function OverviewPage({
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center gap-1 pressable hover-accent sm:min-h-9"
+            className="group inline-flex min-h-11 items-center gap-1 whitespace-nowrap pressable hover-accent sm:min-h-9"
           >
             <span>resume</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -154,31 +164,11 @@ export function OverviewPage({
           </span>
           <button
             type="button"
-            onClick={onCopyEmail}
-            className="group inline-grid min-h-11 cursor-pointer items-center justify-items-start pressable hover-accent sm:min-h-9"
+            onClick={() => navigate('/', 'contact')}
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-1 whitespace-nowrap font-medium text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-9"
           >
-            <span
-              aria-hidden={emailCopied}
-              className={`col-start-1 row-start-1 inline-flex items-center gap-1 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100 ${
-                emailCopied
-                  ? 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
-                  : 'scale-100 opacity-100 blur-0'
-              }`}
-            >
-              <span>email</span>
-              <ArrowUpRight className="size-3 arrow-nudge-ne" />
-            </span>
-            <span
-              aria-hidden={!emailCopied}
-              className={`col-start-1 row-start-1 inline-flex items-center gap-1 text-ink transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100 ${
-                emailCopied
-                  ? 'scale-100 opacity-100 blur-0'
-                  : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
-              }`}
-            >
-              <span>copied</span>
-              <Check className="size-3 text-status" />
-            </span>
+            <span>start a project</span>
+            <ArrowRight className="size-3 arrow-nudge-e" aria-hidden="true" />
           </button>
         </div>
       </section>
@@ -317,73 +307,10 @@ export function OverviewPage({
             </li>
           ))}
         </ul>
-
-        <div className="flex flex-col gap-1.5 pt-1">
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-faint">
-              Tools &amp; Open Source
-            </h3>
-            <span className="font-mono text-[11px] text-ink-faint tabular-nums">
-              {String(SIDE_PROJECTS.length).padStart(2, '0')} utilities
-            </span>
-          </div>
-
-          <ul className="flex flex-col divide-y divide-hairline">
-            {SIDE_PROJECTS.map((item) => (
-              <li
-                key={item.id}
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5"
-              >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <img
-                    src={item.logo}
-                    alt={`${item.name} icon`}
-                    width={20}
-                    height={20}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-5 shrink-0 rounded-sm object-contain"
-                  />
-                  <span className="font-sans text-[14px] font-medium text-ink">
-                    {item.name}
-                  </span>
-                  <span className="font-mono text-[11px] text-ink-faint">
-                    {item.stackTag}
-                  </span>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-3 font-mono text-[11.5px]">
-                  {item.directoryUrl && (
-                    <a
-                      href={item.directoryUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted pressable hover-accent sm:min-h-8"
-                    >
-                      <span>{item.directoryLabel ?? 'Directory'}</span>
-                      <ArrowUpRight className="size-3 arrow-nudge-ne" />
-                    </a>
-                  )}
-                  {item.repoUrl && (
-                    <a
-                      href={item.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted pressable hover-accent sm:min-h-8"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="size-3 arrow-nudge-ne" />
-                    </a>
-                  )}
-                  {item.badgeLabel && (
-                    <span className="text-ink-faint">{item.badgeLabel}</span>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
+
+      {/* Working together + FAQ */}
+      <WorkingTogetherSection navigate={navigate} />
 
       {/* Experience */}
       <section
@@ -469,43 +396,6 @@ export function OverviewPage({
         </ul>
       </section>
 
-      {/* Setup Teaser */}
-      <section
-        aria-labelledby="setup-heading"
-        className="flex flex-col gap-3 border-t border-hairline pt-10"
-      >
-        <div className="flex items-baseline justify-between gap-4">
-          <h2
-            id="setup-heading"
-            className="allo-display text-[21px] font-semibold tracking-[-0.025em] text-ink"
-          >
-            Setup
-          </h2>
-          <button
-            type="button"
-            onClick={() => navigate('/setup')}
-            className="group -my-2 inline-flex min-h-11 cursor-pointer items-center gap-1 px-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
-          >
-            <span>Full setup</span>
-            <ArrowRight className="size-3.5 arrow-nudge-e" />
-          </button>
-        </div>
-
-        <dl className="flex flex-col divide-y divide-hairline">
-          {SETUP_TEASER.map((row) => (
-            <div
-              key={row.label}
-              className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[120px_1fr] sm:items-baseline sm:gap-6"
-            >
-              <dt className="font-mono text-[12px] text-ink-faint">
-                {row.label}
-              </dt>
-              <dd className="text-[14px] text-ink">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* Blog Teaser */}
       <section
         aria-labelledby="blog-heading"
@@ -564,118 +454,12 @@ export function OverviewPage({
       {/* GitHub Contributions */}
       <GithubContributions />
 
-      {/* Contact Footer */}
-      <footer
-        aria-labelledby="contact-heading"
-        className="flex flex-col gap-6 border-t border-hairline pt-10"
-      >
-        <div className="flex flex-col gap-2">
-          <h2
-            id="contact-heading"
-            className="allo-display text-[22px] font-semibold tracking-[-0.025em] text-ink"
-          >
-            Available for freelance &amp; full-time roles
-          </h2>
-          <p className="max-w-[54ch] text-[14.5px] text-ink-muted">
-            If you need a web app, an automation pipeline, or a software
-            developer for your team, send a quick note.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-          <a
-            href={PROFILE.gmailComposeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-ink bg-ink px-4 font-mono text-[12.5px] text-canvas pressable [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90 sm:w-auto"
-          >
-            <Mail className="size-3.5" />
-            <span>Open in Gmail</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={onCopyEmail}
-            className="inline-grid min-h-11 w-full cursor-pointer place-items-center rounded-md border border-hairline bg-surface px-4 font-mono text-[12.5px] text-ink pressable hover-stone sm:w-auto"
-          >
-            <span
-              aria-hidden={emailCopied}
-              className={`col-start-1 row-start-1 inline-flex min-w-0 max-w-full items-center justify-center gap-2 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100 ${
-                emailCopied
-                  ? 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
-                  : 'scale-100 opacity-100 blur-0'
-              }`}
-            >
-              <Copy className="size-3.5 shrink-0 text-ink-faint" />
-              <span className="truncate">Copy {PROFILE.email}</span>
-            </span>
-            <span
-              aria-hidden={!emailCopied}
-              className={`col-start-1 row-start-1 inline-flex items-center justify-center gap-2 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100 ${
-                emailCopied
-                  ? 'scale-100 opacity-100 blur-0'
-                  : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
-              }`}
-            >
-              <Check className="size-3.5 shrink-0 text-status" />
-              <span>Copied email</span>
-            </span>
-          </button>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-hairline pt-6 font-mono text-[12px] text-ink-faint">
-          <span>
-            © 2026 {PROFILE.name} · {PROFILE.location}
-          </span>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="size-3 arrow-nudge-ne" />
-            </a>
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent"
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRight className="size-3 arrow-nudge-ne" />
-            </a>
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent"
-            >
-              <span>Resume</span>
-              <ArrowUpRight className="size-3 arrow-nudge-ne" />
-            </a>
-            <span aria-hidden="true" className="text-hairline">
-              ·
-            </span>
-            <button
-              type="button"
-              onClick={() => navigate('/setup', 'colophon')}
-              className="inline-flex min-h-11 cursor-pointer items-center pressable hover-accent"
-            >
-              colophon
-            </button>
-            <a
-              href="/llms.txt"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center pressable hover-accent"
-            >
-              llms.txt
-            </a>
-          </div>
-        </div>
-      </footer>
+      {/* Contact Funnel & Footer */}
+      <ContactSection
+        navigate={navigate}
+        emailCopied={emailCopied}
+        onCopyEmail={onCopyEmail}
+      />
 
       {activeCert && (
         <Suspense fallback={null}>

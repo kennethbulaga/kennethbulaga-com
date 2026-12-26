@@ -99,9 +99,21 @@ export function CommandPalette({
               <span>Projects</span>
             </CommandItem>
             <CommandItem
+              keywords={['faq', 'services', 'pricing', 'website', 'hire', 'business']}
+              onSelect={() => run(() => navigate('/', 'work'))}
+            >
+              <span>Working together &amp; FAQ</span>
+            </CommandItem>
+            <CommandItem
               onSelect={() => run(() => navigate('/', 'experience'))}
             >
               <span>Experience</span>
+            </CommandItem>
+            <CommandItem
+              keywords={['message', 'inquiry', 'email', 'hire', 'project']}
+              onSelect={() => run(() => navigate('/', 'contact'))}
+            >
+              <span>Contact / Start a project</span>
             </CommandItem>
             <CommandItem onSelect={() => run(() => navigate('/', 'about'))}>
               <span>About</span>
@@ -172,6 +184,26 @@ export function CommandPalette({
             <CommandItem onSelect={() => run(onCopyEmail)}>
               <Copy />
               <span className="truncate">Copy email ({PROFILE.email})</span>
+            </CommandItem>
+            <CommandItem
+              onSelect={() =>
+                run(() => {
+                  window.open(PROFILE.messengerUrl, '_blank', 'noreferrer')
+                })
+              }
+            >
+              <ArrowUpRight />
+              <span>Message on Messenger</span>
+            </CommandItem>
+            <CommandItem
+              onSelect={() =>
+                run(() => {
+                  window.open(PROFILE.whatsappUrl, '_blank', 'noreferrer')
+                })
+              }
+            >
+              <ArrowUpRight />
+              <span>Message on WhatsApp</span>
             </CommandItem>
             <CommandItem
               onSelect={() =>

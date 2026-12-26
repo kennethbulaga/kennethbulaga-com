@@ -103,6 +103,20 @@ export interface ContributionWeek {
   days: ContributionLevel[]
 }
 
+export interface ClientOffering {
+  id: string
+  label: string
+  summary: string
+}
+
+export interface FaqItem {
+  id: string
+  question: string
+  answer: string
+  linkLabel?: string
+  linkPath?: `/blog/${string}`
+}
+
 export const PROFILE = {
   name: 'Kenneth Bulaga',
   nickname: 'Kenzo',
@@ -116,6 +130,8 @@ export const PROFILE = {
   resumeUrl: '/Kenneth_Bulaga_Resume.pdf',
   gmailComposeUrl:
     'https://mail.google.com/mail/?view=cm&fs=1&to=kennethbulaga.dev@gmail.com&su=Project%20inquiry%20%E2%80%94%20kennethbulaga.co',
+  messengerUrl: 'https://www.facebook.com/bulagakenneth',
+  whatsappUrl: 'https://wa.me/639513929917?s=t',
 } as const
 
 export const PROJECTS: ProjectItem[] = [
@@ -518,13 +534,6 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ]
 
-export const SETUP_TEASER: SetupRow[] = [
-  { label: 'OS', value: 'Pop!_OS 26.04 LTS · COSMIC 1.0 (Wayland)' },
-  { label: 'Laptop', value: 'Lenovo IdeaPad Slim 3 15IAH8 (i5-12450H)' },
-  { label: 'Keyboard', value: 'Redragon Kumara K552W-RGB (TKL)' },
-  { label: 'Display', value: '42" Samsung 1080p External' },
-]
-
 export const SETUP_GROUPS: SetupGroup[] = [
   {
     id: 'hardware',
@@ -627,5 +636,67 @@ export const SETUP_GROUPS: SetupGroup[] = [
         value: 'Git, GitHub, Vercel CLI, oxlint',
       },
     ],
+  },
+]
+
+export const CLIENT_OFFERINGS: readonly ClientOffering[] = [
+  {
+    id: 'websites',
+    label: 'Business websites',
+    summary:
+      'Fast, mobile-ready websites that explain what you do and turn visitors into inquiries.',
+  },
+  {
+    id: 'webapps',
+    label: 'Web apps & portals',
+    summary:
+      'Custom dashboards, booking tools, and internal systems built around how your team works.',
+  },
+  {
+    id: 'automation',
+    label: 'Automation & AI',
+    summary:
+      'Automated workflows, chat bots, and AI tools that handle repetitive admin, syncing, and reporting.',
+  },
+]
+
+export const CLIENT_FAQ: readonly FaqItem[] = [
+  {
+    id: 'process',
+    question: 'How does a project usually start?',
+    answer:
+      'Send a short message below with what you need. We do a quick chat or call to agree on scope, timeline, and a fixed quote before any code is written. You get working previews along the way until launch.',
+    linkLabel: 'Read how I pitched and shipped JP Connect',
+    linkPath: '/blog/how-i-pitched-and-shipped-jp-connect',
+  },
+  {
+    id: 'timeline',
+    question: 'How long does a website or web app take?',
+    answer:
+      'A focused business website usually takes a few days to 1 week once your content and photos are ready. Custom portals, dashboards, or automation pipelines usually take 1 to 3 weeks depending on integrations and user roles.',
+  },
+  {
+    id: 'pricing',
+    question: 'How do you price projects?',
+    answer:
+      'I quote a fixed project rate after we agree on scope, so you know the full cost upfront. Payment is split into milestones (usually 50% to start and 50% on handover).',
+  },
+  {
+    id: 'prepare',
+    question: 'What do I need to prepare before we start?',
+    answer:
+      'Just a rough idea of what you want the site or system to do, any existing brand assets or notes you have, and examples of sites you like. You do not need a technical spec.',
+  },
+  {
+    id: 'ownership',
+    question: 'Who owns the domain, code, and hosting after launch?',
+    answer:
+      'You do. I set up the domain, database, and hosting under your own accounts and hand over the source code. If you want ongoing updates or monitoring later, we can arrange that as needed.',
+  },
+  {
+    id: 'location',
+    question: 'Do you work with clients outside Davao City?',
+    answer:
+      'Yes. I meet local clients in Davao City when helpful and work remotely with teams and businesses anywhere in the Philippines or abroad.',
   },
 ]

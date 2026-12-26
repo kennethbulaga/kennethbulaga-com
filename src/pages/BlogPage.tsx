@@ -177,7 +177,7 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
           <MarkdownContent content={post.content} />
         </div>
 
-        <footer className="border-t border-hairline pt-6">
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6">
           <button
             type="button"
             onClick={() => navigate('/blog')}
@@ -185,6 +185,15 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
           >
             <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
             <span>Back to all notes</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/', 'contact')}
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-mono text-[12px] font-medium text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline"
+          >
+            <span>Start a project</span>
+            <ArrowRight className="size-3.5 arrow-nudge-e" aria-hidden="true" />
           </button>
         </footer>
       </article>

@@ -658,6 +658,21 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
         </ul>
       </section>
 
+      <footer className="flex flex-col gap-3 border-t border-hairline pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-[48ch] text-[14px] text-ink-muted">
+          Need a website, internal portal, or automation like these for your
+          business or team?
+        </p>
+        <button
+          type="button"
+          onClick={() => navigate('/', 'contact')}
+          className="group inline-flex min-h-11 w-fit shrink-0 cursor-pointer items-center gap-1.5 font-mono text-[12.5px] font-medium text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-9"
+        >
+          <span>Start a project</span>
+          <ArrowRight className="size-3.5 arrow-nudge-e" aria-hidden="true" />
+        </button>
+      </footer>
+
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
         <DialogContent className="w-[min(94vw,1080px)] max-w-[min(94vw,1080px)] gap-3 border-hairline bg-surface p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:p-4">
           <DialogHeader className="flex-row items-center justify-between gap-3 pr-11 sm:pr-10">

@@ -152,10 +152,24 @@ export function SidebarIndex({
           <div className="flex flex-col gap-2">
             <button
               type="button"
+              onClick={() => navigate('/', 'work')}
+              className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
+            >
+              Work with me
+            </button>
+            <button
+              type="button"
               onClick={() => navigate('/', 'experience')}
               className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
             >
               Experience
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/', 'contact')}
+              className="w-fit cursor-pointer text-left text-ink-muted pressable hover-ink"
+            >
+              Contact
             </button>
             <a
               href={PROFILE.resumeUrl}

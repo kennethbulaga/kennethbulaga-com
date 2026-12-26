@@ -244,10 +244,24 @@ export function MobileHeader({
 
                 <button
                   type="button"
+                  onClick={() => go('/', 'work')}
+                  className="pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
+                >
+                  Work with me &amp; FAQ
+                </button>
+                <button
+                  type="button"
                   onClick={() => go('/', 'experience')}
                   className="pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
                 >
                   Experience
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go('/', 'contact')}
+                  className="pressable flex min-h-11 items-center rounded-md px-2 text-left text-ink-muted active:bg-stone/70"
+                >
+                  Contact / Start a project
                 </button>
                 <button
                   type="button"
