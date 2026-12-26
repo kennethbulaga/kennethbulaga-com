@@ -24,6 +24,8 @@ LaagDVO Scout is split across three Supabase Edge Functions, one scheduled GitHu
 
 Manual moderation works from the same Telegram chat. I can forward a poster photo, type an event name to search the web, or reply to any bot card with a new image to attach or swap its poster.
 
+![LaagDVO Scout Telegram bot /start interactive menu](/blog/laagdvo-scout-start.webp "The /start menu inside Telegram showing quick actions for discovery, poster ingestion, and manual event lookup.")
+
 ## Fanning out across 10 sources in parallel
 
 When `/discover` or the 9:00 AM cron fires, `discoverDavaoEventsWithGemini` runs 10 upstream collectors concurrently with `Promise.allSettled` inside `EdgeRuntime.waitUntil`. If one provider is slow or rate limited, the rest of the batch still finishes.
@@ -49,6 +51,8 @@ Splitting the pipeline by data shape fixed both:
 
 Keeping the extraction to one structured pass, one text pass, and one batched Vision pass keeps the whole daily run well inside free-tier RPM and RPD limits.
 
+![Forwarding a TikTok screenshot to LaagDVO Scout to pull full event details from Facebook](/blog/laagdvo-scout-tiktok-to-fb.webp "Forwarding a TikTok event screenshot to LaagDVO Scout: the Vision pass reads the flyer and looks up the matching Facebook post for full event details.")
+
 ## Geo-pinning, Davao bounds, and poster cleanup
 
 Before anything touches Postgres, every candidate passes through deterministic post-processing.
@@ -66,3 +70,5 @@ Ongoing month-long events, like holiday carnivals scraped mid-run with `start_at
 `findDuplicateEvent()` now checks pending, published, and rejected rows by exact `source_url` and by `[start_at, end_at]` interval overlap (±3 days) paired with normalized token-Jaccard title matching.
 
 Each surviving candidate lands in Telegram with Publish, Keep Pending, Reject, and Edit in Admin inline buttons. Tapping Reject marks the row as `rejected` so future cron runs skip it, and deletes its uploaded file from Supabase Storage so rejected posters never pile up.
+
+![LaagDVO Scout Telegram approval card with attached poster and one-tap Publish and Reject buttons](/blog/laagdvo-scout-poster-card.webp "A queued event card in Telegram with the uploaded poster attached and one-tap Publish, Keep Pending, Reject, and Edit in Admin buttons.")

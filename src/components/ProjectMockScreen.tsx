@@ -2658,9 +2658,18 @@ function LaagDvoPreview({ compact = false }: { compact?: boolean }) {
 
             {/* Telegram One-Tap Moderation Card */}
             <div className="flex flex-col justify-between gap-2 rounded-md border border-hairline bg-canvas p-2.5">
-              <div className="flex items-center justify-between font-mono text-[9.5px] text-ink-faint">
-                <span className="text-ink">telegram-ingest · grammY</span>
-                <span>Vision pass</span>
+              <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] text-ink-faint">
+                <div className="flex min-w-0 items-center gap-1.5">
+                  <img
+                    src="/projects/laagdvo-scout-logo.svg"
+                    alt="LaagDVO Scout bot avatar"
+                    className="size-5 shrink-0 rounded-full border border-hairline object-cover"
+                  />
+                  <span className="truncate text-ink">
+                    LaagDVO Scout · grammY
+                  </span>
+                </div>
+                <span className="shrink-0">Vision pass</span>
               </div>
 
               <div className="flex flex-col gap-1.5 rounded-sm border border-hairline bg-surface p-2">

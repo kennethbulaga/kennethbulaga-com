@@ -12,6 +12,20 @@ export interface ProjectHighlight {
   detail: string
 }
 
+export interface ProjectSecondaryImage {
+  src: string
+  alt: string
+  label: string
+}
+
+export interface ProjectSecondaryView {
+  label: string
+  stripLabel: string
+  badgeIcon?: string
+  images?: readonly ProjectSecondaryImage[]
+  showInteractive?: boolean
+}
+
 export interface ProjectItem {
   id: string
   name: string
@@ -21,6 +35,7 @@ export interface ProjectItem {
   tagline: string
   logo?: string
   previewImage?: string
+  secondaryView?: ProjectSecondaryView
   liveUrl?: string
   repoUrl?: string
   blogSlug?: string
@@ -91,7 +106,7 @@ export interface ContributionWeek {
 export const PROFILE = {
   name: 'Kenneth Bulaga',
   nickname: 'Kenzo',
-  role: 'Full-Stack Developer',
+  role: 'Software Developer',
   location: 'Davao City, PH',
   timezoneLabel: 'Davao City · UTC+8',
   email: 'kennethbulaga.dev@gmail.com',
@@ -121,9 +136,9 @@ export const PROJECTS: ProjectItem[] = [
     demoLabel: '18s demo (WIP)',
     mockScreenKind: 'jp-connect',
     caseStudy: {
-      role: 'Full-Stack Developer',
+      role: 'Freelance Full-Stack Developer',
       summary:
-        'I built a campus operations and student services web app for students, instructors, exam schedulers, and SSC officers to manage exam schedules, proctoring duties, sanctions, and e-clearance in one place.',
+        'Campus exam schedules, proctoring lists, and paper SSC clearances used to live in separate spreadsheets and blurry Facebook screenshots. I built JP Connect to put all 7 roles on one Postgres database, serving 7,207 profiles across 9 departments with zero room or proctor conflicts.',
       problem:
         'Exam schedules, faculty proctoring lists, and paper SSC clearances all lived in separate spreadsheets. That led to double-booked rooms, instructors assigned to proctor their own classes, missed schedule changes, and slow end-of-term clearance checks.',
       approach:
@@ -179,14 +194,36 @@ export const PROJECTS: ProjectItem[] = [
       'Live events map for Davao City and Samal powered by a $0/month 10-source discovery pipeline, Gemini Vision poster parser, and Telegram moderation bot.',
     logo: '/projects/laagdvo-logo.webp',
     previewImage: '/projects/laagdvo-preview.webp',
+    secondaryView: {
+      label: 'Scout Bot',
+      stripLabel: 'LaagDVO Scout · Telegram bot',
+      badgeIcon: '/projects/laagdvo-scout-logo.svg',
+      images: [
+        {
+          src: '/blog/laagdvo-scout-start.webp',
+          alt: 'LaagDVO Scout Telegram bot /start interactive menu',
+          label: '/start menu',
+        },
+        {
+          src: '/blog/laagdvo-scout-tiktok-to-fb.webp',
+          alt: 'LaagDVO Scout reading a TikTok screenshot and searching Facebook details',
+          label: 'TikTok -> FB search',
+        },
+        {
+          src: '/blog/laagdvo-scout-poster-card.webp',
+          alt: 'LaagDVO Scout Telegram moderation card with attached poster and Publish/Reject buttons',
+          label: 'Poster + 1-tap card',
+        },
+      ],
+    },
     liveUrl: 'https://laagdvo.me/',
     repoUrl: 'https://github.com/kennethbulaga/laagdvo',
     blogSlug: 'building-laagdvo-scout',
     mockScreenKind: 'laagdvo',
     caseStudy: {
-      role: 'Full-Stack Developer',
+      role: 'Personal Project',
       summary:
-        'I built an account-free events discovery web app for Davao City and Samal and paired it with LaagDVO Scout, a $0/month ingestion and Telegram moderation pipeline that keeps the map stocked with upcoming events every morning.',
+        'After months of building institutional admin screens, I built LaagDVO as a map-first events directory for Davao City and Samal. To keep it from going stale as a solo project, I added LaagDVO Scout, a $0/month pipeline that checks 10 local sources every morning and sends one-tap Publish/Reject cards to Telegram.',
       problem:
         'Local events in Davao and Samal are mostly posted as flyers across separate Facebook pages, Instagram accounts, TikTok feeds, and ticketing sites. Keeping a city directory fresh by hand takes hours every week, and many social posts only put the event date and ticket price inside the poster graphic.',
       approach:
@@ -251,9 +288,9 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://jp-intrams.vercel.app/',
     mockScreenKind: 'jp-intrams',
     caseStudy: {
-      role: 'Full-Stack Developer',
+      role: 'Student Project',
       summary:
-        'I built a real-time intramurals web app for students, referees, and gym spectators to follow live standings across 9 departments and 23 events.',
+        'Intramurals scores used to lag behind in group chats while sudden bursts of student cheering risked overloading the database. I built a live leaderboard and 5-slide gym projector display that handles 66,423 cheers in Upstash Redis while syncing official referee scores over Supabase Realtime.',
       problem:
         'Scores used to lag behind in group chats and static image posts. At the same time, sudden bursts of student cheering could overload the database or let people spam duplicate votes.',
       approach:
@@ -307,11 +344,17 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       'Survey reporting portal consolidating 4,632 OFW responses across 10 OWWA units into 1-click ARTA/CSC Excel files.',
     logo: '/projects/owwa-logo.webp',
+    previewImage: '/projects/owwa-csmr-preview.webp',
+    secondaryView: {
+      label: 'Interactive',
+      stripLabel: 'Interactive reconstruction · internal gov app',
+      showInteractive: true,
+    },
     mockScreenKind: 'owwa-csmr',
     caseStudy: {
       role: 'Software Developer Intern',
       summary:
-        'I built an internal reporting portal for OWWA Region XI staff to encode monthly citizen satisfaction surveys and generate ARTA/CSC Excel workbooks and executive charts.',
+        'Staff across 10 OWWA Region XI units spent 3 to 4 working days every month reconciling paper survey tallies and spreadsheets for compliance. I built a web tally encoder that validates totals live and exports ARTA/CSC Excel workbooks in one click across 4,632 citizen and OFW responses.',
       problem:
         'Staff across 9 frontline units and the IT Head spent 3 to 4 working days every month reconciling paper tallies and separate spreadsheets to finish compliance reports.',
       approach:
@@ -369,7 +412,7 @@ export const PROJECTS: ProjectItem[] = [
     caseStudy: {
       role: 'Software Developer Intern',
       summary:
-        'I built this reporting platform during my OWWA Region XI internship so program units can submit monthly targets and export OWWA Central workbooks.',
+        'Regional OWWA units tracked monthly MFO targets in separate spreadsheets with mismatched indicator trees and manual Land-Based/Sea-Based sex totals. I replaced those files with a shared indicator tree and office-scoped entry portal that exports consolidated OWWA Central workbooks in one click.',
       problem:
         'Regional units tracked monthly accomplishments in separate spreadsheets with mismatched indicator trees and manual Land-Based (LB) and Sea-Based (SB) sex totals. Pulling those files together before leadership reviews was slow and error-prone.',
       approach:

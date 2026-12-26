@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -43,13 +44,20 @@ function ProjectShelf({
   onZoomPreview,
 }: ProjectShelfProps) {
   const [showDemo, setShowDemo] = useState(false)
+  const [showSecondary, setShowSecondary] = useState(false)
+  const [showNotes, setShowNotes] = useState(false)
+  const notesId = `project-notes-${project.id}`
+  const topOutcomes = project.caseStudy.outcomes.slice(0, 3)
+  const extraOutcomes = project.caseStudy.outcomes.slice(3)
 
   const stripLabel =
     showDemo && project.demoVideoUrl
       ? 'Recorded demo'
-      : project.previewImage
-        ? 'Live screenshot'
-        : 'Interactive reconstruction · internal gov app'
+      : showSecondary && project.secondaryView
+        ? project.secondaryView.stripLabel
+        : project.previewImage
+          ? 'Live screenshot'
+          : 'Interactive reconstruction · internal gov app'
 
   return (
     <article
@@ -122,6 +130,50 @@ function ProjectShelf({
               </span>
             </button>
           )}
+          {project.secondaryView && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowDemo(false)
+                setShowSecondary((prev) => !prev)
+              }}
+              className="inline-grid min-h-11 cursor-pointer items-center justify-items-start text-ink-muted pressable hover-accent sm:min-h-9"
+            >
+              <span
+                aria-hidden={showSecondary}
+                className={cn(
+                  'col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                  showSecondary
+                    ? 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                    : 'scale-100 opacity-100 blur-0'
+                )}
+              >
+                {project.secondaryView.badgeIcon ? (
+                  <img
+                    src={project.secondaryView.badgeIcon}
+                    alt=""
+                    aria-hidden="true"
+                    className="size-4 rounded-full object-cover"
+                  />
+                ) : (
+                  <Monitor className="size-3.5" />
+                )}
+                <span>{project.secondaryView.label}</span>
+              </span>
+              <span
+                aria-hidden={!showSecondary}
+                className={cn(
+                  'col-start-1 row-start-1 inline-flex items-center gap-1.5 transition-[opacity,filter,transform] duration-[180ms] ease-[var(--ease-out)] motion-reduce:transition-[opacity] motion-reduce:blur-none motion-reduce:scale-100',
+                  showSecondary
+                    ? 'scale-100 opacity-100 blur-0'
+                    : 'pointer-events-none scale-[0.96] opacity-0 blur-[2px] select-none'
+                )}
+              >
+                <Monitor className="size-3.5" />
+                <span>Screenshot</span>
+              </span>
+            </button>
+          )}
           {project.liveUrl && project.status === 'shipped' ? (
             <a
               href={project.liveUrl}
@@ -171,9 +223,12 @@ function ProjectShelf({
         <div
           className={cn(
             'w-full overflow-hidden bg-stone/40',
-            (showDemo && project.demoVideoUrl) || project.previewImage
+            (showDemo && project.demoVideoUrl) ||
+              (project.previewImage && !showSecondary)
               ? 'aspect-[16/10]'
-              : 'h-[460px] sm:aspect-[16/10] sm:h-auto'
+              : showSecondary && project.secondaryView?.images
+                ? 'p-3 sm:aspect-[16/10] sm:p-4'
+                : 'h-[460px] sm:aspect-[16/10] sm:h-auto'
           )}
         >
           {showDemo && project.demoVideoUrl ? (
@@ -186,6 +241,30 @@ function ProjectShelf({
               preload="metadata"
               className="size-full bg-black object-cover"
             />
+          ) : showSecondary && project.secondaryView?.images ? (
+            <div className="grid size-full grid-cols-1 gap-3 sm:grid-cols-3">
+              {project.secondaryView.images.map((item) => (
+                <figure
+                  key={item.src}
+                  className="flex min-h-0 flex-col overflow-hidden rounded-md border border-hairline bg-surface"
+                >
+                  <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-canvas/80 p-2">
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-[340px] w-auto max-w-full rounded-sm object-contain sm:max-h-full"
+                    />
+                  </div>
+                  <figcaption className="shrink-0 border-t border-hairline px-2.5 py-1.5 text-center font-mono text-[10.5px] text-ink-muted">
+                    {item.label}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : showSecondary && project.secondaryView?.showInteractive ? (
+            <ProjectMockScreen kind={project.mockScreenKind} />
           ) : project.previewImage ? (
             <button
               type="button"
@@ -216,50 +295,10 @@ function ProjectShelf({
         </div>
       </div>
 
-      {/* Problem & Approach */}
-      <div className="grid grid-cols-1 gap-4 border-t border-hairline pt-4 sm:grid-cols-2 sm:gap-6">
-        <div className="flex flex-col gap-1">
-          <h3 className="font-mono text-[11px] font-medium tracking-[0.04em] text-ink-faint uppercase">
-            Problem
-          </h3>
-          <p className="text-[13.5px] leading-relaxed text-ink-muted">
-            {project.caseStudy.problem}
-          </p>
-        </div>
-        <div className="flex flex-col gap-1">
-          <h3 className="font-mono text-[11px] font-medium tracking-[0.04em] text-ink-faint uppercase">
-            Approach
-          </h3>
-          <p className="text-[13.5px] leading-relaxed text-ink-muted">
-            {project.caseStudy.approach}
-          </p>
-        </div>
-      </div>
-
-      {/* Engineering highlights */}
-      {project.caseStudy.highlights &&
-        project.caseStudy.highlights.length > 0 && (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-3 pt-1 sm:grid-cols-2">
-            {project.caseStudy.highlights.map((h) => (
-              <div
-                key={h.title}
-                className="flex flex-col gap-0.5 border-l border-hairline pl-3"
-              >
-                <h3 className="text-[13.5px] font-medium text-ink">
-                  {h.title}
-                </h3>
-                <p className="text-[13px] leading-relaxed text-ink-muted">
-                  {h.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-
-      {/* Outcomes */}
-      {project.caseStudy.outcomes.length > 0 && (
-        <ul className="flex flex-col gap-1.5 border-t border-hairline pt-4 text-[13.5px] leading-relaxed text-ink-muted">
-          {project.caseStudy.outcomes.map((outcome) => (
+      {/* Top outcomes (scannable proof layer) */}
+      {topOutcomes.length > 0 && (
+        <ul className="flex flex-col gap-1.5 text-[13.5px] leading-relaxed text-ink-muted">
+          {topOutcomes.map((outcome) => (
             <li key={outcome} className="flex items-start gap-2">
               <span
                 aria-hidden="true"
@@ -271,22 +310,99 @@ function ProjectShelf({
         </ul>
       )}
 
-      {/* Stack & build log */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      {/* Stack, progressive disclosure toggle, & build log */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-hairline pt-3.5">
         <p className="font-mono text-[11.5px] text-ink-faint">
           {project.caseStudy.stack.join(' · ')}
         </p>
-        {project.blogSlug && (
+        <div className="flex flex-wrap items-center gap-4">
           <button
             type="button"
-            onClick={() => navigate(`/blog/${project.blogSlug}`)}
-            className="group inline-flex min-h-11 cursor-pointer items-center gap-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-9"
+            aria-expanded={showNotes}
+            aria-controls={notesId}
+            onClick={() => setShowNotes((prev) => !prev)}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1 font-mono text-[12px] text-ink-muted pressable hover-accent sm:min-h-9"
           >
-            <span>Read build log</span>
-            <ArrowRight className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
+            <span>{showNotes ? 'Hide technical notes' : 'Technical notes'}</span>
+            <ChevronDown
+              className={cn(
+                'size-3.5 transition-transform duration-150 ease-[var(--ease-out)] motion-reduce:transition-none',
+                showNotes && 'rotate-180'
+              )}
+            />
           </button>
-        )}
+          {project.blogSlug && (
+            <button
+              type="button"
+              onClick={() => navigate(`/blog/${project.blogSlug}`)}
+              className="group inline-flex min-h-11 cursor-pointer items-center gap-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-9"
+            >
+              <span>Read build log</span>
+              <ArrowRight className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Progressive disclosure: Problem, Approach, Highlights & extra outcomes */}
+      {showNotes && (
+        <div
+          id={notesId}
+          className="flex flex-col gap-5 rounded-md border border-hairline bg-surface/60 p-4 sm:p-5"
+        >
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+            <div className="flex flex-col gap-1">
+              <h3 className="font-mono text-[11px] font-medium tracking-[0.04em] text-ink-faint uppercase">
+                Problem
+              </h3>
+              <p className="text-[13.5px] leading-relaxed text-ink-muted">
+                {project.caseStudy.problem}
+              </p>
+            </div>
+            <div className="flex flex-col gap-1">
+              <h3 className="font-mono text-[11px] font-medium tracking-[0.04em] text-ink-faint uppercase">
+                Approach
+              </h3>
+              <p className="text-[13.5px] leading-relaxed text-ink-muted">
+                {project.caseStudy.approach}
+              </p>
+            </div>
+          </div>
+
+          {project.caseStudy.highlights &&
+            project.caseStudy.highlights.length > 0 && (
+              <div className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-hairline pt-4 sm:grid-cols-2">
+                {project.caseStudy.highlights.map((h) => (
+                  <div
+                    key={h.title}
+                    className="flex flex-col gap-0.5 border-l border-hairline pl-3"
+                  >
+                    <h4 className="text-[13.5px] font-medium text-ink">
+                      {h.title}
+                    </h4>
+                    <p className="text-[13px] leading-relaxed text-ink-muted">
+                      {h.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+          {extraOutcomes.length > 0 && (
+            <ul className="flex flex-col gap-1.5 border-t border-hairline pt-4 text-[13px] leading-relaxed text-ink-muted">
+              {extraOutcomes.map((outcome) => (
+                <li key={outcome} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 size-1 shrink-0 rounded-full bg-ink-faint"
+                  />
+                  <span>{outcome}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
     </article>
   )
 }

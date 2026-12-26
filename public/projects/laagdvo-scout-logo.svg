@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">LaagDVO Telegram Bot Avatar</title>
+  <rect x="0" y="0" width="256" height="256" fill="#16a34a"/>
+  <g id="symbol" transform="translate(128 128) scale(0.84) translate(-128 -128)">
+    <rect x="121" y="46" width="14" height="20" fill="#ffffff"/>
+    <circle cx="128" cy="36" r="14" fill="#ffc800"/>
+    <path fill="#ffffff" d="M 74.3 180 A 72 72 0 1 1 181.7 180 L 136.9 230 A 12 12 0 0 1 119.1 230 Z"/>
+    <rect x="76" y="103" width="104" height="50" rx="25" fill="#2b2b2b"/>
+    <rect x="97" y="115" width="16" height="26" rx="8" fill="#ffc800"/>
+    <rect x="143" y="115" width="16" height="26" rx="8" fill="#ffc800"/>
+  </g>
+</svg>
