@@ -13,6 +13,7 @@
 - Resume (PDF): https://kennethbulaga.co/Kenneth_Bulaga_Resume.pdf
 - vCard: https://kennethbulaga.co/kenneth-bulaga.vcf
 - RSS Feed: https://kennethbulaga.co/rss.xml
+- Full-Text Markdown (for LLMs): https://kennethbulaga.co/llms-full.txt
 
 ## Shipped Projects
 

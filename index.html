@@ -61,6 +61,8 @@
       content="Software developer in Davao City building web apps, internal tools, and AI/workflow automation for businesses and organizations. Open to freelance projects and software developer roles."
     />
     <link rel="canonical" href="https://kennethbulaga.co/" />
+    <link rel="alternate" type="application/rss+xml" title="Kenneth Bulaga Blog RSS" href="https://kennethbulaga.co/rss.xml" />
+    <link rel="alternate" type="text/markdown" title="Kenneth Bulaga LLM Summary" href="https://kennethbulaga.co/llms.txt" />
     <meta name="author" content="Kenneth Bulaga" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -87,26 +89,90 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Kenneth Bulaga",
-        "alternateName": "Kenzo",
-        "url": "https://kennethbulaga.co/",
-        "image": "https://kennethbulaga.co/profile/kenneth-bulaga.webp",
-        "jobTitle": "Software Developer",
-        "knowsAbout": [
-          "Full-Stack Web Development",
-          "TypeScript",
-          "React",
-          "Next.js",
-          "PostgreSQL",
-          "Supabase",
-          "Workflow Automation",
-          "AI Integration"
-        ],
-        "address": { "@type": "PostalAddress", "addressLocality": "Davao City", "addressCountry": "PH" },
-        "sameAs": [
-          "https://github.com/kennethbulaga",
-          "https://www.linkedin.com/in/kenneth-bulaga/"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://kennethbulaga.co/#person",
+            "name": "Kenneth Bulaga",
+            "alternateName": "Kenzo",
+            "url": "https://kennethbulaga.co/",
+            "image": "https://kennethbulaga.co/profile/kenneth-bulaga.webp",
+            "jobTitle": "Software Developer",
+            "description": "Software developer in Davao City, Philippines building full-stack web apps, internal reporting systems, and AI/workflow automation.",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "St. John Paul II College of Davao"
+            },
+            "award": [
+              "Institutional Service Award (St. John Paul II College of Davao, 2026)",
+              "OWWA Region XI Certificate of Recognition (CSMR & SPRS)"
+            ],
+            "knowsAbout": [
+              "Full-Stack Web Development",
+              "TypeScript",
+              "React",
+              "Next.js",
+              "PostgreSQL",
+              "Supabase",
+              "Deno Edge Functions",
+              "Workflow Automation",
+              "AI Integration",
+              "MapLibre GL"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Davao City",
+              "addressCountry": "PH"
+            },
+            "sameAs": [
+              "https://github.com/kennethbulaga",
+              "https://www.linkedin.com/in/kenneth-bulaga/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kennethbulaga.co/#website",
+            "url": "https://kennethbulaga.co/",
+            "name": "Kenneth Bulaga",
+            "description": "Portfolio, case studies, and engineering build logs by Kenneth Bulaga, Software Developer in Davao City, Philippines.",
+            "author": { "@id": "https://kennethbulaga.co/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "JP Connect",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "url": "https://jp-connect.vercel.app/",
+            "description": "Campus operations and exam scheduling web app serving 7,207 authenticated profiles across 9 departments with zero room or proctor conflicts.",
+            "author": { "@id": "https://kennethbulaga.co/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "LaagDVO",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web",
+            "url": "https://laagdvo.me/",
+            "description": "Account-free live events map for Davao City and Samal powered by a $0/month 10-source discovery pipeline, Gemini Vision poster parser, and Telegram moderation bot.",
+            "author": { "@id": "https://kennethbulaga.co/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "JP Intrams",
+            "applicationCategory": "SportsApplication",
+            "operatingSystem": "Web",
+            "url": "https://jp-intrams.vercel.app/",
+            "description": "Real-time intramurals leaderboard, 5-slide gym projector display, and Upstash Redis Lua cheer engine handling 66,423 cheers.",
+            "author": { "@id": "https://kennethbulaga.co/#person" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Aprilrics",
+            "applicationCategory": "DesktopEnhancementApplication",
+            "operatingSystem": "Pop!_OS / Linux (COSMIC)",
+            "url": "https://github.com/kennethbulaga/aprilrics",
+            "description": "Dynamic Island-style COSMIC desktop panel applet written in Rust (libcosmic) with synced lyrics, MPRIS controls, and a 60 FPS waveform.",
+            "author": { "@id": "https://kennethbulaga.co/#person" }
+          }
         ]
       }
     </script>
