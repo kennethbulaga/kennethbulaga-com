@@ -61,7 +61,7 @@ export function CommandPalette({
       showCloseButton
     >
       <Command className="bg-surface">
-        <CommandInput placeholder="Search projects by stack (automation, supabase, rust) or jump..." />
+        <CommandInput placeholder="Search projects, stack, or jump..." />
         <CommandList>
           <CommandEmpty className="font-mono text-[12px] text-ink-faint">
             No matching commands.

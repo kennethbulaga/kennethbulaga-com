@@ -49,7 +49,7 @@ function CommandDialog({
       <DialogContent
         animate={false}
         className={cn(
-          "top-4 max-h-[calc(100dvh-2rem)] translate-y-0 overflow-hidden rounded-xl! p-0 sm:top-[15%]",
+          "group/command-dialog top-4 max-h-[calc(100dvh-2rem)] translate-y-0 overflow-hidden rounded-xl! p-0 *:data-[slot=dialog-close]:top-2 *:data-[slot=dialog-close]:right-2 sm:top-[15%] sm:*:data-[slot=dialog-close]:top-2.5",
           className
         )}
         showCloseButton={showCloseButton}
@@ -69,12 +69,15 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-0">
+    <div
+      data-slot="command-input-wrapper"
+      className="p-1 pb-0 group-has-[>[data-slot=dialog-close]]/command-dialog:pr-13 sm:group-has-[>[data-slot=dialog-close]]/command-dialog:pr-10"
+    >
       <InputGroup className="min-h-11! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2! sm:h-9! sm:min-h-0!">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full text-base outline-hidden disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm",
+            "w-full min-w-0 flex-1 pr-2.5 text-base outline-hidden disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm",
             className
           )}
           {...props}
