@@ -2326,8 +2326,9 @@ function OwwaSprsPreview({ compact }: { compact: boolean }) {
   )
 }
 
-type LaagDvoTab = 'explore' | 'pipeline'
+type LaagDvoTab = 'explore' | 'scout' | 'pipeline'
 type LaagDvoTimeFilter = 'all' | 'today' | 'weekend' | 'recurring'
+type ScoutCardState = 'pending' | 'published' | 'rejected'
 
 interface LaagDvoSampleEvent {
   id: string
@@ -2395,7 +2396,15 @@ const LAAGDVO_EVENTS: LaagDvoSampleEvent[] = [
 
 const LAAGDVO_TABS = [
   { id: 'explore', label: 'Map & List' },
+  { id: 'scout', label: 'Scout Bot' },
   { id: 'pipeline', label: 'Submit & Queue' },
+] as const
+
+const SCOUT_SOURCES = [
+  { name: 'Eventbrite · PinoyFitness · Takbo.ph', method: 'JSON-LD / WP REST' },
+  { name: 'Google Events · AllEvents Davao', method: 'Deterministic TS' },
+  { name: 'Davao FB (10) · IG (5) · TikTok', method: 'Apify + Vision' },
+  { name: 'PH Ticketing · Social Web Search', method: 'Tavily + Gemini' },
 ] as const
 
 const LAAGDVO_FILTERS: { id: LaagDvoTimeFilter; label: string }[] = [
@@ -2410,6 +2419,7 @@ function LaagDvoPreview({ compact = false }: { compact?: boolean }) {
   const [timeFilter, setTimeFilter] = useState<LaagDvoTimeFilter>('all')
   const [selectedId, setSelectedId] = useState<string>(LAAGDVO_EVENTS[0].id)
   const [approved, setApproved] = useState(false)
+  const [scoutState, setScoutState] = useState<ScoutCardState>('pending')
 
   const filtered =
     timeFilter === 'all'
@@ -2621,6 +2631,103 @@ function LaagDvoPreview({ compact = false }: { compact?: boolean }) {
               </div>
             </div>
           </>
+        ) : tab === 'scout' ? (
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {/* 10-Source Fan-Out */}
+            <div className="flex flex-col gap-2 rounded-md border border-hairline bg-canvas p-2.5">
+              <div className="flex items-center justify-between font-mono text-[9.5px] text-ink-faint">
+                <span>daily-discover · 9:00 AM PHT</span>
+                <span className="text-accent-ink">10 sources · $0/mo</span>
+              </div>
+              <ul className="flex flex-col gap-1.5 font-mono text-[10px]">
+                {SCOUT_SOURCES.map((src) => (
+                  <li
+                    key={src.name}
+                    className="flex items-center justify-between gap-2 rounded-sm border border-hairline bg-surface px-2 py-1.5"
+                  >
+                    <span className="truncate text-ink">{src.name}</span>
+                    <span className="shrink-0 text-ink-faint">{src.method}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex items-center justify-between font-mono text-[9px] text-ink-muted">
+                <span>34 Davao/Samal venues · Nominatim fallback</span>
+                <span className="text-accent-ink">±3d dedup</span>
+              </div>
+            </div>
+
+            {/* Telegram One-Tap Moderation Card */}
+            <div className="flex flex-col justify-between gap-2 rounded-md border border-hairline bg-canvas p-2.5">
+              <div className="flex items-center justify-between font-mono text-[9.5px] text-ink-faint">
+                <span className="text-ink">telegram-ingest · grammY</span>
+                <span>Vision pass</span>
+              </div>
+
+              <div className="flex flex-col gap-1.5 rounded-sm border border-hairline bg-surface p-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate font-sans text-[11.5px] font-medium text-ink">
+                    Three Yards Night Market
+                  </span>
+                  <span
+                    className={cn(
+                      'shrink-0 font-mono text-[9px] uppercase',
+                      scoutState === 'published'
+                        ? 'text-accent-ink'
+                        : 'text-ink-faint'
+                    )}
+                  >
+                    {scoutState}
+                  </span>
+                </div>
+                <p className="font-mono text-[9.5px] text-ink-muted">
+                  Extracted from poster pixels · Gemini 3.5 Flash-Lite
+                </p>
+                <p className="font-mono text-[9px] text-ink-faint">
+                  {scoutState === 'published'
+                    ? 'Published live on laagdvo.me · pin active at 7.0684, 125.5961'
+                    : scoutState === 'rejected'
+                      ? 'Marked rejected (skipped in future runs) · poster deleted from Storage'
+                      : 'Venue auto-pinned: Three Yards · Overlap check: 0 duplicates'}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setScoutState((prev) =>
+                      prev === 'published' ? 'pending' : 'published'
+                    )
+                  }
+                  className={cn(
+                    'inline-flex cursor-pointer items-center justify-center gap-1 rounded-sm border px-2 py-1.5 font-mono text-[10px] transition-colors',
+                    scoutState === 'published'
+                      ? 'border-accent-ink bg-accent-wash text-accent-ink'
+                      : 'border-accent-ink/40 bg-accent-wash/70 text-accent-ink hover:bg-accent-wash'
+                  )}
+                >
+                  <Check className="size-3" />
+                  <span>{scoutState === 'published' ? 'Reset' : 'Publish'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setScoutState((prev) =>
+                      prev === 'rejected' ? 'pending' : 'rejected'
+                    )
+                  }
+                  className={cn(
+                    'inline-flex cursor-pointer items-center justify-center gap-1 rounded-sm border px-2 py-1.5 font-mono text-[10px] transition-colors',
+                    scoutState === 'rejected'
+                      ? 'border-ink/40 bg-stone text-ink'
+                      : 'border-hairline bg-surface text-ink-muted hover:text-ink'
+                  )}
+                >
+                  <span>{scoutState === 'rejected' ? 'Restore' : 'Reject'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
         ) : (
           <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2">
             {/* Submission Pipeline Steps */}

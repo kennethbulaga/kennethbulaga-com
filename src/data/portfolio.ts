@@ -176,47 +176,48 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     status: 'shipped',
     tagline:
-      'Live events map and directory for Davao City and Samal with URL-synced filters, Asia/Manila auto-expiry, and moderated submissions.',
+      'Live events map for Davao City and Samal powered by a $0/month 10-source discovery pipeline, Gemini Vision poster parser, and Telegram moderation bot.',
     logo: '/projects/laagdvo-logo.webp',
     previewImage: '/projects/laagdvo-preview.webp',
     liveUrl: 'https://laagdvo.me/',
     repoUrl: 'https://github.com/kennethbulaga/laagdvo',
+    blogSlug: 'building-laagdvo-scout',
     mockScreenKind: 'laagdvo',
     caseStudy: {
       role: 'Full-Stack Developer',
       summary:
-        'I built an account-free events discovery web app for Davao City and Samal so locals and visitors can browse weekend markets, food fairs, gigs, and runs on a live map without digging through scattered social posts.',
+        'I built an account-free events discovery web app for Davao City and Samal and paired it with LaagDVO Scout, a $0/month ingestion and Telegram moderation pipeline that keeps the map stocked with upcoming events every morning.',
       problem:
-        'Local events in Davao and Samal are mostly posted as flyers across separate Facebook pages and Instagram stories. There was no map-backed directory where you could filter what is happening today or this weekend, and old listings stayed up long after they ended.',
+        'Local events in Davao and Samal are mostly posted as flyers across separate Facebook pages, Instagram accounts, TikTok feeds, and ticketing sites. Keeping a city directory fresh by hand takes hours every week, and many social posts only put the event date and ticket price inside the poster graphic.',
       approach:
-        'I paired a synchronized list and MapLibre GL vector map with URL-synced filters and Asia/Manila wall-clock scheduling that hides expired events at the database layer. Organizers submit posters without signing up through a Turnstile-verified Supabase Edge Function, and allowlisted admins review and pin entries before they publish.',
+        'I paired a synchronized list and MapLibre GL vector map with a daily 10-source discovery worker on Supabase Edge Functions (Deno + grammY) triggered by GitHub Actions. Structured feeds are parsed deterministically in TypeScript, poster-only social posts go through a batched Gemini 3.5 Flash-Lite Vision pass, venues auto-pin against 34 curated Davao and Samal coordinates, and every candidate arrives in Telegram for one-tap approval.',
       outcomes: [
         'Live at laagdvo.me with synchronized list and MapLibre GL vector map views locked to Davao City and Samal bounds.',
-        'URL-synced filters across 6 time windows, 7 Davao and Samal areas, and 6 categories, sorted by proximity in Asia/Manila time.',
-        'Database-level RLS auto-expiry hides past non-recurring events automatically while keeping weekly recurring staples active.',
-        'Server-rendered Open Graph event previews and a dynamic sitemap via Vercel Functions so shared links show each event poster.',
-        '13 Vitest unit tests covering Zod schemas and Manila timezone math alongside a static invariant check script.',
+        'LaagDVO Scout fans out across 10 sources every morning at 9:00 AM PHT for $0/month using JSON-LD, WordPress REST, SerpApi, Tavily, and Apify free-tier credits.',
+        'One-tap Publish, Keep Pending, and Reject Telegram cards cut daily curation down to quick phone approvals, deleting rejected posters from Supabase Storage automatically.',
+        'Interval-overlap deduplication ([start_at, end_at] ±3 days + token-Jaccard title matching) and municipality geo-filtering prevent duplicate multi-week listings and out-of-bounds towns.',
+        'Database-level RLS auto-expiry, per-event Vercel Open Graph previews, and 13 Vitest unit tests covering Zod schemas and Asia/Manila timezone math.',
       ],
       highlights: [
         {
+          title: '10-source discovery and hybrid Vision extraction',
+          detail:
+            'Runs 10 upstream collectors in parallel via Promise.allSettled inside EdgeRuntime.waitUntil. Structured Eventbrite JSON-LD and Google Events rows are parsed in TypeScript, while poster-only FB and IG flyers go through one batched Gemini 3.5 Flash-Lite Vision call to stay within free-tier RPM/RPD limits.',
+        },
+        {
+          title: 'One-tap Telegram moderation and geo-guardrails',
+          detail:
+            'A grammY webhook bot (telegram-ingest) turns raw poster photos, URLs, or text queries into Zod-validated cards with Publish and Reject buttons. Auto-pins 34 curated Davao and Samal venues (with bounded Nominatim fallback), blocks neighboring towns outside Davao/Samal, and removes rejected posters from Storage.',
+        },
+        {
           title: 'Synchronized list and MapLibre GL map',
           detail:
-            'Runs MapLibre GL v6 in a dedicated web worker on OpenFreeMap vector tiles with 3-tier pin priority (active, upcoming, recurring), 30 curated Davao venues, and a swipeable mobile preview drawer.',
+            'Runs MapLibre GL v6 in a dedicated web worker on OpenFreeMap vector tiles with 3-tier pin priority (active, upcoming, recurring), URL-synced filters across 6 time windows and 7 areas, and a swipeable mobile preview drawer.',
         },
         {
-          title: 'Moderated submission pipeline',
+          title: 'Public submissions, admin hooks, and OG previews',
           detail:
-            'Compresses uploaded posters to <=1200px WebP in the browser, verifies Cloudflare Turnstile in a Deno Edge Function, blocks duplicate source links (409), and rolls back Storage uploads if the database insert fails.',
-        },
-        {
-          title: 'Google OAuth admin allowlist hooks',
-          detail:
-            'Postgres Auth Hooks block non-allowlisted signups before user creation (403) and inject admin role claims into JWTs, paired with an admin review queue and click-to-pin map modal.',
-        },
-        {
-          title: 'Per-event OG previews and safe map links',
-          detail:
-            'Vercel Functions inject per-event Open Graph tags and Schema.org Event JSON-LD for social crawlers, while a regex parser extracts coordinates from full Google Maps URLs without following short redirects.',
+            'Browser WebP poster compression (<=1200px) and Cloudflare Turnstile verification back public submissions, Postgres Auth Hooks enforce the Google OAuth admin allowlist, and Vercel Functions render per-event Open Graph tags and a dynamic sitemap.',
         },
       ],
       stack: [
@@ -225,6 +226,10 @@ export const PROJECTS: ProjectItem[] = [
         'Vite',
         'MapLibre GL',
         'Supabase',
+        'Deno',
+        'grammY',
+        'Gemini Vision',
+        'GitHub Actions',
         'PostgreSQL',
         'Cloudflare Turnstile',
         'Zod',
@@ -557,11 +562,13 @@ export const SETUP_GROUPS: SetupGroup[] = [
       {
         label: 'Backend & Data',
         value:
-          'PostgreSQL, Supabase, Upstash Redis, Node.js, Next.js Server Actions, REST APIs, Google SSO, Vercel',
+          'PostgreSQL, Supabase (Edge Functions / Deno, Auth, Realtime, Storage), Upstash Redis, Node.js, Next.js Server Actions, REST APIs, Google SSO, Vercel',
       },
       {
-        label: 'APIs & Automation',
-        value: 'Google Apps Script, Resend, Google Calendar API, ExcelJS, Zod',
+        label: 'Automation & APIs',
+        value:
+          'GitHub Actions, Telegram Bot API (grammY), Gemini API & Vision, Playwright, Webhooks & Cron Pipelines, Google Apps Script, Resend, Google Calendar API, ExcelJS, Zod',
+        note: 'Currently focused on workflow and ingestion automation, ready to pick up visual orchestrators like n8n when a project calls for it.',
       },
     ],
   },
