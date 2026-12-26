@@ -27,7 +27,23 @@ import {
 import type { RoutePath } from '@/hooks/useRoute'
 import { cn } from '@/lib/utils'
 
-const ZOOMABLE_PROJECTS = PROJECTS.filter((p) => Boolean(p.previewImage))
+interface ZoomSlide {
+  src: string
+  alt: string
+  title: string
+  subtitle: string
+  liveUrl?: string
+}
+
+const PROJECT_ZOOM_SLIDES: ZoomSlide[] = PROJECTS.filter((p) =>
+  Boolean(p.previewImage)
+).map((p) => ({
+  src: p.previewImage!,
+  alt: `${p.name} full desktop screenshot`,
+  title: p.name,
+  subtitle: `${p.category} · ${p.year}`,
+  liveUrl: p.liveUrl,
+}))
 
 interface ProjectsPageProps {
   navigate: (path: RoutePath, hash?: string) => void
@@ -36,13 +52,13 @@ interface ProjectsPageProps {
 interface ProjectShelfProps {
   project: ProjectItem
   navigate: (path: RoutePath, hash?: string) => void
-  onZoomPreview: (project: ProjectItem) => void
+  onZoomSlides: (slides: ZoomSlide[], startIndex: number) => void
 }
 
 function ProjectShelf({
   project,
   navigate,
-  onZoomPreview,
+  onZoomSlides,
 }: ProjectShelfProps) {
   const [showDemo, setShowDemo] = useState(false)
   const [showSecondary, setShowSecondary] = useState(false)
@@ -244,32 +260,51 @@ function ProjectShelf({
             />
           ) : showSecondary && project.secondaryView?.images ? (
             <div className="grid size-full grid-cols-1 gap-3 sm:grid-cols-3">
-              {project.secondaryView.images.map((item) => (
-                <figure
-                  key={item.src}
-                  className="flex min-h-0 flex-col overflow-hidden rounded-md border border-hairline bg-surface"
-                >
-                  <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-canvas/80 p-2">
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="max-h-[340px] w-auto max-w-full rounded-sm object-contain sm:max-h-full"
-                    />
-                  </div>
-                  <figcaption className="shrink-0 border-t border-hairline px-2.5 py-1.5 text-center font-mono text-[10.5px] text-ink-muted">
-                    {item.label}
-                  </figcaption>
-                </figure>
-              ))}
+              {project.secondaryView.images.map((item, idx) => {
+                const gallerySlides: ZoomSlide[] =
+                  project.secondaryView!.images!.map((img) => ({
+                    src: img.src,
+                    alt: img.alt,
+                    title: `${project.name} · ${project.secondaryView!.label}`,
+                    subtitle: img.label,
+                    liveUrl: project.liveUrl,
+                  }))
+                return (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => onZoomSlides(gallerySlides, idx)}
+                    aria-label={`Inspect ${item.label} screenshot`}
+                    className="group flex min-h-0 cursor-zoom-in flex-col overflow-hidden rounded-md border border-hairline bg-surface text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+                  >
+                    <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-canvas/80 p-2">
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="max-h-[340px] w-auto max-w-full rounded-sm object-contain transition-transform duration-200 ease-[var(--ease-out)] group-active:scale-[0.985] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none sm:max-h-full"
+                      />
+                    </div>
+                    <span className="flex shrink-0 items-center justify-center gap-1.5 border-t border-hairline px-2.5 py-1.5 font-mono text-[10.5px] text-ink-muted group-hover:text-accent-ink">
+                      <span>{item.label}</span>
+                      <Maximize2 className="size-2.5 opacity-60" />
+                    </span>
+                  </button>
+                )
+              })}
             </div>
           ) : showSecondary && project.secondaryView?.showInteractive ? (
             <ProjectMockScreen kind={project.mockScreenKind} />
           ) : project.previewImage ? (
             <button
               type="button"
-              onClick={() => onZoomPreview(project)}
+              onClick={() => {
+                const idx = PROJECT_ZOOM_SLIDES.findIndex(
+                  (s) => s.src === project.previewImage
+                )
+                onZoomSlides(PROJECT_ZOOM_SLIDES, Math.max(0, idx))
+              }}
               aria-label={`Inspect ${project.name} screenshot`}
               className="group relative block size-full cursor-zoom-in overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-ink"
             >
@@ -411,24 +446,19 @@ function ProjectShelf({
 }
 
 export function ProjectsPage({ navigate }: ProjectsPageProps) {
-  const [zoomedProject, setZoomedProject] = useState<ProjectItem | null>(null)
+  const [zoomSlides, setZoomSlides] = useState<ZoomSlide[]>([])
+  const [zoomIndex, setZoomIndex] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
 
-  const zoomedIndex = zoomedProject
-    ? ZOOMABLE_PROJECTS.findIndex((p) => p.id === zoomedProject.id)
-    : -1
+  const currentSlide = zoomSlides[zoomIndex] ?? null
 
-  const stepZoom = useCallback((delta: -1 | 1) => {
-    if (ZOOMABLE_PROJECTS.length <= 1) return
-    setZoomedProject((current) => {
-      const idx = current
-        ? ZOOMABLE_PROJECTS.findIndex((p) => p.id === current.id)
-        : 0
-      const nextIdx =
-        (idx + delta + ZOOMABLE_PROJECTS.length) % ZOOMABLE_PROJECTS.length
-      return ZOOMABLE_PROJECTS[nextIdx]
-    })
-  }, [])
+  const stepZoom = useCallback(
+    (delta: -1 | 1) => {
+      if (zoomSlides.length <= 1) return
+      setZoomIndex((idx) => (idx + delta + zoomSlides.length) % zoomSlides.length)
+    },
+    [zoomSlides.length]
+  )
 
   useEffect(() => {
     if (!zoomOpen) return
@@ -538,8 +568,9 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
           key={project.id}
           project={project}
           navigate={navigate}
-          onZoomPreview={(item) => {
-            setZoomedProject(item)
+          onZoomSlides={(slides, startIndex) => {
+            setZoomSlides(slides)
+            setZoomIndex(startIndex)
             setZoomOpen(true)
           }}
         />
@@ -631,18 +662,16 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
           <DialogHeader className="flex-row items-center justify-between gap-3 pr-13 sm:pr-10">
             <div className="flex min-w-0 flex-col gap-0.5">
               <DialogTitle className="allo-display truncate text-[17px] font-semibold tracking-[-0.02em] text-ink">
-                {zoomedProject?.name ?? 'Project screenshot'}
+                {currentSlide?.title ?? 'Project screenshot'}
               </DialogTitle>
               <DialogDescription className="font-mono text-[11.5px] text-ink-muted">
-                {zoomedProject
-                  ? `${zoomedProject.category} · ${zoomedProject.year}`
-                  : 'Desktop screenshot preview'}
+                {currentSlide?.subtitle ?? 'Screenshot preview'}
               </DialogDescription>
             </div>
             <div className="flex shrink-0 items-center gap-2.5">
-              {zoomedProject?.liveUrl && (
+              {currentSlide?.liveUrl && (
                 <a
-                  href={zoomedProject.liveUrl}
+                  href={currentSlide.liveUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="group inline-flex min-h-11 items-center gap-0.5 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
@@ -651,23 +680,23 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
                   <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
                 </a>
               )}
-              {ZOOMABLE_PROJECTS.length > 1 && zoomedIndex >= 0 && (
+              {zoomSlides.length > 1 && (
                 <div className="flex items-center gap-1 font-mono text-[11px] text-ink-faint tabular-nums">
                   <button
                     type="button"
                     onClick={() => stepZoom(-1)}
-                    aria-label="Previous project screenshot"
+                    aria-label="Previous screenshot"
                     className="inline-flex size-11 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-stone/50 text-ink-muted pressable hover-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:size-8"
                   >
                     <ChevronLeft className="size-4" />
                   </button>
                   <span className="px-1">
-                    {zoomedIndex + 1}/{ZOOMABLE_PROJECTS.length}
+                    {zoomIndex + 1}/{zoomSlides.length}
                   </span>
                   <button
                     type="button"
                     onClick={() => stepZoom(1)}
-                    aria-label="Next project screenshot"
+                    aria-label="Next screenshot"
                     className="inline-flex size-11 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-stone/50 text-ink-muted pressable hover-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:size-8"
                   >
                     <ChevronRight className="size-4" />
@@ -676,15 +705,13 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
               )}
             </div>
           </DialogHeader>
-          {zoomedProject?.previewImage && (
-            <div className="aspect-[16/10] max-h-[82dvh] w-full overflow-hidden rounded-md border border-hairline bg-canvas">
+          {currentSlide && (
+            <div className="flex max-h-[82dvh] w-full items-center justify-center overflow-hidden rounded-md border border-hairline bg-canvas p-2">
               <img
-                src={zoomedProject.previewImage}
-                alt={`${zoomedProject.name} full desktop screenshot`}
-                width={1600}
-                height={1000}
+                src={currentSlide.src}
+                alt={currentSlide.alt}
                 decoding="async"
-                className="size-full object-contain"
+                className="max-h-[78dvh] w-auto max-w-full rounded-sm object-contain"
               />
             </div>
           )}

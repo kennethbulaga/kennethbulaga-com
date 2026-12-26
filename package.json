@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "resume:check": "node -e \"const {execFileSync}=require('node:child_process');const p='public/Kenneth_Bulaga_Resume.pdf';const info=execFileSync('pdfinfo',[p],{encoding:'utf8'});const pages=Number((info.match(/^Pages:\\s+(\\d+)/m)||[])[1]);if(pages!==1){console.error('FAIL: resume must be 1 page, got '+pages);process.exit(1);}const txt=execFileSync('pdftotext',[p,'-'],{encoding:'utf8'});const lig=txt.match(/[\\uFB00-\\uFB04]/g);if(lig){console.error('FAIL: found '+lig.length+' Unicode ligature(s) in resume PDF; use fontspec Ligatures=NoCommon');process.exit(1);}console.log('PASS: resume PDF is 1 page with 0 Unicode ligatures');\""
   },
   "dependencies": {
     "allo-font": "^1.2.5",

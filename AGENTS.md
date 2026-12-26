@@ -5,6 +5,7 @@
 - **Verification:**
   - `pnpm build` (`tsc -b && vite build`)
   - `pnpm lint` (`oxlint`)
+  - `pnpm resume:check` (enforces 1-page + 0 Unicode ligatures on `public/Kenneth_Bulaga_Resume.pdf`; also visually inspect via `pdftoppm` after any `.tex` edit)
 - Use `pnpm` for package operations. Prefix verbose commands (`pnpm build`, `tsc`, `git diff`) with `rtk` when available.
 
 ## Source of Truth
