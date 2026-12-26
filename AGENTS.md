@@ -7,8 +7,8 @@
 - Use `pnpm` for package operations. Prefix verbose commands (`pnpm build`, `tsc`, `git diff`) with `rtk` when available.
 
 ## Source of Truth
-- **Voice & Audience:** First-person individual developer ("I build..."), targeting business clients and hiring managers.
-- **`DESIGN.md`:** Locked warm cotton paper (`#F7F5F0` light / `#10100F` dark) + Deep Cobalt Ink (`#1D4ED8` light / `#60A5FA` dark) tokens, 3 font roles (`Allo` for display & body, `Newsreader` italic accent, `JetBrains Mono`), `3%` paper grain, and layout shell.
+- **Voice & Audience:** First-person individual **Software Developer** ("I build web apps and automation, including AI-powered pipelines, that replace manual office work."), targeting business clients and hiring managers.
+- **`DESIGN.md`:** Locked warm cotton paper (`#F7F5F0` light / `#10100F` dark) + Deep Cobalt Ink (`#1D4ED8` light / `#60A5FA` dark) tokens, 3 font roles (`Allo` for display & body, `Newsreader` italic accent on *automation*, `JetBrains Mono`), `3%` paper grain, self-contained `HoloChromeFlow` hero wash, and hairline layout shell.
 
 ## UI & `shadcn/ui` Conventions
 - Primitives live in `src/components/ui/` (`command`, `sheet`, `drawer`, `dialog`).
@@ -19,10 +19,10 @@
 - Every `CommandItem` must be inside a `CommandGroup`.
 - **Case Study detail panel:** Right-side `Sheet` on `>=768px`, swipeable Bottom `Drawer` (`vaul`) on `<768px`.
 
-## Motif 4 Paper Shaders (`@paper-design/shaders-react`)
-- `Warp`: strictly behind the cobalt-charcoal dithered portrait / upper-right hero wash (`~9%` opacity, radial mask).
-- `NeuroNoise`: strictly framed inside the Interactive Stage header strip and Case Study `Sheet`/`Drawer` top strip — never full-viewport wallpaper.
-- **Guardrails:** Zero `backdrop-blur` over WebGL, pause shaders offscreen with `IntersectionObserver`, and provide a static fallback under `prefers-reduced-motion: reduce`.
+## Hero Shader (`HoloChromeFlow`)
+- Self-contained lazy WebGL shader (`src/components/ui/holo-chrome-flow.tsx`, mounted via `HeroWarpWash` in `src/components/PaperShaders.tsx`) strictly behind the hero header with a zero-clip radial edge mask (`opacity: 0.34` light / `0.42` dark), blending seamlessly into the mobile header.
+- `@paper-design/shaders-react` (`Warp` and `NeuroNoise` strips) were removed — do not re-add them.
+- **Guardrails:** Zero `backdrop-blur` over WebGL, cap `maxDpr`, pause offscreen/hidden, and respect `prefers-reduced-motion: reduce`.
 
 ## Mobile-Native Baseline
 - Meta tags in `index.html`: `viewport-fit=cover`, `interactive-widget=resizes-content`, light (`#F7F5F0`) and dark (`#10100F`) `theme-color` synced to `--canvas`.
