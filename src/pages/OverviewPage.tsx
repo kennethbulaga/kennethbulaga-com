@@ -89,20 +89,20 @@ export function OverviewPage({
           }
         >
           <p>
-            I build web apps and AI-assisted{' '}
+            I build web apps and{' '}
             <em className="font-serif text-[17.5px] text-ink italic underline decoration-accent-ink/35 underline-offset-4">
               automation
-            </em>{' '}
-            that replace manual office work and repetitive workflows. So far
-            that includes a campus exam and clearance system for 7,207 students
-            and faculty, two reporting portals for OWWA Region XI, and a live
-            Davao and Samal events map kept fresh by a 10-source Telegram bot.
+            </em>
+            , including AI-powered pipelines, that replace manual office work.
+            So far that includes a campus exam and clearance system for 7,207
+            students and faculty, two reporting portals for OWWA Region XI, and
+            a live Davao and Samal events map kept fresh by a 10-source Telegram
+            bot.
           </p>
           <p>
-            I work end to end with TypeScript, React, Next.js, PostgreSQL, and
-            Supabase, from database schema and edge pipelines to clean,
-            responsive UI. Open to freelance projects and software developer
-            roles.
+            Most of my work uses TypeScript, React, Next.js, PostgreSQL, and
+            Supabase, covering the database, backend jobs, and frontend. Open to
+            freelance projects and software developer roles.
           </p>
         </div>
 
