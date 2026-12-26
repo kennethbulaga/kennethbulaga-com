@@ -123,7 +123,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'jp-connect',
     name: 'JP Connect',
     category: 'Campus App',
-    year: '2025–2026',
+    year: '2025–Present',
     status: 'shipped',
     tagline:
       'Campus operations web app for exams, proctoring, sanctions, and SSC e-clearance across 7,207 profiles.',
