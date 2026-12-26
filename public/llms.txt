@@ -1,11 +1,11 @@
 # Kenneth Bulaga
 
-> Full-stack developer based in Davao City, Philippines. I build websites, web apps, and internal reporting systems for businesses and organizations, from design through deployment and maintenance.
+> Software developer based in Davao City, Philippines. I build full-stack web apps, internal reporting systems, and AI/workflow automation for businesses and organizations, from design through deployment and maintenance.
 
 ## Profile & Links
 
 - Website: https://kennethbulaga.co
-- Role: Full-Stack Developer
+- Role: Software Developer
 - Location: Davao City, PH (UTC+8)
 - Email: kennethbulaga.dev@gmail.com
 - GitHub: https://github.com/kennethbulaga

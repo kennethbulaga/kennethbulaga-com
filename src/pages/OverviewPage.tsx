@@ -28,7 +28,7 @@ interface OverviewPageProps {
   onCopyEmail: () => void
 }
 
-const FEATURED_SCREENS = PROJECTS.filter((p) => p.previewImage)
+const FEATURED_SCREENS = PROJECTS.filter((p) => p.previewImage).slice(0, 3)
 
 export function OverviewPage({
   resolvedTheme,
@@ -89,18 +89,20 @@ export function OverviewPage({
           }
         >
           <p>
-            I build web apps that replace messy{' '}
+            I build web apps and AI-assisted{' '}
             <em className="font-serif text-[17.5px] text-ink italic underline decoration-accent-ink/35 underline-offset-4">
-              spreadsheets
+              automation
             </em>{' '}
-            and manual office work. So far that has meant a campus exam and
-            clearance system for 7,207 students and faculty, two reporting tools
-            for OWWA Region XI, and a live events map for Davao and Samal.
+            that replace manual office work and repetitive workflows. So far
+            that includes a campus exam and clearance system for 7,207 students
+            and faculty, two reporting portals for OWWA Region XI, and a live
+            Davao and Samal events map kept fresh by a 10-source Telegram bot.
           </p>
           <p>
-            I work across the full stack with TypeScript, React, Next.js, and
-            PostgreSQL, from database schema to production deployment. Open to
-            freelance projects and junior full-stack roles.
+            I work end to end with TypeScript, React, Next.js, PostgreSQL, and
+            Supabase, from database schema and edge pipelines to clean,
+            responsive UI. Open to freelance projects and software developer
+            roles.
           </p>
         </div>
 
@@ -575,8 +577,8 @@ export function OverviewPage({
             Available for freelance &amp; full-time roles
           </h2>
           <p className="max-w-[54ch] text-[14.5px] text-ink-muted">
-            If you need a web app, an internal tool, or a junior/associate
-            full-stack developer, send a quick note.
+            If you need a web app, an automation pipeline, or a software
+            developer for your team, send a quick note.
           </p>
         </div>
 

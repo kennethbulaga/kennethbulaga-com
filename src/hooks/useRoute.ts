@@ -13,14 +13,14 @@ const PAGE_META: Record<
   { title: string; description: string }
 > = {
   '/': {
-    title: 'Kenneth Bulaga | Full-Stack Developer in Davao City',
+    title: 'Kenneth Bulaga | Software Developer in Davao City',
     description:
-      'Full-stack developer in Davao City building websites and web apps for businesses and organizations, from design to deployment and maintenance. Open to freelance projects and junior full-stack roles.',
+      'Software developer in Davao City building web apps, internal tools, and AI/workflow automation for businesses and organizations. Open to freelance projects and software developer roles.',
   },
   '/projects': {
     title: 'Projects | Kenneth Bulaga',
     description:
-      'Interactive previews and engineering highlights of web apps, reporting systems, and tools built by Kenneth Bulaga.',
+      'Case studies, screenshots, and technical notes on web apps, reporting systems, and automation pipelines built by Kenneth Bulaga.',
   },
   '/setup': {
     title: 'Setup | Kenneth Bulaga',

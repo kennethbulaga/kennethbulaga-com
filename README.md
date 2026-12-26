@@ -1,6 +1,6 @@
 # kennethbulaga.co
 
-Personal portfolio for Kenneth Bulaga — Full-Stack Developer based in Davao City, Philippines.
+Personal portfolio for Kenneth Bulaga, Software Developer based in Davao City, Philippines.
 
 Live site: [https://kennethbulaga.co](https://kennethbulaga.co)
 
