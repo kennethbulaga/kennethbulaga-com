@@ -133,16 +133,16 @@ export const PROJECTS: ProjectItem[] = [
     blogSlug: 'how-i-pitched-and-shipped-jp-connect',
     demoVideoUrl: '/projects/jp-connect-demo.mp4',
     demoPosterUrl: '/projects/jp-connect-demo-poster.jpg',
-    demoLabel: '18s demo (WIP)',
+    demoLabel: '18s demo',
     mockScreenKind: 'jp-connect',
     caseStudy: {
       role: 'Freelance Full-Stack Developer',
       summary:
         'Campus exam schedules, proctoring lists, and paper SSC clearances used to live in separate spreadsheets and blurry Facebook screenshots. I built JP Connect to put all 7 roles on one Postgres database, serving 7,207 profiles across 9 departments with zero room or proctor conflicts.',
       problem:
-        'Exam schedules, faculty proctoring lists, and paper SSC clearances all lived in separate spreadsheets. That led to double-booked rooms, instructors assigned to proctor their own classes, missed schedule changes, and slow end-of-term clearance checks.',
+        'Revising spreadsheet schedules introduced double-booked rooms, instructors assigned to proctor their own classes, and mismatched student names between attendance sheets and registrar exports.',
       approach:
-        'I put every role workspace on one Postgres database with @sjp2cd.edu.ph Google SSO, blocked room and proctor overlaps before schedules publish, synced exam updates straight to Google Calendar, and matched uploaded attendance directly against imported registrar masterlists.',
+        'Enforced @sjp2cd.edu.ph Google SSO and 7-role Postgres RLS, paired browser sweep-line checks with FOR UPDATE-locked PL/pgSQL publish guards, synced deterministic Google Calendar events, and matched registrar sheets via canonical SQL keys.',
       outcomes: [
         '7,207 authenticated campus profiles across 9 departments and 7 RBAC roles.',
         '14,778 masterlist records and 781 validated exam rows with 0 room, proctor, or self-proctor overlaps.',
@@ -223,17 +223,17 @@ export const PROJECTS: ProjectItem[] = [
     caseStudy: {
       role: 'Personal Project',
       summary:
-        'After months of building institutional admin screens, I built LaagDVO as a map-first events directory for Davao City and Samal. To keep it from going stale as a solo project, I added LaagDVO Scout, a $0/month pipeline that checks 10 local sources every morning and sends one-tap Publish/Reject cards to Telegram.',
+        'Local events in Davao and Samal are scattered across Facebook flyers, Instagram stories, and ticketing sites with no map to see what is happening this weekend. I built LaagDVO as an account-free MapLibre GL directory and paired it with LaagDVO Scout, a $0/month pipeline that checks 10 sources every morning, reads poster-only flyers with Gemini Vision, and sends one-tap Publish/Reject cards to Telegram.',
       problem:
-        'Local events in Davao and Samal are mostly posted as flyers across separate Facebook pages, Instagram accounts, TikTok feeds, and ticketing sites. Keeping a city directory fresh by hand takes hours every week, and many social posts only put the event date and ticket price inside the poster graphic.',
+        'Asking a lite model to parse 30+ structured events in one call caused JSON truncation, while social flyers often hid dates and fees inside images and Eventbrite leaked neighboring Davao del Norte and Davao del Sur towns.',
       approach:
-        'I paired a synchronized list and MapLibre GL vector map with a daily 10-source discovery worker on Supabase Edge Functions (Deno + grammY) triggered by GitHub Actions. Structured feeds are parsed deterministically in TypeScript, poster-only social posts go through a batched Gemini 3.5 Flash-Lite Vision pass, venues auto-pin against 34 curated Davao and Samal coordinates, and every candidate arrives in Telegram for one-tap approval.',
+        'Split extraction by data shape: TypeScript parsers handle structured JSON-LD and Google Events, one batched Gemini 3.5 Flash-Lite Vision pass reads poster-only flyers, 34 curated venues plus bounded Nominatim handle pinning, and interval-overlap checks block duplicates.',
       outcomes: [
-        'Live at laagdvo.me with synchronized list and MapLibre GL vector map views locked to Davao City and Samal bounds.',
-        'LaagDVO Scout fans out across 10 sources every morning at 9:00 AM PHT for $0/month using JSON-LD, WordPress REST, SerpApi, Tavily, and Apify free-tier credits.',
-        'One-tap Publish, Keep Pending, and Reject Telegram cards cut daily curation down to quick phone approvals, deleting rejected posters from Supabase Storage automatically.',
-        'Interval-overlap deduplication ([start_at, end_at] ±3 days + token-Jaccard title matching) and municipality geo-filtering prevent duplicate multi-week listings and out-of-bounds towns.',
-        'Database-level RLS auto-expiry, per-event Vercel Open Graph previews, and 13 Vitest unit tests covering Zod schemas and Asia/Manila timezone math.',
+        'Live at laagdvo.me with synchronized list and MapLibre GL vector map views locked to Davao City and Samal.',
+        '$0/month daily 10-source fan-out (9:00 AM PHT) with batched Gemini 3.5 Flash-Lite Vision poster extraction.',
+        'One-tap Publish/Reject Telegram moderation with 34 curated venues and automatic Storage cleanup on reject.',
+        'Interval-overlap deduplication ([start_at, end_at] ±3 days + token-Jaccard title matching) and municipality geo-filtering.',
+        'Database-level RLS auto-expiry, per-event Vercel Open Graph previews, and 13 Vitest unit tests.',
       ],
       highlights: [
         {
@@ -260,18 +260,12 @@ export const PROJECTS: ProjectItem[] = [
       stack: [
         'React 19',
         'TypeScript',
-        'Vite',
         'MapLibre GL',
         'Supabase',
         'Deno',
         'grammY',
         'Gemini Vision',
         'GitHub Actions',
-        'PostgreSQL',
-        'Cloudflare Turnstile',
-        'Zod',
-        'Tailwind CSS',
-        'Vercel',
       ],
     },
   },
@@ -292,9 +286,9 @@ export const PROJECTS: ProjectItem[] = [
       summary:
         'Intramurals scores used to lag behind in group chats while sudden bursts of student cheering risked overloading the database. I built a live leaderboard and 5-slide gym projector display that handles 66,423 cheers in Upstash Redis while syncing official referee scores over Supabase Realtime.',
       problem:
-        'Scores used to lag behind in group chats and static image posts. At the same time, sudden bursts of student cheering could overload the database or let people spam duplicate votes.',
+        'High-volume student cheering could easily flood Postgres or be spammed via incognito tabs, while referee score edits and No-Show reversals needed an auditable trail without stalling live gym screens.',
       approach:
-        'I split high-volume cheering from official scoring: student cheers run through a rate-limited Upstash Redis script so bursts never hit Postgres, while referee updates sync live to phones and the gym display over 200ms Supabase Realtime.',
+        'Isolated cheering in a single-round-trip 5-key Upstash Redis Lua script, kept official referee scores in an append-only Postgres ledger synced over 200ms Supabase Realtime, and scoped edge middleware strictly to /admin.',
       outcomes: [
         'Live standings synced across 9 departments and 23 Major and Minor tier events.',
         '66,423 spirit cheers processed through Upstash Redis Lua without hitting PostgreSQL.',
@@ -356,9 +350,9 @@ export const PROJECTS: ProjectItem[] = [
       summary:
         'Staff across 10 OWWA Region XI units spent 3 to 4 working days every month reconciling paper survey tallies and spreadsheets for compliance. I built a web tally encoder that validates totals live and exports ARTA/CSC Excel workbooks in one click across 4,632 citizen and OFW responses.',
       problem:
-        'Staff across 9 frontline units and the IT Head spent 3 to 4 working days every month reconciling paper tallies and separate spreadsheets to finish compliance reports.',
+        'Manual summary sheets drifted out of sync whenever a unit edited its monthly tally, and ARTA/CSC audit workbooks required exact N/A-excluded math and signatory blocks across 52 frontline services.',
       approach:
-        'I built a web tally encoder for all 10 units that checks section totals as staff type, folds submitted monthly snapshots on demand instead of maintaining manual summary sheets, and exports ARTA/CSC Excel workbooks in one click.',
+        'Eliminated stale aggregate tables by folding submitted JSONB snapshots on demand in Next.js Server Actions, enforced live Sex-total (N) parity checks on client and server, and built an in-browser ExcelJS workbook generator.',
       outcomes: [
         '4,632 surveyed citizen and OFW respondents consolidated across 10 regional units.',
         '72 monthly reports (53 submitted, 19 drafts) tracked across 8 reporting periods.',
@@ -412,16 +406,16 @@ export const PROJECTS: ProjectItem[] = [
     caseStudy: {
       role: 'Software Developer Intern',
       summary:
-        'Regional OWWA units tracked monthly MFO targets in separate spreadsheets with mismatched indicator trees and manual Land-Based/Sea-Based sex totals. I replaced those files with a shared indicator tree and office-scoped entry portal that exports consolidated OWWA Central workbooks in one click.',
+        'Regional OWWA units tracked monthly program targets (MFO) in separate spreadsheets with mismatched indicator trees and manual Land-Based/Sea-Based sex totals. I replaced those files with a shared indicator tree and office-scoped entry portal that exports consolidated OWWA Central workbooks in one click.',
       problem:
-        'Regional units tracked monthly accomplishments in separate spreadsheets with mismatched indicator trees and manual Land-Based (LB) and Sea-Based (SB) sex totals. Pulling those files together before leadership reviews was slow and error-prone.',
+        'Each unit maintained its own spreadsheet layout, breaking cross-office rollups across Male/Female and Land-Based/Sea-Based splits right before monthly leadership reviews.',
       approach:
-        'I replaced the spreadsheets with a shared MFO indicator tree configured once by admins. Each office enters only its assigned rows with automatic Male/Female LB/SB totals, and leadership exports the consolidated OWWA Central workbook in one click.',
+        'Admins configure one shared MFO indicator tree with count or peso targets and office assignments; units enter only their assigned rows under Zod and Postgres constraints, and leadership exports Monthly, Quarterly, or Annual ExcelJS workbooks.',
       outcomes: [
-        'Replaced manual monthly accomplishment spreadsheets across OWWA Region XI program units.',
-        'Automated 4-way Male/Female by LB/SB rollups and target attainment percentages.',
+        'Automated 4-way Male/Female by Land-Based/Sea-Based rollups and target attainment percentages.',
         'Cut cross-office reporting down to 1-click multi-sheet .xlsx workbooks formatted for OWWA Central.',
         'Presented live to regional leadership and earned an official OWWA Region XI Certificate of Recognition.',
+        'Replaced manual monthly accomplishment spreadsheets across OWWA Region XI program units.',
       ],
       highlights: [
         {
