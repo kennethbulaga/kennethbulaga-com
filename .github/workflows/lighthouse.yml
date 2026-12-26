@@ -30,13 +30,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint and build
-        run: pnpm lint && pnpm build
-
-      - name: Verify resume PDF (1 page, 0 ligatures)
+      - name: Verify lint, build, resume PDF, and SEO/GEO outputs
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-          pnpm resume:check
+          pnpm verify
 
       - name: Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@v12

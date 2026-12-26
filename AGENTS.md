@@ -3,9 +3,7 @@
 ## Stack & Commands
 - **Stack:** Vite 8 + React 19 + TypeScript (strict, `verbatimModuleSyntax`, `erasableSyntaxOnly`) + Tailwind CSS v4 + `shadcn/ui` (Radix base) + `pnpm`.
 - **Verification:**
-  - `pnpm build` (`tsc -b && vite build`)
-  - `pnpm lint` (`oxlint`)
-  - `pnpm resume:check` (enforces 1-page + 0 Unicode ligatures on `public/Kenneth_Bulaga_Resume.pdf`; also visually inspect via `pdftoppm` after any `.tex` edit)
+  - `pnpm verify` (runs `pnpm lint`, `pnpm build`, `pnpm resume:check` [1-page + 0 Unicode ligatures], and `pnpm seo:check` [static route HTML, `llms-full.txt`, JSON-LD]; also visually inspect resume via `pdftoppm` after `.tex` edits and verify mobile `390px` + desktop UI on layout changes)
 - Use `pnpm` for package operations. Prefix verbose commands (`pnpm build`, `tsc`, `git diff`) with `rtk` when available.
 
 ## Source of Truth

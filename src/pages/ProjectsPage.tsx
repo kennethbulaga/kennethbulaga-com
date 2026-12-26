@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -259,7 +259,7 @@ function ProjectShelf({
               className="size-full bg-black object-cover"
             />
           ) : showSecondary && project.secondaryView?.images ? (
-            <div className="grid size-full grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="no-scrollbar flex size-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain sm:grid sm:grid-cols-3 sm:overflow-visible">
               {project.secondaryView.images.map((item, idx) => {
                 const gallerySlides: ZoomSlide[] =
                   project.secondaryView!.images!.map((img) => ({
@@ -275,7 +275,7 @@ function ProjectShelf({
                     type="button"
                     onClick={() => onZoomSlides(gallerySlides, idx)}
                     aria-label={`Inspect ${item.label} screenshot`}
-                    className="group flex min-h-0 cursor-zoom-in flex-col overflow-hidden rounded-md border border-hairline bg-surface text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+                    className="group flex h-[300px] w-[78%] shrink-0 snap-center cursor-zoom-in flex-col overflow-hidden rounded-md border border-hairline bg-surface text-left select-none pressable focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:h-full sm:w-auto sm:min-h-0"
                   >
                     <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-canvas/80 p-2">
                       <img
@@ -283,12 +283,12 @@ function ProjectShelf({
                         alt={item.alt}
                         loading="lazy"
                         decoding="async"
-                        className="max-h-[340px] w-auto max-w-full rounded-sm object-contain transition-transform duration-200 ease-[var(--ease-out)] group-active:scale-[0.985] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none sm:max-h-full"
+                        className="size-full rounded-sm object-contain transition-transform duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
                       />
                     </div>
-                    <span className="flex shrink-0 items-center justify-center gap-1.5 border-t border-hairline px-2.5 py-1.5 font-mono text-[10.5px] text-ink-muted group-hover:text-accent-ink">
-                      <span>{item.label}</span>
-                      <Maximize2 className="size-2.5 opacity-60" />
+                    <span className="flex shrink-0 items-center justify-center gap-1.5 border-t border-hairline px-2.5 py-2 font-mono text-[10.5px] text-ink-muted [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-accent-ink sm:py-1.5">
+                      <span className="truncate">{item.label}</span>
+                      <Maximize2 className="size-2.5 shrink-0 opacity-60" />
                     </span>
                   </button>
                 )
@@ -449,6 +449,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
   const [zoomSlides, setZoomSlides] = useState<ZoomSlide[]>([])
   const [zoomIndex, setZoomIndex] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
+  const swipeStartXRef = useRef<number | null>(null)
 
   const currentSlide = zoomSlides[zoomIndex] ?? null
 
@@ -658,61 +659,105 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
       </section>
 
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-        <DialogContent className="max-w-[min(94vw,1160px)] border-hairline bg-surface p-3 sm:p-4">
-          <DialogHeader className="flex-row items-center justify-between gap-3 pr-13 sm:pr-10">
+        <DialogContent className="w-[min(94vw,1080px)] max-w-[min(94vw,1080px)] gap-3 border-hairline bg-surface p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:p-4">
+          <DialogHeader className="flex-row items-center justify-between gap-3 pr-11 sm:pr-10">
             <div className="flex min-w-0 flex-col gap-0.5">
-              <DialogTitle className="allo-display truncate text-[17px] font-semibold tracking-[-0.02em] text-ink">
+              <DialogTitle className="allo-display truncate text-[16px] font-semibold tracking-[-0.02em] text-ink sm:text-[17px]">
                 {currentSlide?.title ?? 'Project screenshot'}
               </DialogTitle>
-              <DialogDescription className="font-mono text-[11.5px] text-ink-muted">
+              <DialogDescription className="truncate font-mono text-[11.5px] text-ink-muted">
                 {currentSlide?.subtitle ?? 'Screenshot preview'}
               </DialogDescription>
             </div>
-            <div className="flex shrink-0 items-center gap-2.5">
-              {currentSlide?.liveUrl && (
-                <a
-                  href={currentSlide.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-0.5 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
-                >
-                  <span>Live</span>
-                  <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
-                </a>
-              )}
-              {zoomSlides.length > 1 && (
-                <div className="flex items-center gap-1 font-mono text-[11px] text-ink-faint tabular-nums">
-                  <button
-                    type="button"
-                    onClick={() => stepZoom(-1)}
-                    aria-label="Previous screenshot"
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-stone/50 text-ink-muted pressable hover-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:size-8"
-                  >
-                    <ChevronLeft className="size-4" />
-                  </button>
-                  <span className="px-1">
-                    {zoomIndex + 1}/{zoomSlides.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => stepZoom(1)}
-                    aria-label="Next screenshot"
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-stone/50 text-ink-muted pressable hover-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:size-8"
-                  >
-                    <ChevronRight className="size-4" />
-                  </button>
-                </div>
-              )}
-            </div>
+            {currentSlide?.liveUrl && (
+              <a
+                href={currentSlide.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex min-h-11 shrink-0 items-center gap-0.5 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
+              >
+                <span>Live</span>
+                <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
+              </a>
+            )}
           </DialogHeader>
+
+          {/* Fixed-height stage prevents dialog layout shift across landscape & portrait slides */}
           {currentSlide && (
-            <div className="flex max-h-[82dvh] w-full items-center justify-center overflow-hidden rounded-md border border-hairline bg-canvas p-2">
+            <div
+              onTouchStart={(e) => {
+                swipeStartXRef.current = e.touches[0]?.clientX ?? null
+              }}
+              onTouchEnd={(e) => {
+                const startX = swipeStartXRef.current
+                const endX = e.changedTouches[0]?.clientX ?? null
+                swipeStartXRef.current = null
+                if (startX === null || endX === null) return
+                const delta = endX - startX
+                if (Math.abs(delta) >= 44) {
+                  stepZoom(delta < 0 ? 1 : -1)
+                }
+              }}
+              className="flex h-[58dvh] w-full touch-pan-y items-center justify-center overflow-hidden rounded-md border border-hairline bg-canvas p-2.5 sm:h-[70dvh] sm:p-3"
+            >
               <img
+                key={currentSlide.src}
                 src={currentSlide.src}
                 alt={currentSlide.alt}
                 decoding="async"
-                className="max-h-[78dvh] w-auto max-w-full rounded-sm object-contain"
+                className="size-full rounded-sm object-contain select-none"
               />
+            </div>
+          )}
+
+          {zoomSlides.length > 1 && (
+            <div className="flex items-center justify-between gap-3 border-t border-hairline pt-2.5 font-mono text-[11.5px]">
+              <button
+                type="button"
+                onClick={() => stepZoom(-1)}
+                aria-label="Previous screenshot"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-md border border-hairline bg-stone/50 px-3 text-ink-muted select-none pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-ink/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink sm:min-h-9"
+              >
+                <ChevronLeft className="size-4" />
+                <span>Prev</span>
+              </button>
+
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5" role="tablist" aria-label="Screenshot slides">
+                  {zoomSlides.map((slide, idx) => {
+                    const active = idx === zoomIndex
+                    return (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`View slide ${idx + 1}: ${slide.subtitle}`}
+                        onClick={() => setZoomIndex(idx)}
+                        className={cn(
+                          'h-1.5 cursor-pointer rounded-full transition-[width,background-color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none',
+                          active
+                            ? 'w-5 bg-accent-ink'
+                            : 'w-1.5 bg-ink-faint/40 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-ink-faint'
+                        )}
+                      />
+                    )
+                  })}
+                </div>
+                <span className="text-[11px] text-ink-faint tabular-nums">
+                  {zoomIndex + 1}/{zoomSlides.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => stepZoom(1)}
+                aria-label="Next screenshot"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-md border border-hairline bg-stone/50 px-3 text-ink-muted select-none pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-ink/45 [@media(hover:hover)_and_(pointer:fine)]:hover:text-ink sm:min-h-9"
+              >
+                <span>Next</span>
+                <ChevronRight className="size-4" />
+              </button>
             </div>
           )}
         </DialogContent>
