@@ -204,6 +204,17 @@ function ProjectShelf({
           ) : (
             <span className="text-ink-faint">Internal</span>
           )}
+          {project.docsUrl && (
+            <a
+              href={project.docsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex min-h-11 items-center gap-0.5 text-ink-muted pressable hover-accent sm:min-h-9"
+            >
+              <span>Docs</span>
+              <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
+            </a>
+          )}
           {project.repoUrl && (
             <a
               href={project.repoUrl}
@@ -294,7 +305,9 @@ function ProjectShelf({
                 )
               })}
             </div>
-          ) : showSecondary && project.secondaryView?.showInteractive ? (
+          ) : showSecondary &&
+            project.secondaryView?.showInteractive &&
+            project.mockScreenKind ? (
             <ProjectMockScreen kind={project.mockScreenKind} />
           ) : project.previewImage ? (
             <button
@@ -325,9 +338,9 @@ function ProjectShelf({
                 <span>Inspect</span>
               </span>
             </button>
-          ) : (
+          ) : project.mockScreenKind ? (
             <ProjectMockScreen kind={project.mockScreenKind} />
-          )}
+          ) : null}
         </div>
       </div>
 

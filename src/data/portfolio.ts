@@ -37,12 +37,13 @@ export interface ProjectItem {
   previewImage?: string
   secondaryView?: ProjectSecondaryView
   liveUrl?: string
+  docsUrl?: string
   repoUrl?: string
   blogSlug?: string
   demoVideoUrl?: string
   demoPosterUrl?: string
   demoLabel?: string
-  mockScreenKind: MockScreenKind
+  mockScreenKind?: MockScreenKind
   caseStudy: {
     summary: string
     problem: string
@@ -282,6 +283,68 @@ export const PROJECTS: ProjectItem[] = [
         'grammY',
         'Gemini Vision',
         'GitHub Actions',
+      ],
+    },
+  },
+  {
+    id: 'specengine',
+    name: 'SpecEngine',
+    category: 'Quote Engine',
+    year: '2026',
+    status: 'shipped',
+    tagline:
+      'Deterministic 3-tier PC budget solver and white-label quote tool for local PC shops, with client-side Excel import and Messenger/Viber PNG quote cards.',
+    logo: '/projects/specengine-logo.svg',
+    previewImage: '/projects/specengine-preview.webp',
+    liveUrl: 'https://specengine.kennethbulaga.co/',
+    docsUrl: 'https://specengine.kennethbulaga.co/docs',
+    repoUrl: 'https://github.com/kennethbulaga/specengine',
+    caseStudy: {
+      role: 'Personal Project',
+      summary:
+        "Local PC shops in the Philippines spend hours quoting custom builds by hand over Facebook Messenger and Viber from static spreadsheets, while buyers struggle to tell if parts fit together or match their budget. I built SpecEngine to turn a shop's Cash and SRP pricelist into a self-serve quote tool: buyers pick a workload, setup scope, and peso budget, compare three compatible in-stock builds, customize parts, and send a shareable link and PNG quote card straight to chat.",
+      problem:
+        "Manual PC quotes break down when inventory prices shift or buyers ask for small tweaks, and Facebook Messenger's in-app WebView often breaks client-side canvas exports, file downloads, and backdrop-blur overlays.",
+      approach:
+        'Isolated all compatibility and Pareto optimization logic in pure TypeScript under src/engine/ with zero React or DOM imports, added a lazy-loaded browser parser for Excel, CSV, and JSON pricelists, and rendered quote cards server-side via next/og with Web Share, download, and long-press fallbacks.',
+      outcomes: [
+        'Live at specengine.kennethbulaga.co with a 36-part Philippine-market Cash and SRP sample catalog and full docs.',
+        'Two-layer compatibility engine blocks invalid hardware pairings and flags VRM, single-channel RAM, PCIe 3.0 x8, and 20mm clearance advisories.',
+        'Client-side .xlsx, CSV, and JSON pricelist importer lets shops test their own inventory in localStorage without a backend.',
+        'Verified by 30 Vitest tests, including a 225-case budget sweep from PHP 20,000 to PHP 140,000 enforcing price monotonicity, distinct part sets, and compatibility invariants.',
+        'Server-rendered next/og PNG quote cards (/api/quote-card) with three-tier delivery fallbacks and copy-first Messenger/Viber handoff.',
+      ],
+      highlights: [
+        {
+          title: 'Pure TypeScript solver and compatibility checker',
+          detail:
+            'All build logic lives in src/engine/ with zero React, Next.js, or DOM imports. Enforces socket, DDR generation, RAM slots, case form factor, GPU length, cooler height, M.2 NVMe boot drive, PCIe 8-pin connectors, 1.35x PSU headroom, and mandatory coolers or discrete GPUs.',
+        },
+        {
+          title: 'Exact Pareto frontier and 3-tier selection',
+          detail:
+            'Stage 1 scores valid core platforms with a Nested CES / Cobb-Douglas utility function. Stage 2 runs MCKP dominance pruning and exact Pareto convolution cached in a WeakMap, then selects strict-budget, Kneedle knee-point stretch, and Anchor-Bounded TOPSIS balanced options.',
+        },
+        {
+          title: 'Browser Excel, CSV, and JSON pricelist import',
+          detail:
+            'Lazy-loads read-excel-file on /builder and /pricelist to parse single-sheet or multi-tab .xlsx workbooks, CSVs, and JSON files, detect Item, Cash, SRP, and Qty columns, skip title rows, infer specs from names, validate rows with Zod v4, and persist in localStorage.',
+        },
+        {
+          title: 'White-label config and Messenger WebView handoff',
+          detail:
+            'Store accent (--primary), branches, channels, and catalog wire through src/config/active-store.ts. Uses solid opaque surfaces without backdrop-blur, copies quote text before opening Messenger or Viber, and renders PNG quote cards via /api/quote-card.',
+        },
+      ],
+      stack: [
+        'Next.js 16',
+        'React 19',
+        'TypeScript',
+        'Tailwind CSS',
+        'shadcn/ui',
+        'Zod v4',
+        'nuqs',
+        'Vitest',
       ],
     },
   },

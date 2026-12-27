@@ -138,6 +138,9 @@ export function CommandPalette({
                   ...(project.id === 'laagdvo'
                     ? ['automation', 'ai', 'telegram', 'scraper', 'bot', 'scout']
                     : []),
+                  ...(project.id === 'specengine'
+                    ? ['pc', 'builder', 'quote', 'pareto', 'solver', 'excel', 'messenger', 'viber']
+                    : []),
                 ]}
                 onSelect={() => run(() => navigate('/projects', project.id))}
               >
