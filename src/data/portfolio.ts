@@ -171,9 +171,6 @@ export const PROJECTS: ProjectItem[] = [
     },
     liveUrl: 'https://jp-connect.vercel.app/',
     blogSlug: 'how-i-pitched-and-shipped-jp-connect',
-    demoVideoUrl: '/projects/jp-connect-demo.mp4',
-    demoPosterUrl: '/projects/jp-connect-demo-poster.jpg',
-    demoLabel: '18s demo',
     mockScreenKind: 'jp-connect',
     caseStudy: {
       role: 'Freelance Full-Stack Developer',
