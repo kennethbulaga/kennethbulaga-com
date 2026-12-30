@@ -9,6 +9,8 @@ import {
   Maximize2,
   Monitor,
   Play,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react'
 import { DeviceFrame } from '@/components/DeviceFrame'
 import { ProjectMockScreen } from '@/components/ProjectMockScreen'
@@ -63,6 +65,7 @@ function ProjectShelf({
 }: ProjectShelfProps) {
   const [showDemo, setShowDemo] = useState(false)
   const [showSecondary, setShowSecondary] = useState(false)
+  const [secondaryIdx, setSecondaryIdx] = useState(0)
   const [showNotes, setShowNotes] = useState(false)
   const notesId = `project-notes-${project.id}`
   const topOutcomes = project.caseStudy.outcomes.slice(0, 3)
@@ -119,7 +122,10 @@ function ProjectShelf({
           {project.demoVideoUrl && (
             <button
               type="button"
-              onClick={() => setShowDemo((prev) => !prev)}
+              onClick={() => {
+                setShowSecondary(false)
+                setShowDemo((prev) => !prev)
+              }}
               className="inline-grid min-h-11 cursor-pointer items-center justify-items-start text-ink-muted pressable hover-accent sm:min-h-9"
             >
               <span
@@ -246,9 +252,13 @@ function ProjectShelf({
           (showDemo && project.demoVideoUrl) ||
             (project.previewImage && !showSecondary)
             ? 'aspect-[16/10]'
-            : showSecondary && project.secondaryView?.images
-              ? 'p-3 sm:aspect-[16/10] sm:p-4'
-              : 'h-[460px] sm:aspect-[16/10] sm:h-auto'
+            : showSecondary &&
+                project.secondaryView?.images &&
+                project.secondaryView.layout === 'landscape'
+              ? 'flex flex-col'
+              : showSecondary && project.secondaryView?.images
+                ? 'p-3 sm:aspect-[16/10] sm:p-4'
+                : 'h-[460px] sm:aspect-[16/10] sm:h-auto'
         )}
       >
           {showDemo && project.demoVideoUrl ? (
@@ -261,6 +271,71 @@ function ProjectShelf({
               preload="metadata"
               className="size-full bg-black object-cover"
             />
+          ) : showSecondary &&
+            project.secondaryView?.images &&
+            project.secondaryView.layout === 'landscape' ? (
+            (() => {
+              const imgs = project.secondaryView.images
+              const active = imgs[secondaryIdx] ?? imgs[0]
+              const gallerySlides: ZoomSlide[] = imgs.map((img) => ({
+                src: img.src,
+                alt: img.alt,
+                title: `${project.name} · ${project.secondaryView!.label}`,
+                subtitle: img.label,
+                liveUrl: project.liveUrl,
+              }))
+              return (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onZoomSlides(gallerySlides, secondaryIdx)}
+                    aria-label={`Inspect ${active.label} screenshot`}
+                    className="group relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden bg-canvas/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-ink"
+                  >
+                    <img
+                      key={active.src}
+                      src={active.src}
+                      alt={active.alt}
+                      decoding="async"
+                      className="size-full object-cover object-top transition-transform duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.012] motion-reduce:transition-none motion-reduce:transform-none"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-sm border border-hairline bg-surface/95 px-2 py-1 font-mono text-[10.5px] text-ink opacity-90 shadow-xs"
+                    >
+                      <Maximize2 className="size-3" />
+                      <span>Inspect</span>
+                    </span>
+                  </button>
+                  <div
+                    role="tablist"
+                    aria-label={`${project.name} views`}
+                    className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-hairline bg-stone/50 px-3 py-2 font-mono text-[11px]"
+                  >
+                    {imgs.map((item, idx) => {
+                      const selected = idx === secondaryIdx
+                      return (
+                        <button
+                          key={item.src}
+                          type="button"
+                          role="tab"
+                          aria-selected={selected}
+                          onClick={() => setSecondaryIdx(idx)}
+                          className={cn(
+                            'min-h-9 shrink-0 cursor-pointer rounded-full border px-3 transition-colors pressable sm:min-h-7',
+                            selected
+                              ? 'border-accent-ink/30 bg-surface font-medium text-accent-ink shadow-xs'
+                              : 'border-transparent text-ink-muted hover-ink'
+                          )}
+                        >
+                          {item.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </>
+              )
+            })()
           ) : showSecondary && project.secondaryView?.images ? (
             <div className="no-scrollbar flex size-full snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain sm:grid sm:grid-cols-3 sm:overflow-visible">
               {project.secondaryView.images.map((item, idx) => {
@@ -453,6 +528,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
   const [zoomSlides, setZoomSlides] = useState<ZoomSlide[]>([])
   const [zoomIndex, setZoomIndex] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
+  const [zoomed, setZoomed] = useState(false)
   const swipeStartXRef = useRef<number | null>(null)
 
   const currentSlide = zoomSlides[zoomIndex] ?? null
@@ -460,6 +536,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
   const stepZoom = useCallback(
     (delta: -1 | 1) => {
       if (zoomSlides.length <= 1) return
+      setZoomed(false)
       setZoomIndex((idx) => (idx + delta + zoomSlides.length) % zoomSlides.length)
     },
     [zoomSlides.length]
@@ -576,6 +653,7 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
           onZoomSlides={(slides, startIndex) => {
             setZoomSlides(slides)
             setZoomIndex(startIndex)
+            setZoomed(false)
             setZoomOpen(true)
           }}
         />
@@ -677,37 +755,64 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
         </button>
       </footer>
 
-      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-        <DialogContent className="w-[min(94vw,1080px)] max-w-[min(94vw,1080px)] gap-3 border-hairline bg-surface p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:p-4">
-          <DialogHeader className="flex-row items-center justify-between gap-3 pr-11 sm:pr-10">
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <DialogTitle className="allo-display truncate text-[16px] font-semibold tracking-[-0.02em] text-ink sm:text-[17px]">
-                {currentSlide?.title ?? 'Project screenshot'}
-              </DialogTitle>
-              <DialogDescription className="truncate font-mono text-[11.5px] text-ink-muted">
-                {currentSlide?.subtitle ?? 'Screenshot preview'}
-              </DialogDescription>
-            </div>
+      <Dialog
+        open={zoomOpen}
+        onOpenChange={(next) => {
+          setZoomOpen(next)
+          if (!next) setZoomed(false)
+        }}
+      >
+        <DialogContent className="w-[min(calc(100vw-1.5rem),1120px)] max-w-[min(calc(100vw-1.5rem),1120px)] gap-3 border-hairline bg-surface p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:p-4">
+          <DialogHeader className="min-w-0 gap-1 pr-11 text-left">
+            <DialogTitle className="allo-display truncate text-[16px] font-semibold tracking-[-0.02em] text-ink sm:text-[17px]">
+              {currentSlide?.title ?? 'Project screenshot'}
+            </DialogTitle>
+            <DialogDescription className="truncate font-mono text-[11.5px] text-ink-muted">
+              {currentSlide?.subtitle ?? 'Screenshot preview'}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex items-center justify-between gap-2 font-mono text-[11.5px]">
+            <button
+              type="button"
+              onClick={() => setZoomed((prev) => !prev)}
+              aria-label={zoomed ? 'Zoom out screenshot' : 'Zoom in screenshot'}
+              aria-pressed={zoomed}
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-md border border-hairline bg-stone/60 px-2.5 text-ink pressable hover-border-accent sm:min-h-8"
+            >
+              {zoomed ? (
+                <>
+                  <ZoomOut className="size-3.5" />
+                  <span>1× fit · Drag to pan</span>
+                </>
+              ) : (
+                <>
+                  <ZoomIn className="size-3.5" />
+                  <span>2× zoom</span>
+                </>
+              )}
+            </button>
             {currentSlide?.liveUrl && (
               <a
                 href={currentSlide.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex min-h-11 shrink-0 items-center gap-0.5 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
+                className="group inline-flex min-h-9 shrink-0 items-center gap-0.5 text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
               >
-                <span>Live</span>
+                <span>Open live</span>
                 <ArrowUpRight className="size-3.5 arrow-nudge-ne" />
               </a>
             )}
-          </DialogHeader>
+          </div>
 
-          {/* Fixed-height stage prevents dialog layout shift across landscape & portrait slides */}
           {currentSlide && (
             <div
               onTouchStart={(e) => {
+                if (zoomed) return
                 swipeStartXRef.current = e.touches[0]?.clientX ?? null
               }}
               onTouchEnd={(e) => {
+                if (zoomed) return
                 const startX = swipeStartXRef.current
                 const endX = e.changedTouches[0]?.clientX ?? null
                 swipeStartXRef.current = null
@@ -717,14 +822,25 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
                   stepZoom(delta < 0 ? 1 : -1)
                 }
               }}
-              className="flex h-[58dvh] w-full touch-pan-y items-center justify-center overflow-hidden rounded-md border border-hairline bg-canvas p-2.5 sm:h-[70dvh] sm:p-3"
+              className={cn(
+                'w-full rounded-md border border-hairline bg-canvas',
+                zoomed
+                  ? 'h-[64dvh] overflow-auto overscroll-contain p-2 sm:h-[72dvh]'
+                  : 'flex h-auto min-h-[220px] max-h-[64dvh] touch-pan-y items-center justify-center overflow-hidden p-1.5 sm:h-[70dvh] sm:max-h-none sm:p-3'
+              )}
             >
               <img
                 key={currentSlide.src}
                 src={currentSlide.src}
                 alt={currentSlide.alt}
                 decoding="async"
-                className="size-full rounded-sm object-contain select-none"
+                onClick={() => setZoomed((prev) => !prev)}
+                className={cn(
+                  'rounded-sm select-none',
+                  zoomed
+                    ? 'h-auto w-[220%] max-w-none cursor-zoom-out sm:w-[165%]'
+                    : 'max-h-[60dvh] w-full cursor-zoom-in object-contain sm:size-full sm:max-h-none'
+                )}
               />
             </div>
           )}

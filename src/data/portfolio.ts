@@ -22,6 +22,7 @@ export interface ProjectSecondaryView {
   label: string
   stripLabel: string
   badgeIcon?: string
+  layout?: 'portrait' | 'landscape'
   images?: readonly ProjectSecondaryImage[]
   showInteractive?: boolean
 }
@@ -145,7 +146,29 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       'Campus operations web app for exams, proctoring, sanctions, and SSC e-clearance across 7,207 profiles.',
     logo: '/projects/jp-connect-logo.webp',
-    previewImage: '/projects/jp-connect-preview.webp',
+    previewImage: '/projects/jp-connect-landing.webp',
+    secondaryView: {
+      label: 'All views',
+      stripLabel: 'JP Connect · 3 screens',
+      layout: 'landscape',
+      images: [
+        {
+          src: '/projects/jp-connect-landing.webp',
+          alt: 'JP Connect public landing page featuring the interactive Campus Pass and Exam Board preview',
+          label: 'Public landing',
+        },
+        {
+          src: '/projects/jp-connect-preview.webp',
+          alt: 'JP Connect student dashboard showing exam schedule, SSC clearance, and campus pass',
+          label: 'Student dashboard',
+        },
+        {
+          src: '/projects/jp-connect-instructor.webp',
+          alt: 'JP Connect instructor dashboard showing assigned exam schedules and proctoring rooms',
+          label: 'Instructor dashboard',
+        },
+      ],
+    },
     liveUrl: 'https://jp-connect.vercel.app/',
     blogSlug: 'how-i-pitched-and-shipped-jp-connect',
     demoVideoUrl: '/projects/jp-connect-demo.mp4',
