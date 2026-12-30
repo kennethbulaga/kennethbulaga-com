@@ -183,7 +183,7 @@ export function App() {
       <div className="relative min-h-dvh bg-canvas text-ink">
         <div className="paper-grain" aria-hidden="true" />
 
-        <div className="mx-auto flex w-full max-w-[920px] flex-col px-4 pt-5 pb-28 sm:px-6 sm:pt-7 lg:px-10">
+        <div className="safe-top-standalone mx-auto flex w-full max-w-[920px] flex-col px-4 pt-3 pb-28 sm:px-6 sm:pt-7 lg:px-10">
           <DeskMasthead
             route={route}
             navigate={navigate}
@@ -191,7 +191,7 @@ export function App() {
             onCopyEmail={handleCopyEmail}
           />
 
-          <main className="w-full min-w-0 flex-1 pt-4 pb-[env(safe-area-inset-bottom,0px)] sm:pt-10">
+          <main className="w-full min-w-0 flex-1 pt-0 pb-[env(safe-area-inset-bottom,0px)] sm:pt-10">
             <Suspense fallback={<div className="min-h-[60dvh]" />}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
