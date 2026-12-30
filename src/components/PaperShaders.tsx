@@ -10,7 +10,7 @@ interface HeroWarpWashProps {
 }
 
 const LIGHT_COLORS = {
-  base: '#e5e1d7',
+  base: '#e8e4db',
   shine: '#ffffff',
   vein: '#cbd5e1',
   filmA: '#1d4ed8',
@@ -34,11 +34,11 @@ export function HeroWarpWash({ resolvedTheme, className }: HeroWarpWashProps) {
     <div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute -top-20 -right-12 -left-12 h-80 overflow-hidden sm:-top-16 sm:h-88',
+        'pointer-events-none absolute -top-10 -right-12 -left-12 h-80 overflow-hidden sm:-top-12 sm:h-88',
         className
       )}
       style={{
-        opacity: isDark ? 0.38 : 0.30,
+        opacity: isDark ? 0.42 : 0.34,
         maskImage:
           'radial-gradient(ellipse 48% 48% at 56% 48%, black 10%, transparent 72%)',
         WebkitMaskImage:

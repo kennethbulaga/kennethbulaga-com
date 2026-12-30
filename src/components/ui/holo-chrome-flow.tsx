@@ -681,23 +681,15 @@ export default function HoloChromeFlow({
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 45% 30% at 35% 40%, ' +
-              cssHex(palette.shine, '#fff4e4') +
-              'cc, transparent 70%), ' +
-              'linear-gradient(125deg, transparent 20%, ' +
-              cssHex(palette.filmA, '#ff6fd8') +
-              '55 35%, transparent 45%, ' +
-              cssHex(palette.filmB, '#59e8ff') +
-              '55 60%, transparent 70%, ' +
-              cssHex(palette.filmC, '#ffc896') +
-              '44 85%, transparent 95%), ' +
-              'repeating-linear-gradient(35deg, ' +
-              base +
-              ' 0 38px, ' +
-              vein +
-              ' 46px, ' +
-              base +
-              ' 60px), ' +
+              'radial-gradient(ellipse 55% 50% at 62% 38%, ' +
+              cssHex(palette.filmA, '#1d4ed8') +
+              '55, transparent 72%), ' +
+              'radial-gradient(ellipse 45% 45% at 42% 58%, ' +
+              cssHex(palette.filmB, '#60a5fa') +
+              '44, transparent 70%), ' +
+              'radial-gradient(ellipse 40% 35% at 72% 62%, ' +
+              cssHex(palette.shine, '#ffffff') +
+              '33, transparent 68%), ' +
               base,
           }}
         />
