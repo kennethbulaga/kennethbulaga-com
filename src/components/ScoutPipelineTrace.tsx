@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Play, RotateCcw } from 'lucide-react'
+import { motion } from 'motion/react'
 import { playClick, playSuccess } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 
@@ -170,19 +171,27 @@ export function ScoutPipelineTrace() {
                 setSelectedIndex(idx)
               }}
               className={cn(
-                'flex min-h-10 cursor-pointer flex-col items-start justify-center gap-0.5 rounded-sm border px-2 py-1.5 text-left font-mono transition-colors pressable',
+                'relative flex min-h-11 cursor-pointer flex-col items-start justify-center gap-0.5 overflow-hidden rounded-sm border px-2 py-1.5 text-left font-mono transition-colors pressable sm:min-h-10',
                 isSelected
-                  ? 'border-accent-ink/50 bg-accent-wash/70 text-accent-ink'
+                  ? 'border-accent-ink/50 text-accent-ink'
                   : 'border-hairline bg-surface text-ink-muted hover:text-ink'
               )}
             >
-              <span className="flex w-full items-center justify-between text-[9.5px] text-ink-faint tabular-nums">
+              {isSelected && (
+                <motion.span
+                  layoutId="scout-stage-active"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-accent-wash"
+                />
+              )}
+              <span className="relative z-10 flex w-full items-center justify-between text-[9.5px] text-ink-faint tabular-nums">
                 <span>{stage.step}</span>
                 {isDone && (
                   <Check className="size-3 text-accent-ink" aria-hidden="true" />
                 )}
               </span>
-              <span className="truncate text-[10.5px] font-medium text-ink">
+              <span className="relative z-10 truncate text-[10.5px] font-medium text-ink">
                 {stage.label}
               </span>
             </button>

@@ -1,7 +1,9 @@
 import { Fragment, Suspense, lazy, useEffect, useState, type CSSProperties } from 'react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react'
+import { motion } from 'motion/react'
 import type { ActiveCertificate } from '@/components/CertificateDialog'
 import { ContactSection } from '@/components/ContactSection'
+import { DeviceFrame } from '@/components/DeviceFrame'
 import { Portrait } from '@/components/Portrait'
 import { GithubContributions } from '@/components/GithubContributions'
 import { HeroWarpWash } from '@/components/PaperShaders'
@@ -14,6 +16,7 @@ import {
 import { POSTS, formatPostDate } from '@/lib/posts'
 import type { RoutePath } from '@/hooks/useRoute'
 import type { ResolvedTheme } from '@/hooks/useTheme'
+import { cn } from '@/lib/utils'
 
 const CertificateDialog = lazy(() =>
   import('@/components/CertificateDialog').then((m) => ({
@@ -30,6 +33,25 @@ interface OverviewPageProps {
 
 const FEATURED_SCREENS = PROJECTS.filter((p) => p.previewImage).slice(0, 3)
 
+const SPECIMEN_REST_TILT = [
+  'sm:-rotate-[1.2deg]',
+  'sm:rotate-[0.6deg]',
+  'sm:rotate-[1.1deg]',
+] as const
+
+function displayCompactHost(url?: string, fallback = 'internal.app'): string {
+  if (!url) return fallback
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '')
+    if (host.endsWith('.vercel.app')) return host.replace(/\.vercel\.app$/, '')
+    if (host.endsWith('.kennethbulaga.co'))
+      return host.replace(/\.kennethbulaga\.co$/, '')
+    return host
+  } catch {
+    return fallback
+  }
+}
+
 export function OverviewPage({
   resolvedTheme,
   navigate,
@@ -38,6 +60,7 @@ export function OverviewPage({
 }: OverviewPageProps) {
   const [activeCert, setActiveCert] = useState<ActiveCertificate | null>(null)
   const [certOpen, setCertOpen] = useState(false)
+  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null)
 
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, '')
@@ -89,7 +112,7 @@ export function OverviewPage({
         </div>
 
         <div
-          className="hero-enter relative z-10 flex max-w-[62ch] flex-col gap-4 text-[15px] leading-[1.68] text-ink-muted"
+          className="hero-enter relative z-10 flex max-w-[64ch] flex-col gap-4 text-[15.5px] leading-[1.68] text-ink-muted"
           style={
             {
               '--hero-delay': '60ms',
@@ -99,11 +122,8 @@ export function OverviewPage({
           }
         >
           <p>
-            I build web apps and{' '}
-            <em className="font-serif text-[17.5px] text-ink italic underline decoration-accent-ink/35 underline-offset-4">
-              automation
-            </em>
-            , including AI-powered pipelines, that replace manual office work.
+            I build <strong className="font-medium text-ink">web apps and automation</strong>,
+            including AI-powered pipelines, that replace manual office work.
             So far that includes a campus exam and clearance system for 7,207
             students and faculty, two reporting portals for OWWA Region XI, and
             a live Davao and Samal events map kept fresh by a 10-source Telegram
@@ -196,54 +216,84 @@ export function OverviewPage({
           </button>
         </div>
 
-        {/* Selected screens 3-up hairline strip */}
-        <div className="flex flex-col gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-faint">
-            Selected screens
-          </span>
+        {/* Pinned workbench specimens */}
+        <div className="flex flex-col gap-3">
+          <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] text-ink-faint">
+            <span>Pinned on the desk</span>
+            <span className="hidden sm:inline">Click any screen to inspect</span>
+          </div>
           <div
             aria-label="Selected screens"
-            className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5"
           >
-            {FEATURED_SCREENS.map((project) => (
-              <button
+            {FEATURED_SCREENS.map((project, index) => (
+              <motion.button
                 key={project.id}
                 type="button"
                 onClick={() => navigate('/projects', project.id)}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-md border border-hairline bg-surface text-left pressable hover-border-accent"
+                initial={false}
+                whileHover={{ rotate: 0, y: -6, scale: 1.015 }}
+                whileTap={{ scale: 0.985 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+                className={cn(
+                  'group flex cursor-pointer flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-xl',
+                  SPECIMEN_REST_TILT[index]
+                )}
               >
-                <div className="aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-stone">
+                <DeviceFrame
+                  compact
+                  urlLabel={displayCompactHost(project.liveUrl, project.id)}
+                  className="w-full transition-colors duration-200 group-hover:border-accent-ink/45"
+                  screenClassName="aspect-[16/10]"
+                >
                   <img
                     src={project.previewImage}
                     alt={`${project.name} screen preview`}
                     loading="lazy"
                     decoding="async"
-                    className="size-full object-cover object-top transition-transform duration-300 ease-[var(--ease-out)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03]"
+                    className="size-full object-cover object-top"
                   />
-                </div>
-                <div className="flex items-baseline justify-between gap-2 px-2.5 py-2">
-                  <span className="truncate font-sans text-[12.5px] font-medium text-ink editorial-hover group-active:text-accent-ink [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-accent-ink">
+                  {project.demoVideoUrl && (
+                    <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full border border-hairline bg-surface/92 px-2 py-0.5 font-mono text-[10px] font-medium text-ink shadow-xs">
+                      <Play className="size-2.5 fill-current text-accent-ink" />
+                      <span>{project.demoLabel ?? 'Demo'}</span>
+                    </span>
+                  )}
+                </DeviceFrame>
+
+                <div className="mt-2.5 flex items-baseline justify-between gap-2 px-1">
+                  <span className="truncate font-sans text-[13.5px] font-medium text-ink editorial-hover group-active:text-accent-ink [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-accent-ink">
                     {project.name}
                   </span>
-                  <span className="shrink-0 font-mono text-[10.5px] text-ink-faint tabular-nums">
-                    {project.year}
+                  <span className="shrink-0 font-mono text-[10.5px] text-ink-faint">
+                    {project.category}
                   </span>
                 </div>
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
 
         <ul
           aria-label="Shipped projects"
+          onMouseLeave={() => setHoveredProjectId(null)}
           className="editorial-list flex flex-col divide-y divide-hairline"
         >
           {PROJECTS.map((project) => (
             <li
               key={project.id}
-              className="-mx-3 flex flex-col gap-2 rounded-md px-3 py-3.5 editorial-hover hover-stone sm:grid sm:grid-cols-[120px_1fr_auto] sm:items-center sm:gap-6"
+              onMouseEnter={() => setHoveredProjectId(project.id)}
+              className="relative -mx-3 flex flex-col gap-2 rounded-lg px-3 py-3.5 sm:grid sm:grid-cols-[120px_1fr_auto] sm:items-center sm:gap-6"
             >
-              <div className="flex items-baseline gap-2 font-mono text-[11.5px] text-ink-faint tabular-nums sm:flex-col sm:gap-0.5">
+              {hoveredProjectId === project.id && (
+                <motion.span
+                  layoutId="project-row-hover"
+                  transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 hidden rounded-lg bg-stone/80 [@media(hover:hover)_and_(pointer:fine)]:block"
+                />
+              )}
+              <div className="relative z-10 flex items-baseline gap-2 font-mono text-[11.5px] text-ink-faint tabular-nums sm:flex-col sm:gap-0.5">
                 <span>{project.year}</span>
                 <span className="text-ink-faint/60 sm:hidden" aria-hidden="true">
                   ·
@@ -254,7 +304,7 @@ export function OverviewPage({
               <button
                 type="button"
                 onClick={() => navigate('/projects', project.id)}
-                className="group flex min-w-0 cursor-pointer items-start gap-3 text-left pressable"
+                className="group relative z-10 flex min-w-0 cursor-pointer items-start gap-3 text-left pressable"
               >
                 {project.logo ? (
                   <img
@@ -282,7 +332,7 @@ export function OverviewPage({
                 </div>
               </button>
 
-              <div className="flex shrink-0 items-center pl-12 font-mono text-[11.5px] sm:pl-0">
+              <div className="relative z-10 flex shrink-0 items-center pl-12 font-mono text-[11.5px] sm:pl-0">
                 {project.liveUrl && project.status === 'shipped' ? (
                   <a
                     href={project.liveUrl}
@@ -329,9 +379,9 @@ export function OverviewPage({
           {EXPERIENCE.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col gap-1.5 py-4 sm:grid sm:grid-cols-[120px_1fr] sm:items-baseline sm:gap-6"
+              className="flex flex-col gap-1.5 py-4 sm:grid sm:grid-cols-[164px_1fr] sm:items-baseline sm:gap-6"
             >
-              <span className="font-mono text-[12px] text-ink-faint tabular-nums">
+              <span className="font-mono text-[12px] whitespace-nowrap text-ink-faint tabular-nums">
                 {item.period}
               </span>
               <div className="flex flex-col gap-2">
@@ -413,7 +463,7 @@ export function OverviewPage({
             onClick={() => navigate('/blog')}
             className="group -my-2 inline-flex min-h-11 cursor-pointer items-center gap-1 px-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
           >
-            <span>All notes</span>
+            <span>All posts</span>
             <ArrowRight className="size-3.5 arrow-nudge-e" />
           </button>
         </div>

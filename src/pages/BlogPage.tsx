@@ -33,7 +33,7 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
           <button
             type="button"
             onClick={() => navigate('/blog')}
-            className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
+            className="group -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent"
           >
             <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
             <span>Blog</span>
@@ -88,7 +88,7 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
           <button
             type="button"
             onClick={() => navigate('/blog')}
-            className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
+            className="group -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent"
           >
             <ArrowLeft
               className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
@@ -215,10 +215,10 @@ export function BlogPage({ route, navigate }: BlogPageProps) {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
+          className="group -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent"
         >
           <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
-          <span>Overview</span>
+          <span>Desk</span>
         </button>
 
         <h1

@@ -10,18 +10,18 @@ interface HeroWarpWashProps {
 }
 
 const LIGHT_COLORS = {
-  base: '#e8e4db',
+  base: '#e5e1d7',
   shine: '#ffffff',
   vein: '#cbd5e1',
   filmA: '#1d4ed8',
   filmB: '#93c5fd',
-  filmC: '#f7f5f0',
+  filmC: '#f3f1ec',
 } as const
 
 const DARK_COLORS = {
   base: '#232429',
   shine: '#e2e8f0',
-  vein: '#10100f',
+  vein: '#121211',
   filmA: '#3b82f6',
   filmB: '#60a5fa',
   filmC: '#1e3a8a',
@@ -38,7 +38,7 @@ export function HeroWarpWash({ resolvedTheme, className }: HeroWarpWashProps) {
         className
       )}
       style={{
-        opacity: isDark ? 0.42 : 0.34,
+        opacity: isDark ? 0.38 : 0.30,
         maskImage:
           'radial-gradient(ellipse 48% 48% at 56% 48%, black 10%, transparent 72%)',
         WebkitMaskImage:

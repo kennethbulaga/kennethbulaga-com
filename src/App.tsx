@@ -1,7 +1,8 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { CommandPalette } from '@/components/CommandPalette'
-import { MobileHeader } from '@/components/MobileHeader'
-import { SidebarIndex } from '@/components/SidebarIndex'
+import { DeskMasthead } from '@/components/DeskMasthead'
+import { FloatingDock } from '@/components/FloatingDock'
 import { PROFILE } from '@/data/portfolio'
 import { useRoute } from '@/hooks/useRoute'
 import { useTheme } from '@/hooks/useTheme'
@@ -178,24 +179,49 @@ export function App() {
   }, [])
 
   return (
-    <div className="relative min-h-dvh bg-canvas text-ink">
-      <div className="paper-grain" aria-hidden="true" />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-dvh bg-canvas text-ink">
+        <div className="paper-grain" aria-hidden="true" />
 
-      <MobileHeader
-        route={route}
-        navigate={navigate}
-        onOpenCommand={openCommand}
-        themePreference={preference}
-        resolvedTheme={resolvedTheme}
-        onThemeChange={handleThemeChange}
-        soundOn={soundOn}
-        onToggleSound={handleToggleSound}
-        emailCopied={emailCopied}
-        onCopyEmail={handleCopyEmail}
-      />
+        <div className="mx-auto flex w-full max-w-[920px] flex-col px-4 pt-5 pb-28 sm:px-6 sm:pt-7 lg:px-10">
+          <DeskMasthead
+            route={route}
+            navigate={navigate}
+            emailCopied={emailCopied}
+            onCopyEmail={handleCopyEmail}
+          />
 
-      <div className="mx-auto flex w-full max-w-[1040px] flex-col px-4 sm:px-6 lg:flex-row lg:gap-16 lg:px-10">
-        <SidebarIndex
+          <main className="w-full min-w-0 flex-1 pt-4 pb-[env(safe-area-inset-bottom,0px)] sm:pt-10">
+            <Suspense fallback={<div className="min-h-[60dvh]" />}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={route}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {route === '/projects' ? (
+                    <ProjectsPage navigate={navigate} />
+                  ) : route === '/setup' ? (
+                    <SetupPage navigate={navigate} />
+                  ) : route === '/blog' || route.startsWith('/blog/') ? (
+                    <BlogPage route={route} navigate={navigate} />
+                  ) : (
+                    <OverviewPage
+                      resolvedTheme={resolvedTheme}
+                      navigate={navigate}
+                      emailCopied={emailCopied}
+                      onCopyEmail={handleCopyEmail}
+                    />
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </Suspense>
+          </main>
+        </div>
+
+        <FloatingDock
           route={route}
           navigate={navigate}
           onOpenCommand={openCommand}
@@ -204,40 +230,19 @@ export function App() {
           onThemeChange={handleThemeChange}
           soundOn={soundOn}
           onToggleSound={handleToggleSound}
-          emailCopied={emailCopied}
-          onCopyEmail={handleCopyEmail}
         />
 
-        <main className="w-full min-w-0 max-w-[740px] flex-1 pt-8 pb-[env(safe-area-inset-bottom,0px)] lg:pt-12">
-          <Suspense fallback={<div className="min-h-[60dvh]" />}>
-            {route === '/projects' ? (
-              <ProjectsPage navigate={navigate} />
-            ) : route === '/setup' ? (
-              <SetupPage navigate={navigate} />
-            ) : route === '/blog' || route.startsWith('/blog/') ? (
-              <BlogPage route={route} navigate={navigate} />
-            ) : (
-              <OverviewPage
-                resolvedTheme={resolvedTheme}
-                navigate={navigate}
-                emailCopied={emailCopied}
-                onCopyEmail={handleCopyEmail}
-              />
-            )}
-          </Suspense>
-        </main>
+        <CommandPalette
+          open={commandOpen}
+          onOpenChange={handleCommandOpenChange}
+          navigate={navigate}
+          onCopyEmail={handleCopyEmail}
+          onThemeChange={handleThemeChange}
+          soundOn={soundOn}
+          onToggleSound={handleToggleSound}
+        />
       </div>
-
-      <CommandPalette
-        open={commandOpen}
-        onOpenChange={handleCommandOpenChange}
-        navigate={navigate}
-        onCopyEmail={handleCopyEmail}
-        onThemeChange={handleThemeChange}
-        soundOn={soundOn}
-        onToggleSound={handleToggleSound}
-      />
-    </div>
+    </MotionConfig>
   )
 }
 

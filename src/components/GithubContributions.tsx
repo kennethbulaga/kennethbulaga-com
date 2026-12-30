@@ -108,6 +108,16 @@ export function GithubContributions() {
 
   const { weeks, total } = data
 
+  // Prevent adjacent month labels (e.g. partial Dec + Jan) from colliding in 13px columns
+  const visibleLabels = weeks.map((week, idx) => {
+    if (!week.label) return ''
+    if (idx === 0) {
+      const nextIdx = weeks.findIndex((w, i) => i > 0 && Boolean(w.label))
+      if (nextIdx > 0 && nextIdx < 3) return ''
+    }
+    return week.label
+  })
+
   return (
     <section
       aria-labelledby="contributions-heading"
@@ -138,12 +148,12 @@ export function GithubContributions() {
               aria-hidden="true"
               className="flex gap-[3px] font-mono text-[10px] text-ink-faint"
             >
-              {weeks.map((week, idx) => (
+              {weeks.map((_, idx) => (
                 <span
                   key={idx}
                   className="w-[10px] shrink-0 overflow-visible whitespace-nowrap"
                 >
-                  {week.label ?? ''}
+                  {visibleLabels[idx]}
                 </span>
               ))}
             </div>
@@ -171,7 +181,10 @@ export function GithubContributions() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 font-mono text-[11px] text-ink-faint tabular-nums">
-          <span>{total.toLocaleString()} contributions in the last year</span>
+          <span>
+            {total.toLocaleString()} contributions in the last year
+            <span className="sm:hidden"> · swipe grid</span>
+          </span>
           <div className="flex items-center gap-1.5">
             <span>Less</span>
             {([0, 1, 2, 3, 4] as const).map((lvl) => (

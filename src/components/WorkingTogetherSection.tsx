@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { CLIENT_FAQ, CLIENT_OFFERINGS } from '@/data/portfolio'
 import type { RoutePath } from '@/hooks/useRoute'
+import { cn } from '@/lib/utils'
 
 interface WorkingTogetherSectionProps {
   navigate: (path: RoutePath, hash?: string) => void
@@ -9,6 +12,7 @@ interface WorkingTogetherSectionProps {
 export function WorkingTogetherSection({
   navigate,
 }: WorkingTogetherSectionProps) {
+  const [openFaqId, setOpenFaqId] = useState<string | null>(null)
   return (
     <section
       id="work"
@@ -60,33 +64,73 @@ export function WorkingTogetherSection({
         </div>
 
         <div className="flex flex-col divide-y divide-hairline border-y border-hairline">
-          {CLIENT_FAQ.map((item) => (
-            <details key={item.id} className="group">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-[14.5px] font-medium text-ink select-none focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [&::-webkit-details-marker]:hidden [@media(hover:hover)_and_(pointer:fine)]:hover:text-accent-ink">
-                <span>{item.question}</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-ink-faint transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180 group-open:text-accent-ink motion-reduce:transition-none"
-                />
-              </summary>
-              <div className="flex flex-col gap-2.5 pb-4 pr-6 text-[14px] leading-[1.65] text-ink-muted">
-                <p className="max-w-[60ch]">{item.answer}</p>
-                {item.linkLabel && item.linkPath && (
-                  <button
-                    type="button"
-                    onClick={() => navigate(item.linkPath!)}
-                    className="group/link inline-flex min-h-11 w-fit cursor-pointer items-center gap-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
+          {CLIENT_FAQ.map((item) => {
+            const isOpen = openFaqId === item.id
+            const panelId = `faq-panel-${item.id}`
+            return (
+              <div key={item.id}>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() =>
+                    setOpenFaqId((prev) => (prev === item.id ? null : item.id))
+                  }
+                  className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 py-3 text-left text-[14.5px] font-medium text-ink select-none focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:text-accent-ink"
+                >
+                  <span>{item.question}</span>
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                    className={cn(
+                      'shrink-0 text-ink-faint',
+                      isOpen && 'text-accent-ink'
+                    )}
                   >
-                    <span>{item.linkLabel}</span>
-                    <ArrowRight
-                      className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/link:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
-                      aria-hidden="true"
-                    />
-                  </button>
-                )}
+                    <ChevronDown className="size-4" />
+                  </motion.span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      initial={{ height: 0, opacity: 0, filter: 'blur(3px)' }}
+                      animate={{
+                        height: 'auto',
+                        opacity: 1,
+                        filter: 'blur(0px)',
+                      }}
+                      exit={{ height: 0, opacity: 0, filter: 'blur(3px)' }}
+                      transition={{
+                        height: { type: 'spring', stiffness: 380, damping: 34 },
+                        opacity: { duration: 0.18 },
+                        filter: { duration: 0.18 },
+                      }}
+                      className="overflow-hidden"
+                    >
+                      <div className="flex flex-col gap-2.5 pb-4 pr-6 text-[14px] leading-[1.65] text-ink-muted">
+                        <p className="max-w-[60ch]">{item.answer}</p>
+                        {item.linkLabel && item.linkPath && (
+                          <button
+                            type="button"
+                            onClick={() => navigate(item.linkPath!)}
+                            className="group/link inline-flex min-h-11 w-fit cursor-pointer items-center gap-1 font-mono text-[12px] text-accent-ink pressable [@media(hover:hover)_and_(pointer:fine)]:hover:underline sm:min-h-8"
+                          >
+                            <span>{item.linkLabel}</span>
+                            <ArrowRight
+                              className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/link:translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none"
+                              aria-hidden="true"
+                            />
+                          </button>
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-            </details>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

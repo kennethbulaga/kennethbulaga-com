@@ -10,6 +10,7 @@ import {
   Monitor,
   Play,
 } from 'lucide-react'
+import { DeviceFrame } from '@/components/DeviceFrame'
 import { ProjectMockScreen } from '@/components/ProjectMockScreen'
 import { ScoutPipelineTrace } from '@/components/ScoutPipelineTrace'
 import {
@@ -233,32 +234,23 @@ function ProjectShelf({
         {project.caseStudy.summary}
       </p>
 
-      {/* Interactive preview shelf */}
-      <div className="overflow-hidden rounded-lg border border-hairline bg-surface shadow-[0_1px_2px_rgba(23,22,20,0.04)] dark:shadow-none">
-        <div className="flex h-10 items-center justify-between border-b border-hairline bg-stone/50 px-4">
-          <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] text-ink">
-            <span className="truncate font-medium">{project.name}</span>
-            <span className="hidden text-ink-faint sm:inline">·</span>
-            <span className="hidden truncate text-ink-muted sm:inline">
-              {stripLabel}
-            </span>
-          </div>
-          <span className="shrink-0 font-mono text-[11px] text-ink-faint tabular-nums">
-            {project.year}
-          </span>
-        </div>
-
-        <div
-          className={cn(
-            'w-full overflow-hidden bg-stone/40',
-            (showDemo && project.demoVideoUrl) ||
-              (project.previewImage && !showSecondary)
-              ? 'aspect-[16/10]'
-              : showSecondary && project.secondaryView?.images
-                ? 'p-3 sm:aspect-[16/10] sm:p-4'
-                : 'h-[460px] sm:aspect-[16/10] sm:h-auto'
-          )}
-        >
+      {/* Interactive browser-framed preview shelf */}
+      <DeviceFrame
+        urlLabel={
+          project.liveUrl
+            ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+            : `${project.id}.internal · ${stripLabel}`
+        }
+        metaRight={project.year}
+        screenClassName={cn(
+          (showDemo && project.demoVideoUrl) ||
+            (project.previewImage && !showSecondary)
+            ? 'aspect-[16/10]'
+            : showSecondary && project.secondaryView?.images
+              ? 'p-3 sm:aspect-[16/10] sm:p-4'
+              : 'h-[460px] sm:aspect-[16/10] sm:h-auto'
+        )}
+      >
           {showDemo && project.demoVideoUrl ? (
             <video
               src={project.demoVideoUrl}
@@ -341,8 +333,7 @@ function ProjectShelf({
           ) : project.mockScreenKind ? (
             <ProjectMockScreen kind={project.mockScreenKind} />
           ) : null}
-        </div>
-      </div>
+      </DeviceFrame>
 
       {/* Top outcomes (scannable proof layer) */}
       {topOutcomes.length > 0 && (
@@ -520,10 +511,10 @@ export function ProjectsPage({ navigate }: ProjectsPageProps) {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
+            className="group -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent"
           >
             <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
-            <span>Overview</span>
+            <span>Desk</span>
           </button>
 
           <div className="flex items-baseline justify-between gap-4">

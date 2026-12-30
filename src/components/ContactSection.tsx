@@ -46,13 +46,17 @@ export function ContactSection({
       className="flex scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] flex-col gap-6 border-t border-hairline pt-10"
     >
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 font-mono text-[11.5px] text-ink-muted">
+        <div className="flex items-start gap-2 font-mono text-[11.5px] leading-snug text-ink-muted">
           <span
             aria-hidden="true"
-            className="size-1.5 shrink-0 rounded-full bg-status status-pulse"
+            className="mt-[5px] size-1.5 shrink-0 rounded-full bg-status status-pulse"
           />
-          <span>
-            Taking projects &amp; developer roles · Usually replies within 24h
+          <span className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+            <span>Open for projects &amp; roles</span>
+            <span aria-hidden="true" className="text-ink-faint/60">
+              ·
+            </span>
+            <span className="text-ink-faint">Replies within 24h</span>
           </span>
         </div>
         <h2
@@ -142,16 +146,16 @@ export function ContactSection({
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-hairline pt-6 font-mono text-[12px] text-ink-faint">
+      <div className="flex flex-col gap-3 border-t border-hairline pt-6 font-mono text-[11.5px] text-ink-faint sm:flex-row sm:items-center sm:justify-between sm:text-[12px]">
         <span>
           © 2026 {PROFILE.name} · {PROFILE.location}
         </span>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 sm:gap-x-4">
           <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent"
+            className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent sm:min-h-8"
           >
             <span>GitHub</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -160,7 +164,7 @@ export function ContactSection({
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent"
+            className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent sm:min-h-8"
           >
             <span>LinkedIn</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
@@ -169,18 +173,15 @@ export function ContactSection({
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent"
+            className="group inline-flex min-h-11 items-center gap-0.5 pressable hover-accent sm:min-h-8"
           >
             <span>Resume</span>
             <ArrowUpRight className="size-3 arrow-nudge-ne" />
           </a>
-          <span aria-hidden="true" className="text-hairline">
-            ·
-          </span>
           <button
             type="button"
             onClick={() => navigate('/setup', 'colophon')}
-            className="inline-flex min-h-11 cursor-pointer items-center pressable hover-accent"
+            className="inline-flex min-h-11 cursor-pointer items-center pressable hover-accent sm:min-h-8"
           >
             colophon
           </button>
@@ -188,7 +189,7 @@ export function ContactSection({
             href="/llms.txt"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center pressable hover-accent"
+            className="inline-flex min-h-11 items-center pressable hover-accent sm:min-h-8"
           >
             llms.txt
           </a>

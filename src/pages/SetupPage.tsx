@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { ArrowLeft, ArrowUpRight, Download, Maximize2 } from 'lucide-react'
+import { motion } from 'motion/react'
 import {
   Dialog,
   DialogContent,
@@ -9,6 +10,19 @@ import {
 } from '@/components/ui/dialog'
 import { SETUP_GROUPS, type SetupRow } from '@/data/portfolio'
 import type { RoutePath } from '@/hooks/useRoute'
+import { cn } from '@/lib/utils'
+
+const HARDWARE_SPECIMENS = SETUP_GROUPS.flatMap((group) =>
+  group.rows.filter((row) => Boolean(row.image))
+)
+
+const GEAR_TILT = [
+  'sm:-rotate-[1.4deg]',
+  'sm:rotate-[0.9deg]',
+  'sm:-rotate-[0.8deg]',
+  'sm:rotate-[1.3deg]',
+  'sm:-rotate-[0.9deg]',
+] as const
 
 interface SetupPageProps {
   navigate: (path: RoutePath, hash?: string) => void
@@ -45,10 +59,10 @@ export function SetupPage({ navigate }: SetupPageProps) {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="group -mt-7 -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent lg:-mt-3"
+          className="group -mb-2 inline-flex min-h-11 w-fit cursor-pointer items-center gap-1.5 pr-2 font-mono text-[12px] text-ink-muted pressable hover-accent"
         >
           <ArrowLeft className="size-3.5 transition-transform duration-150 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
-          <span>Overview</span>
+          <span>Desk</span>
         </button>
 
         <h1
@@ -63,6 +77,60 @@ export function SetupPage({ navigate }: SetupPageProps) {
           build, and ship software.
         </p>
       </div>
+
+      {HARDWARE_SPECIMENS.length > 0 && (
+        <section aria-label="Hardware specimens" className="flex flex-col gap-3">
+          <div className="flex items-baseline justify-between gap-2 font-mono text-[11px] text-ink-faint">
+            <span>On the desk</span>
+            <span className="sm:hidden">Swipe to inspect</span>
+            <span className="hidden sm:inline">Click any piece to inspect</span>
+          </div>
+          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pt-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-3.5 sm:overflow-visible sm:px-0 sm:py-0">
+            {HARDWARE_SPECIMENS.map((item, idx) => (
+              <motion.button
+                key={item.label}
+                type="button"
+                onClick={() => {
+                  setActiveItem(item)
+                  setDialogOpen(true)
+                }}
+                initial={false}
+                whileHover={{ rotate: 0, y: -5, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                className={cn(
+                  'desk-card-shadow group flex w-[164px] shrink-0 snap-start cursor-pointer flex-col justify-start overflow-hidden rounded-xl border border-hairline bg-surface text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink sm:w-auto',
+                  GEAR_TILT[idx % GEAR_TILT.length]
+                )}
+              >
+                <div className="relative flex h-24 w-full shrink-0 items-center justify-center border-b border-hairline bg-white p-2.5">
+                  <img
+                    src={item.image}
+                    alt={item.value}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-contain"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-1.5 bottom-1.5 flex size-5 items-center justify-center rounded-sm bg-black/60 text-white opacity-80 transition-opacity duration-150 group-focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
+                  >
+                    <Maximize2 className="size-3" />
+                  </span>
+                </div>
+                <div className="flex flex-col gap-0.5 px-2.5 py-2">
+                  <span className="font-mono text-[10px] text-ink-faint">
+                    {item.label}
+                  </span>
+                  <span className="line-clamp-2 font-sans text-[12px] leading-snug font-medium text-ink group-hover:text-accent-ink">
+                    {item.value}
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {SETUP_GROUPS.map((group) => (
         <section
@@ -86,41 +154,12 @@ export function SetupPage({ navigate }: SetupPageProps) {
                 <dt className="font-mono text-[12px] text-ink-faint">
                   {row.label}
                 </dt>
-                <dd className="flex items-start justify-between gap-4">
-                  <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-[14.5px] text-ink">{row.value}</span>
-                    {row.note && (
-                      <span className="text-[13px] text-ink-muted">
-                        {row.note}
-                      </span>
-                    )}
-                  </div>
-                  {row.image && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveItem(row)
-                        setDialogOpen(true)
-                      }}
-                      aria-label={`Inspect ${row.value}`}
-                      className="group relative flex h-14 w-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-hairline bg-white p-1.5 pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink [@media(hover:hover)_and_(pointer:fine)]:hover:border-accent-ink/50"
-                    >
-                      <img
-                        src={row.image}
-                        alt={row.value}
-                        width={80}
-                        height={56}
-                        loading="lazy"
-                        decoding="async"
-                        className="size-full object-contain transition-transform duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:transform-none"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="absolute right-1 bottom-1 flex size-4 items-center justify-center rounded-sm bg-black/60 text-white opacity-85 transition-opacity duration-150 group-focus-visible:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
-                      >
-                        <Maximize2 className="size-2.5" />
-                      </span>
-                    </button>
+                <dd className="flex min-w-0 flex-col gap-0.5">
+                  <span className="text-[14.5px] text-ink">{row.value}</span>
+                  {row.note && (
+                    <span className="text-[13px] text-ink-muted">
+                      {row.note}
+                    </span>
                   )}
                 </dd>
               </div>
@@ -154,19 +193,11 @@ export function SetupPage({ navigate }: SetupPageProps) {
                 </span>
               </span>
               <span className="inline-flex items-baseline gap-1.5">
-                <span className="font-serif text-[16.5px] italic text-ink">
-                  Newsreader
-                </span>
-                <span className="font-mono text-[11.5px] text-ink-faint">
-                  italic accent
-                </span>
-              </span>
-              <span className="inline-flex items-baseline gap-1.5">
                 <span className="font-mono text-[13px] text-ink">
                   JetBrains Mono
                 </span>
                 <span className="font-mono text-[11.5px] text-ink-faint">
-                  metadata
+                  workbench &amp; metadata
                 </span>
               </span>
             </dd>
@@ -174,7 +205,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
 
           <div className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-[170px_1fr] sm:items-baseline sm:gap-6">
             <dt className="font-mono text-[12px] text-ink-faint">
-              Paper &amp; Ink
+              Desk &amp; Ink
             </dt>
             <dd className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <span className="inline-flex items-center gap-2">
@@ -183,7 +214,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
                   className="size-3.5 shrink-0 rounded-xs border border-hairline bg-canvas"
                 />
                 <span className="font-mono text-[12px] text-ink-muted tabular-nums">
-                  #F7F5F0 / #10100F
+                  #F3F1EC / #121211
                 </span>
               </span>
               <span className="inline-flex items-center gap-2">
@@ -192,7 +223,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
                   className="size-3.5 shrink-0 rounded-xs border border-hairline bg-surface"
                 />
                 <span className="font-mono text-[12px] text-ink-muted tabular-nums">
-                  #FFFFFF / #181816
+                  #FFFFFF / #1A1A18
                 </span>
               </span>
               <span className="inline-flex items-center gap-2">
@@ -210,8 +241,7 @@ export function SetupPage({ navigate }: SetupPageProps) {
           <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-[170px_1fr] sm:items-baseline sm:gap-6">
             <dt className="font-mono text-[12px] text-ink-faint">Built with</dt>
             <dd className="text-[14.5px] text-ink">
-              Vite 8, React 19, TypeScript, Tailwind CSS v4, Radix UI, zero
-              analytics tracking.
+              Vite 8, React 19, TypeScript, Tailwind CSS v4, Motion, Radix UI.
             </dd>
           </div>
 

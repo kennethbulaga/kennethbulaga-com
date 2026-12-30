@@ -35,6 +35,7 @@
   --color-ink-faint: var(--ink-faint);
   --color-hairline: var(--hairline);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
   --color-status: var(--status);
 
   --color-background: var(--background);
@@ -72,14 +73,15 @@
     color-scheme: light;
   }
 
-  --canvas: #f7f5f0;
+  --canvas: #f3f1ec;
   --surface: #ffffff;
-  --stone: #efece5;
-  --ink: #171614;
-  --ink-muted: #5e5b55;
-  --ink-faint: #8b867e;
-  --hairline: rgba(23, 22, 20, 0.1);
+  --stone: #e9e5dc;
+  --ink: #161513;
+  --ink-muted: #57544e;
+  --ink-faint: #847f77;
+  --hairline: rgba(22, 21, 19, 0.11);
   --accent-ink: #1d4ed8;
+  --accent-wash: rgba(29, 78, 216, 0.08);
   --status: #1f8a5b;
 
   --background: var(--canvas);
@@ -109,14 +111,15 @@
 }
 
 .dark {
-  --canvas: #10100f;
-  --surface: #181816;
-  --stone: #22211f;
-  --ink: #f4f4f1;
-  --ink-muted: #a6a59e;
-  --ink-faint: #7b7a74;
-  --hairline: rgba(244, 244, 241, 0.12);
+  --canvas: #121211;
+  --surface: #1a1a18;
+  --stone: #232220;
+  --ink: #f4f3ef;
+  --ink-muted: #a6a49d;
+  --ink-faint: #7a7872;
+  --hairline: rgba(244, 243, 239, 0.12);
   --accent-ink: #60a5fa;
+  --accent-wash: rgba(96, 165, 250, 0.12);
   --status: #34c78a;
 
   --destructive: oklch(0.704 0.191 22.216);
@@ -124,14 +127,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --canvas: #10100f;
-    --surface: #181816;
-    --stone: #22211f;
-    --ink: #f4f4f1;
-    --ink-muted: #a6a59e;
-    --ink-faint: #7b7a74;
-    --hairline: rgba(244, 244, 241, 0.12);
+    --canvas: #121211;
+    --surface: #1a1a18;
+    --stone: #232220;
+    --ink: #f4f3ef;
+    --ink-muted: #a6a49d;
+    --ink-faint: #7a7872;
+    --hairline: rgba(244, 243, 239, 0.12);
     --accent-ink: #60a5fa;
+    --accent-wash: rgba(96, 165, 250, 0.12);
     --status: #34c78a;
 
     --destructive: oklch(0.704 0.191 22.216);
@@ -194,6 +198,30 @@
 .allo-display {
   font-family: var(--font-heading);
   font-variation-settings: "ROND" 85, "opsz" 32;
+}
+
+.desk-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(22, 21, 19, 0.05),
+    0 8px 20px -10px rgba(22, 21, 19, 0.12);
+}
+
+.dark .desk-card-shadow {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 12px 26px -12px rgba(0, 0, 0, 0.55);
+}
+
+.dock-shadow {
+  box-shadow:
+    0 2px 6px rgba(22, 21, 19, 0.08),
+    0 14px 32px -8px rgba(22, 21, 19, 0.16);
+}
+
+.dark .dock-shadow {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 16px 36px -8px rgba(0, 0, 0, 0.72);
 }
 
 .paper-grain {

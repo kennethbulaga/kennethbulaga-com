@@ -4,8 +4,8 @@ export type ThemePreference = 'system' | 'light' | 'dark'
 export type ResolvedTheme = 'light' | 'dark'
 
 const STORAGE_KEY = 'kb-theme'
-const LIGHT_CANVAS = '#F7F5F0'
-const DARK_CANVAS = '#10100F'
+const LIGHT_CANVAS = '#F3F1EC'
+const DARK_CANVAS = '#121211'
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === 'undefined') return 'light'
